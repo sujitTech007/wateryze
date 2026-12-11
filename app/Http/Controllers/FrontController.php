@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Mail\ContactUsConfirmation;
 use App\Mail\NewsletterSubscriptionConfirmation;
 use App\Mail\ServiceRequestConfirmation;
+use App\Models\ContactMessage;
 use App\Models\NewsletterSubscriber;
 use App\Models\ServiceRequest;
 use App\Models\SubscriptionPlan;
@@ -19,6 +20,13 @@ use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 
 class FrontController extends Controller
 {
+    private const CONTACT_INDUSTRIES = [
+        'spa' => 'Spas',
+        'winery' => 'Wineries',
+        'brewery' => 'Breweries',
+        'fmcg_manufacturer' => 'FMCG manufacturers',
+    ];
+
     public function home(): View
     {
         return view('index', [
@@ -103,7 +111,9 @@ class FrontController extends Controller
 
     public function contact(): View
     {
-        return view('contact');
+        return view('contact', [
+            'contactIndustries' => self::CONTACT_INDUSTRIES,
+        ]);
     }
 
     public function subscribeNewsletter(Request $request): JsonResponse|RedirectResponse
@@ -158,31 +168,45 @@ class FrontController extends Controller
 
     public function submitContact(Request $request): RedirectResponse
     {
+        if (is_string($request->input('email'))) {
+            $request->merge(['email' => mb_strtolower(trim($request->input('email')))]);
+        }
+
         $contact = $request->validate([
-            'username' => ['required', 'string', 'max:120'],
+            'username' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:254'],
-            'business_type' => ['required', 'string', 'max:150'],
-            'phone' => ['required', 'string', 'max:40'],
-            'message' => ['required', 'string', 'max:5000'],
+            'business_type' => ['required', Rule::in(array_keys(self::CONTACT_INDUSTRIES))],
+            'phone' => ['required', 'regex:/^[0-9]{10}$/'],
+            'message' => ['required', 'string', 'max:2000'],
+        ]);
+
+        $contactMessage = ContactMessage::query()->create([
+            'name' => $contact['username'],
+            'email' => $contact['email'],
+            'business_type' => self::CONTACT_INDUSTRIES[$contact['business_type']],
+            'phone' => $contact['phone'],
+            'message' => $contact['message'],
         ]);
 
         try {
             Mail::to($contact['email'])->send(new ContactUsConfirmation(
                 name: $contact['username'],
                 email: $contact['email'],
-                businessType: $contact['business_type'],
+                businessType: $contactMessage->business_type,
                 phone: $contact['phone'],
                 contactMessage: $contact['message'],
             ));
+            $contactMessage->forceFill(['confirmation_sent_at' => now()])->save();
         } catch (TransportExceptionInterface $exception) {
             Log::error('Contact confirmation email could not be delivered.', [
+                'contact_message_id' => $contactMessage->id,
                 'email' => $contact['email'],
                 'reason' => $exception->getMessage(),
             ]);
 
             return redirect()->route('contact')->with(
-                'error',
-                'We could not send your message right now. Please try again or email info@wateryze.com.',
+                'warning',
+                'Your message was received, but we could not send a confirmation email. Our team can still follow up using the details you provided.',
             );
         }
 

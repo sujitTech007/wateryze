@@ -207,6 +207,18 @@
 
                 <li class="nav-item">
 
+                    <a href="{{ route('admin.contact-messages.index') }}" class="nav-link {{ request()->routeIs('admin.contact-messages.*') ? 'active' : '' }}">
+
+                        <i class="fas fa-inbox"></i>
+
+                        <span>Contact Messages</span>
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
                     <a href="{{ route('admin.service-requests.index') }}" class="nav-link {{ request()->routeIs('admin.service-requests.*') ? 'active' : '' }}">
 
                         <i class="fas fa-envelope"></i>

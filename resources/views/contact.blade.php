@@ -46,24 +46,34 @@
                                 @csrf
                                 <div class="row clearfix">
                                     <div class="col-lg-6 col-md-6 col-sm-12 form-group">
-                                    <label>Your Name</label>
-                                        <input type="text" name="username" value="{{ old('username') }}" required maxlength="120">
+                                        <label for="contact-username">Your Name</label>
+                                        <input id="contact-username" type="text" name="username" value="{{ old('username') }}" required maxlength="100" autocomplete="name" class="@error('username') is-invalid @enderror">
+                                        @error('username')<div class="invalid-feedback">{{ $message }}</div>@enderror
                                     </div>
                                     <div class="col-lg-6 col-md-6 col-sm-12 form-group">
-                                        <label>Email address</label>
-                                        <input type="email" name="email" value="{{ old('email') }}" required maxlength="254">
+                                        <label for="contact-email">Email address</label>
+                                        <input id="contact-email" type="email" name="email" value="{{ old('email') }}" required maxlength="254" autocomplete="email" class="@error('email') is-invalid @enderror">
+                                        @error('email')<div class="invalid-feedback">{{ $message }}</div>@enderror
                                     </div>
                                     <div class="col-lg-6 col-md-6 col-sm-12 form-group">
-                                        <label>Business Type</label>
-                                        <input type="text" name="business_type" value="{{ old('business_type') }}" required maxlength="150">
+                                        <label for="contact-business-type">Business Type</label>
+                                        <select id="contact-business-type" name="business_type" required class="@error('business_type') is-invalid @enderror">
+                                            <option value="">Select your industry</option>
+                                            @foreach ($contactIndustries as $value => $label)
+                                                <option value="{{ $value }}" @selected(old('business_type') === $value)>{{ $label }}</option>
+                                            @endforeach
+                                        </select>
+                                        @error('business_type')<div class="invalid-feedback">{{ $message }}</div>@enderror
                                     </div>
                                     <div class="col-lg-6 col-md-6 col-sm-12 form-group">
-                                        <label>Phone</label>
-                                        <input type="text" name="phone" value="{{ old('phone') }}" required maxlength="40">
+                                        <label for="contact-phone">Phone (10 digits)</label>
+                                        <input id="contact-phone" type="text" name="phone" value="{{ old('phone') }}" required minlength="10" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" autocomplete="tel-national" title="Enter exactly 10 digits without spaces or symbols." data-digits-only class="@error('phone') is-invalid @enderror">
+                                        @error('phone')<div class="invalid-feedback">{{ $message }}</div>@enderror
                                     </div>
                                     <div class="col-lg-12 col-md-12 col-sm-12 form-group">
-                                        <label>Message</label>
-                                        <textarea name="message" required maxlength="5000">{{ old('message') }}</textarea>
+                                        <label for="contact-message">Message</label>
+                                        <textarea id="contact-message" name="message" required maxlength="2000" class="@error('message') is-invalid @enderror">{{ old('message') }}</textarea>
+                                        @error('message')<div class="invalid-feedback">{{ $message }}</div>@enderror
                                     </div>
                                     <div class="col-lg-6 col-md-6 col-sm-12 form-group message-btn">
                                         <button type="submit" name="submit-form">Send Message</button>

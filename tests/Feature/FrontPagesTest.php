@@ -3,10 +3,13 @@
 namespace Tests\Feature;
 
 use App\Mail\ContactUsConfirmation;
+use App\Models\Admin;
+use App\Models\ContactMessage;
 use App\Models\SubscriptionPlan;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
+use Symfony\Component\Mailer\Exception\TransportException;
 use Tests\TestCase;
 
 class FrontPagesTest extends TestCase
@@ -102,14 +105,23 @@ class FrontPagesTest extends TestCase
         $contact = [
             'username' => 'Taylor Example',
             'email' => 'taylor@example.com',
-            'business_type' => 'Food processing',
-            'phone' => '+1 555 123 4567',
+            'business_type' => 'brewery',
+            'phone' => '5551234567',
             'message' => 'I would like to learn more about your services.',
         ];
 
         $this->post(route('contact.submit'), $contact)
             ->assertRedirect(route('contact'))
             ->assertSessionHas('success', 'Thank you for contacting Wateryze. We have sent a confirmation email to taylor@example.com.');
+
+        $this->assertDatabaseHas('contact_messages', [
+            'name' => 'Taylor Example',
+            'email' => 'taylor@example.com',
+            'business_type' => 'Breweries',
+            'phone' => '5551234567',
+            'message' => $contact['message'],
+        ]);
+        $this->assertNotNull(ContactMessage::query()->firstOrFail()->confirmation_sent_at);
 
         $this->get(route('contact'))
             ->assertOk()
@@ -121,10 +133,31 @@ class FrontPagesTest extends TestCase
 
             return $mail->hasTo($contact['email'])
                 && str_contains($rendered, $contact['username'])
-                && str_contains($rendered, $contact['business_type'])
+                && str_contains($rendered, 'Breweries')
                 && str_contains($rendered, $contact['phone'])
                 && str_contains($rendered, $contact['message']);
         });
+    }
+
+    public function test_contact_form_shows_target_industry_options_and_phone_constraints(): void
+    {
+        $this->get(route('contact'))
+            ->assertOk()
+            ->assertSee('value="spa"', false)
+            ->assertSee('value="winery"', false)
+            ->assertSee('value="brewery"', false)
+            ->assertSee('value="fmcg_manufacturer"', false)
+            ->assertSee('Spas')
+            ->assertSee('Wineries')
+            ->assertSee('Breweries')
+            ->assertSee('FMCG manufacturers')
+            ->assertSee('pattern="[0-9]{10}"', false)
+            ->assertSee('data-digits-only', false)
+            ->assertSee('contact-form.js', false)
+            ->assertSee('type="text" name="phone"', false)
+            ->assertSee('maxlength="10"', false)
+            ->assertSee('maxlength="254"', false)
+            ->assertSee('maxlength="2000"', false);
     }
 
     public function test_contact_form_validates_required_fields_before_sending_email(): void
@@ -135,13 +168,85 @@ class FrontPagesTest extends TestCase
             ->post(route('contact.submit'), [
                 'username' => 'Taylor Example',
                 'email' => 'not-an-email',
-                'business_type' => 'Food processing',
-                'phone' => '+1 555 123 4567',
+                'business_type' => 'unknown-industry',
+                'phone' => '5551234567',
                 'message' => '',
             ])
             ->assertRedirect(route('contact'))
-            ->assertSessionHasErrors(['email', 'message']);
+            ->assertSessionHasErrors(['email', 'business_type', 'message']);
 
         Mail::assertNothingOutgoing();
+        $this->assertDatabaseCount('contact_messages', 0);
+    }
+
+    public function test_contact_form_rejects_non_ten_digit_phone_numbers(): void
+    {
+        Mail::fake();
+
+        foreach (['555123456', '55512345678', '55512A4567', '+1555123456'] as $phone) {
+            $this->from(route('contact'))
+                ->post(route('contact.submit'), [
+                    'username' => 'Taylor Example',
+                    'email' => 'taylor@example.com',
+                    'business_type' => 'brewery',
+                    'phone' => $phone,
+                    'message' => 'I would like to learn more about your services.',
+                ])
+                ->assertRedirect(route('contact'))
+                ->assertSessionHasErrors('phone');
+        }
+
+        Mail::assertNothingOutgoing();
+        $this->assertDatabaseCount('contact_messages', 0);
+    }
+
+    public function test_admin_can_review_saved_contact_messages(): void
+    {
+        $admin = Admin::factory()->create();
+        ContactMessage::query()->create([
+            'name' => 'Taylor Example',
+            'email' => 'taylor@example.com',
+            'business_type' => 'Breweries',
+            'phone' => '5551234567',
+            'message' => 'Please contact me about wastewater compliance.',
+            'confirmation_sent_at' => now(),
+        ]);
+
+        $this->actingAs($admin, 'admin')
+            ->get(route('admin.contact-messages.index'))
+            ->assertOk()
+            ->assertSee('Contact Messages')
+            ->assertSee('taylor@example.com')
+            ->assertSee('Breweries')
+            ->assertSee('Please contact me about wastewater compliance.');
+    }
+
+    public function test_contact_message_is_saved_even_when_confirmation_email_fails(): void
+    {
+        Mail::shouldReceive('to')
+            ->once()
+            ->with('taylor@example.com')
+            ->andReturn(new class
+            {
+                public function send(ContactUsConfirmation $mail): void
+                {
+                    throw new TransportException('Mail server unavailable');
+                }
+            });
+
+        $this->post(route('contact.submit'), [
+            'username' => 'Taylor Example',
+            'email' => 'taylor@example.com',
+            'business_type' => 'brewery',
+            'phone' => '5551234567',
+            'message' => 'Please contact me about wastewater compliance.',
+        ])->assertRedirect(route('contact'))
+            ->assertSessionHas('warning');
+
+        $this->assertDatabaseHas('contact_messages', [
+            'email' => 'taylor@example.com',
+            'message' => 'Please contact me about wastewater compliance.',
+            'confirmation_sent_at' => null,
+        ]);
     }
 }

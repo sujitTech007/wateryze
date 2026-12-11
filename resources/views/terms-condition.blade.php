@@ -214,7 +214,7 @@
                                 </p>
                                 <p class="mb-0">
                                     Website:
-                                    <a href="https://ivory-eland-543071.hostingersite.com/wateryze/">
+                                    <a href="{{ route('home') }}">
                                         Wateryze
                                     </a>
                                 </p>

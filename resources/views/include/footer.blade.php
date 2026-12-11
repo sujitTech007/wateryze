@@ -193,7 +193,7 @@
         </div>
         <div class="footer-bottom">
             <div class="auto-container p-0">
-                <div class="copyright">Copyrights &copy; 2025 <a href="{{ route('home') }}">Wateryze Platform</a>. All rights reserved.
+                <div class="copyright">Copyrights &copy; {{ date('Y') }} <a href="{{ route('home') }}">Wateryze Platform</a>. All rights reserved.
                 </div>
             </div>
         </div>
@@ -222,6 +222,7 @@
     <script src="{{ asset('public/front/js/newsletter-subscription.js?v=1.0') }}" defer></script>
     @if (request()->routeIs('contact'))
         <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <script src="{{ asset('public/front/js/contact-form.js?v=1.0') }}" defer></script>
     @endif
     @auth
         <form id="checkout-return-form" action="{{ route('user.subscription.abandon') }}" method="post" hidden>

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdminAccountController;
 use App\Http\Controllers\AdminAuthController;
+use App\Http\Controllers\AdminContactMessageController;
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminNewsletterSubscriberController;
 use App\Http\Controllers\AdminOperationsController;
@@ -120,6 +121,7 @@ Route::prefix('user')
     });
 
 Route::prefix('admin')->name('admin.')->middleware('auth:admin')->group(function () {
+    Route::get('/contact-messages', [AdminContactMessageController::class, 'index'])->name('contact-messages.index');
     Route::get('/service-requests', [AdminServiceRequestController::class, 'index'])->name('service-requests.index');
     Route::get('/newsletter-subscribers', [AdminNewsletterSubscriberController::class, 'index'])->name('newsletter-subscribers.index');
 
