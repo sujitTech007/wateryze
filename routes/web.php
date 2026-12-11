@@ -31,11 +31,7 @@ Route::middleware('guest')->group(function () {
 
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
-Route::prefix('admin')->name('admin.')->group(function () {
-    Route::get('/login', [AdminAuthController::class, 'showLoginForm'])->name('login');
-    Route::post('/login', [AdminAuthController::class, 'login'])->middleware('throttle:5,1')->name('login.store');
-    Route::post('/logout', [AdminAuthController::class, 'logout'])->middleware('auth:admin')->name('logout');
-});
+
 
 Route::prefix('user')
     ->name('user.')
@@ -104,7 +100,7 @@ Route::prefix('user')
 
 Route::prefix('admin')->name('admin.')->middleware('auth:admin')->group(function () {
     Route::controller(AdminDashboardController::class)->group(function () {
-        Route::get('/', 'index')->name('index');
+        Route::get('/index', 'index')->name('index');
         Route::get('/dashboard', 'dashboard')->name('dashboard');
         Route::get('/water-usage', 'waterUsage')->name('water-usage');
         Route::get('/chemical-usage', 'chemicalUsage')->name('chemical-usage');
@@ -122,6 +118,14 @@ Route::prefix('admin')->name('admin.')->middleware('auth:admin')->group(function
         Route::delete('/{user}', 'destroy')->whereNumber('user')->name('destroy');
     });
 });
+
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', [AdminAuthController::class, 'showLoginForm'])->name('login');
+    Route::get('/login', [AdminAuthController::class, 'loginForm'])->name('login');
+    Route::post('/login', [AdminAuthController::class, 'login'])->middleware('throttle:5,1')->name('login.store');
+    Route::post('/logout', [AdminAuthController::class, 'logout'])->middleware('auth:admin')->name('logout');
+});
+
 
 Route::prefix('admin')->name('admin.')->middleware('auth:admin')->group(function () {
     $modules = [

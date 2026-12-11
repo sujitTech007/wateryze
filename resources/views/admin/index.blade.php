@@ -1,9 +1,7 @@
 @include('admin.include.header')
 
 @if (session('status'))
-<div class="content-area">
     <div class="alert alert-success">{{ session('status') }}</div>
-</div>
 @endif
 <!-- ========== DASHBOARD CONTENT START ========== -->
 <div class="content-area">

@@ -15,6 +15,15 @@ class AdminAuthController extends Controller
             return redirect()->route('admin.index');
         }
 
+        return view('admin.auth.account-type');
+    }
+    
+    public function loginForm(): RedirectResponse|View
+    {
+        if (Auth::guard('admin')->check()) {
+            return redirect()->route('admin.index');
+        }
+
         return view('admin.login');
     }
 

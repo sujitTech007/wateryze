@@ -116,11 +116,10 @@
                     </div>
                     <div class="footer-social pull-right">
                         <ul class="social-links clearfix">
-                            <li><a href="#"><i class="fab fa-twitter"></i></a></li>
-                            <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
-                            <li><a href="#"><i class="fab fa-google-plus-g"></i></a></li>
-                             <!-- <li><a href="#"><i class="fab fa-youtube"></i></a></li>
-                            <li><a href="#"><i class="fab fa-pinterest-p"></i></a></li> -->
+                            <li><a href="https://www.facebook.com/wateryze" target="_blank"><i class="fab fa-facebook-f"></i></a></li>
+                            <li><a href="https://www.instagram.com/wateryzedotcom/" target="_blank"><i class="fab fa-instagram"></i></a></li>
+                            <li><a href="https://www.linkedin.com/company/wateryze/" target="_blank"><i class="fab fa-linkedin"></i></a></li>
+                            
                         </ul>
                     </div>
                 </div>
