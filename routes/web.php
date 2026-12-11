@@ -3,7 +3,9 @@
 use App\Http\Controllers\AdminAccountController;
 use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\AdminDashboardController;
+use App\Http\Controllers\AdminNewsletterSubscriberController;
 use App\Http\Controllers\AdminOperationsController;
+use App\Http\Controllers\AdminServiceRequestController;
 use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\FrontController;
@@ -19,14 +21,30 @@ Route::controller(FrontController::class)->group(function () {
     Route::get('/industry', 'industry')->name('industry');
     Route::get('/subscription', 'subscription')->name('subscription');
     Route::get('/contact', 'contact')->name('contact');
+    Route::post('/contact', 'submitContact')->middleware('throttle:5,1')->name('contact.submit');
+    Route::post('/newsletter/subscribe', 'subscribeNewsletter')->middleware('throttle:5,1')->name('newsletter.subscribe');
+    Route::post('/service/request', 'submitServiceRequest')->middleware('throttle:5,1')->name('service-request.submit');
     Route::get('/terms-condition', 'terms')->name('terms');
+    Route::get('/privacy-policy', 'privacy')->name('privacy');
+    Route::get('/faq', 'faq')->name('faq');
 });
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1')->name('login.store');
+    Route::get('/forgot-password', [AuthController::class, 'showForgotPasswordForm'])->name('password.forgot');
+    Route::post('/forgot-password', [AuthController::class, 'sendPasswordResetOtp'])
+        ->middleware('throttle:5,1')
+        ->name('password.forgot.send');
+    Route::get('/reset-password', [AuthController::class, 'showResetPasswordForm'])->name('password.reset.form');
+    Route::post('/reset-password', [AuthController::class, 'resetPassword'])
+        ->middleware('throttle:5,1')
+        ->name('password.reset.update');
     Route::get('/signup', [AuthController::class, 'showRegistrationForm'])->name('signup');
     Route::post('/signup', [AuthController::class, 'register'])->middleware('throttle:5,1')->name('signup.store');
+    Route::get('/verify-otp', [AuthController::class, 'showOtpForm'])->name('otp.show');
+    Route::post('/verify-otp', [AuthController::class, 'verifyOtp'])->middleware('throttle:5,1')->name('otp.verify');
+    Route::post('/verify-otp/resend', [AuthController::class, 'resendOtp'])->middleware('throttle:3,1')->name('otp.resend');
 });
 
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
@@ -46,6 +64,9 @@ Route::prefix('user')
             ->whereNumber('plan')
             ->middleware('throttle:5,1')
             ->name('subscription.checkout');
+        Route::post('/subscription/checkout/abandon', [SubscriptionPurchaseController::class, 'abandonPendingCheckout'])
+            ->middleware('throttle:5,1')
+            ->name('subscription.abandon');
         Route::get('/subscription/checkout/success', [SubscriptionPurchaseController::class, 'success'])->name('subscription.success');
         Route::get('/subscription/checkout/cancelled', [SubscriptionPurchaseController::class, 'cancelled'])->name('subscription.cancelled');
         Route::post('/subscription/cancel', [SubscriptionPurchaseController::class, 'cancel'])->middleware('throttle:5,1')->name('subscription.cancel');
@@ -99,6 +120,9 @@ Route::prefix('user')
     });
 
 Route::prefix('admin')->name('admin.')->middleware('auth:admin')->group(function () {
+    Route::get('/service-requests', [AdminServiceRequestController::class, 'index'])->name('service-requests.index');
+    Route::get('/newsletter-subscribers', [AdminNewsletterSubscriberController::class, 'index'])->name('newsletter-subscribers.index');
+
     Route::controller(AdminDashboardController::class)->group(function () {
         Route::get('/index', 'index')->name('index');
         Route::get('/dashboard', 'dashboard')->name('dashboard');

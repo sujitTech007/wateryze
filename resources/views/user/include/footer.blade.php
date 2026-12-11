@@ -15,6 +15,10 @@
             @endif
         </div>
     @endif
+    <form id="checkout-return-form" action="{{ route('user.subscription.abandon') }}" method="post" hidden>
+        @csrf
+    </form>
+    <script src="{{ asset('public/user/js/checkout-return.js?v=1.0') }}" defer></script>
     <script src="{{ asset('public/user/js/toast-notifications.js?v=1.0') }}" defer></script>
     @if (config('services.google_maps.api_key'))
         <script src="{{ asset('public/user/js/address-autocomplete.js?v=1.1') }}" data-google-maps-api-key="{{ config('services.google_maps.api_key') }}" defer></script>

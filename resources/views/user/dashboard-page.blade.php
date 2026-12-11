@@ -234,7 +234,7 @@
             <div class="card-body"><h2 class="h5">Change password</h2><p class="text-muted">Confirm your current password before choosing a new one.</p>
                 <div class="row g-3">
                     <div class="col-md-4"><label class="form-label" for="current_password">Current password</label><input class="form-control" id="current_password" type="password" name="current_password" autocomplete="current-password" required></div>
-                    <div class="col-md-4"><label class="form-label" for="password">New password</label><input class="form-control" id="password" type="password" name="password" autocomplete="new-password" required></div>
+                    <div class="col-md-4"><label class="form-label" for="password">New password</label><input class="form-control" id="password" type="password" name="password" autocomplete="new-password" aria-describedby="password-requirements" required><small id="password-requirements" class="form-text text-muted">At least 8 characters with uppercase and lowercase letters, a number, and a symbol.</small>@error('password')<div class="text-danger small">{{ $message }}</div>@enderror</div>
                     <div class="col-md-4"><label class="form-label" for="password_confirmation">Confirm new password</label><input class="form-control" id="password_confirmation" type="password" name="password_confirmation" autocomplete="new-password" required></div>
                 </div>
             </div>

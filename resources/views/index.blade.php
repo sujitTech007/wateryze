@@ -393,6 +393,7 @@
 </section>
     <!-- info-section end -->
 
+    @include('include.faq-section', ['preview' => true])
 
     <!-- testimonial-section  -->
     <section class="testimonial-section">

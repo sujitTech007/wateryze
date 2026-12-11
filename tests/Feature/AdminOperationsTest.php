@@ -379,4 +379,31 @@ class AdminOperationsTest extends TestCase
             ->assertSessionHasNoErrors();
         $this->assertTrue(password_verify('New-secure-password-123!', $admin->fresh()->password));
     }
+
+    public function test_admin_password_update_rejects_a_weak_password(): void
+    {
+        $admin = Admin::create([
+            'name' => 'Operations Admin',
+            'email' => 'admin@example.test',
+            'password' => 'Existing-admin-password-123!',
+        ]);
+        $this->actingAs($admin, 'admin');
+
+        $this->put(route('admin.settings.password'), [
+            'current_password' => 'Existing-admin-password-123!',
+            'password' => 'weak-password-123',
+            'password_confirmation' => 'weak-password-123',
+        ])->assertSessionHasErrors('password');
+
+        $this->assertTrue(password_verify('Existing-admin-password-123!', $admin->fresh()->password));
+
+        $this->put(route('admin.settings.password'), [
+            'current_password' => 'Existing-admin-password-123!',
+            'password' => 'New-admin-password-123!',
+            'password_confirmation' => 'New-admin-password-123!',
+        ])->assertRedirect()
+            ->assertSessionHasNoErrors();
+
+        $this->assertTrue(password_verify('New-admin-password-123!', $admin->fresh()->password));
+    }
 }

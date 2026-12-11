@@ -194,70 +194,75 @@
                 <h3 class="text-white">Get Pure & Healthy <br> Drinking Water</h3>
             </div>
             <div class="inner-box">
-                <form action="#" method="post" class="request-form">
+                <form action="{{ route('service-request.submit') }}" method="POST" class="request-form">
+                    @csrf
                     <div class="row clearfix">
-                        <div class="col-lg-4 col-md-6 col-sm-12 form-group">
-                            <label>Choose a Service</label>
+                        <div class="col-lg-6 col-md-6 col-sm-12 form-group">
+                            <label for="service_interest">Service you are interested in</label>
                             <div class="select-box">
-                                <select class="selectmenu" id="ui-id-1">
-
-                                    <option selected="selected">Commercial Water Services</option>
-                                    <option>Water Filtration</option>
-                                    <option>Minarel Water Services</option>
+                                <select class="selectmenu @error('service_interest') is-invalid @enderror" id="service_interest" name="service_interest" required>
+                                    <option value="">Choose a service</option>
+                                    @foreach (\App\Models\ServiceRequest::SERVICE_OPTIONS as $value => $label)
+                                        <option value="{{ $value }}" @selected(old('service_interest') === $value)>{{ $label }}</option>
+                                    @endforeach
                                 </select>
                             </div>
+                            @error('service_interest')<div class="text-danger small">{{ $message }}</div>@enderror
                         </div>
-                        <div class="col-lg-4 col-md-6 col-sm-12 form-group">
-                            <label>Type of Service</label>
+                        <div class="col-lg-6 col-md-6 col-sm-12 form-group">
+                            <label for="request_type">How can we help?</label>
                             <div class="select-box">
-                                <select class="selectmenu" id="ui-id-2">
-                                    <option selected="selected">Type of Service</option>
-                                    <option>Service Type 01</option>
-                                    <option>Service Type 02</option>
-                                    <option>Service Type 03</option>
+                                <select class="selectmenu @error('request_type') is-invalid @enderror" id="request_type" name="request_type" required>
+                                    <option value="">Choose a request type</option>
+                                    @foreach (\App\Models\ServiceRequest::REQUEST_TYPE_OPTIONS as $value => $label)
+                                        <option value="{{ $value }}" @selected(old('request_type') === $value)>{{ $label }}</option>
+                                    @endforeach
                                 </select>
                             </div>
+                            @error('request_type')<div class="text-danger small">{{ $message }}</div>@enderror
                         </div>
-                        <div class="col-lg-4 col-md-6 col-sm-12 form-group">
-                            <label>No. of Bottles <span>(Optional)</span></label>
-                            <div class="select-box">
-                                <select class="selectmenu" id="ui-id-3">
-                                    <option selected="selected">No. of Bottles</option>
-                                    <option>Bottles 01</option>
-                                    <option>Bottles 02</option>
-                                    <option>Bottles 03</option>
-                                </select>
-                            </div>
+                        <div class="col-lg-6 col-md-6 col-sm-12 form-group">
+                            <label for="name">Your name</label>
+                            <input id="name" type="text" name="name" value="{{ old('name') }}" maxlength="120" autocomplete="name" placeholder="Enter your full name" class="@error('name') is-invalid @enderror" required>
+                            @error('name')<div class="text-danger small">{{ $message }}</div>@enderror
                         </div>
-                        <div class="col-lg-4 col-md-6 col-sm-12 form-group">
-                            <label>Your Name</label>
-                            <input type="text" name="name" placeholder="Provide full name" required="">
+                        <div class="col-lg-6 col-md-6 col-sm-12 form-group">
+                            <label for="business_name">Business name</label>
+                            <input id="business_name" type="text" name="business_name" value="{{ old('business_name') }}" maxlength="160" autocomplete="organization" placeholder="Enter your business name" class="@error('business_name') is-invalid @enderror" required>
+                            @error('business_name')<div class="text-danger small">{{ $message }}</div>@enderror
                         </div>
-                        <div class="col-lg-4 col-md-6 col-sm-12 form-group">
-                            <label>Email</label>
-                            <input type="email" name="email" placeholder="Enter valid email address" required="">
+                        <div class="col-lg-6 col-md-6 col-sm-12 form-group">
+                            <label for="email">Email address</label>
+                            <input id="email" type="email" name="email" value="{{ old('email') }}" maxlength="254" autocomplete="email" placeholder="name@example.com" class="@error('email') is-invalid @enderror" required>
+                            @error('email')<div class="text-danger small">{{ $message }}</div>@enderror
                         </div>
-                        <div class="col-lg-4 col-md-6 col-sm-12 form-group">
-                            <label>Address</label>
-                            <input type="text" name="address" placeholder="Enter address with zipcode" data-google-address-autocomplete data-google-address-full required="">
+                        <div class="col-lg-6 col-md-6 col-sm-12 form-group">
+                            <label for="phone">Phone number</label>
+                            <input id="phone" type="tel" name="phone" value="{{ old('phone') }}" maxlength="40" autocomplete="tel" inputmode="tel" placeholder="Enter your phone number" class="@error('phone') is-invalid @enderror" required>
+                            @error('phone')<div class="text-danger small">{{ $message }}</div>@enderror
+                        </div>
+                        <div class="col-lg-12 col-md-12 col-sm-12 form-group">
+                            <label for="location">Business location (city/province)</label>
+                            <input id="location" type="text" name="location" value="{{ old('location') }}" maxlength="160" autocomplete="address-level2" placeholder="e.g. Vancouver, British Columbia" class="@error('location') is-invalid @enderror" required>
+                            @error('location')<div class="text-danger small">{{ $message }}</div>@enderror
+                        </div>
+                        <div class="col-lg-12 col-md-12 col-sm-12 form-group">
+                            <label for="message">How can we help with your water treatment needs?</label>
+                            <textarea id="message" name="message" rows="4" maxlength="5000" placeholder="Tell us a little about your requirements" class="@error('message') is-invalid @enderror" required>{{ old('message') }}</textarea>
+                            @error('message')<div class="text-danger small">{{ $message }}</div>@enderror
                         </div>
                         <div class="col-lg-12 col-md-12 col-sm-12 form-group">
                             <div class="submit-box d-flex align-items-center justify-content-between">
-                                <div style="display:flex; align-items:center; gap:10px; font-size:14px; color:#555;">
-
-                                    <label style="display:flex; align-items:center; gap:6px; cursor:pointer; margin:0;">
-                                        <input type="checkbox" name="checkbox" style="margin:0; width:10px;">
-                                        <span>I agree with</span>
+                                <div>
+                                    <label for="consent" style="display:flex; align-items:flex-start; gap:8px; cursor:pointer; margin:0; font-size:14px; color:#555;">
+                                        <input id="consent" type="checkbox" name="consent" value="1" @checked(old('consent')) required>
+                                        <span>I agree that Wateryze may contact me about this request. I have read the <a href="{{ route('privacy') }}">Privacy Policy</a>.</span>
                                     </label>
-
-                                    <a href="{{ route('contact') }}" style="color:#007bff; text-decoration:none; font-weight:500;">
-                                        Terms & Conditions
-                                    </a>
-
+                                    @error('consent')<div class="text-danger small">{{ $message }}</div>@enderror
                                 </div>
 
                                 <div class="btn-box pull-right">
-                                    <a href="{{ route('contact') }}" class="theme-btn style-two">Get a free quote</a>
+                                    <button type="submit" class="theme-btn style-two">Send service request</button>
                                 </div>
                             </div>
                         </div>

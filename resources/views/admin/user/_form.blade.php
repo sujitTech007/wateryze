@@ -74,7 +74,8 @@
             <div class="col-12"><hr><h2 class="h5">Account password</h2></div>
             <div class="col-md-6">
                 <label class="form-label" for="password">Password @if (! $creating)<span class="text-muted">(leave blank to keep current)</span>@endif</label>
-                <input class="form-control" id="password" type="password" name="password" autocomplete="new-password" minlength="8" @required($creating)>
+                <input class="form-control" id="password" type="password" name="password" autocomplete="new-password" minlength="8" aria-describedby="password-requirements" @required($creating)>
+                <small id="password-requirements" class="form-text text-muted">At least 8 characters with uppercase and lowercase letters, a number, and a symbol.</small>
                 @error('password')<div class="text-danger small">{{ $message }}</div>@enderror
             </div>
             <div class="col-md-6">

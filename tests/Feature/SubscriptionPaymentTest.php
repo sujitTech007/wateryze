@@ -79,6 +79,18 @@ class SubscriptionPaymentTest extends TestCase
         $otherUser = User::factory()->create();
         $plan = SubscriptionPlan::query()->where('name', 'Premium')->firstOrFail();
         $attempt = $this->createAttempt($user, $plan, 'cs_test_cancelled');
+        Http::fake([
+            'https://api.stripe.com/v1/checkout/sessions/cs_test_cancelled' => Http::response([
+                'id' => 'cs_test_cancelled',
+                'status' => 'open',
+                'payment_status' => 'unpaid',
+            ]),
+            'https://api.stripe.com/v1/checkout/sessions/cs_test_cancelled/expire' => Http::response([
+                'id' => 'cs_test_cancelled',
+                'status' => 'expired',
+                'payment_status' => 'unpaid',
+            ]),
+        ]);
 
         $this->actingAs($otherUser)
             ->get(route('user.subscription.cancelled', ['attempt_id' => $attempt->id]))
@@ -107,6 +119,64 @@ class SubscriptionPaymentTest extends TestCase
             ->get(route('user.subscription.cancelled', ['attempt_id' => $attempt->id]));
 
         Mail::assertSent(SubscriptionPaymentFailure::class, 1);
+    }
+
+    public function test_returning_to_billing_expires_an_unpaid_checkout(): void
+    {
+        $user = User::factory()->create();
+        $plan = SubscriptionPlan::query()->where('name', 'Premium')->firstOrFail();
+        $attempt = $this->createAttempt($user, $plan, 'cs_test_abandoned');
+        Http::fake([
+            'https://api.stripe.com/v1/checkout/sessions/cs_test_abandoned' => Http::response([
+                'id' => 'cs_test_abandoned',
+                'status' => 'open',
+                'payment_status' => 'unpaid',
+            ]),
+            'https://api.stripe.com/v1/checkout/sessions/cs_test_abandoned/expire' => Http::response([
+                'id' => 'cs_test_abandoned',
+                'status' => 'expired',
+                'payment_status' => 'unpaid',
+            ]),
+        ]);
+
+        $this->actingAs($user)
+            ->post(route('user.subscription.abandon'))
+            ->assertOk()
+            ->assertJson(['status' => 'expired']);
+
+        $this->assertDatabaseHas('payment_attempts', [
+            'id' => $attempt->id,
+            'status' => 'expired',
+        ]);
+        $this->assertDatabaseCount('subscriptions', 0);
+        $this->assertDatabaseCount('invoices', 0);
+        Http::assertSent(fn ($request) => $request->url() === 'https://api.stripe.com/v1/checkout/sessions/cs_test_abandoned/expire');
+    }
+
+    public function test_returning_to_billing_fulfills_a_checkout_that_was_paid(): void
+    {
+        $user = User::factory()->create();
+        $plan = SubscriptionPlan::query()->where('name', 'Premium')->firstOrFail();
+        $attempt = $this->createAttempt($user, $plan, 'cs_test_returned_paid');
+        Http::fake([
+            'https://api.stripe.com/v1/checkout/sessions/cs_test_returned_paid' => Http::response(
+                $this->checkoutPayload($user, $plan, 'cs_test_returned_paid', 'paid'),
+            ),
+        ]);
+
+        $this->actingAs($user)
+            ->withSession(['pending_checkout_attempt_id' => $attempt->id])
+            ->post(route('user.subscription.abandon'))
+            ->assertOk()
+            ->assertJson(['status' => 'paid']);
+
+        $this->assertDatabaseHas('payment_attempts', [
+            'id' => $attempt->id,
+            'status' => 'paid',
+        ]);
+        $this->assertDatabaseCount('subscriptions', 1);
+        $this->assertDatabaseCount('invoices', 1);
+        Http::assertNotSent(fn ($request) => str_ends_with($request->url(), '/expire'));
     }
 
     public function test_stripe_checkout_error_is_shown_clearly_and_attempt_is_marked_failed(): void

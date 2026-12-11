@@ -42,27 +42,28 @@
                     <div class="inner-box">
                         <h2 class="title-text">Send a Message</h2>
                         <div class="form-inner">
-                            <form method="post" action="https://azim.commonsupport.com/Uaques/sendemail.php" id="contact-form" class="default-form">
+                            <form method="post" action="{{ route('contact.submit') }}" id="contact-form" class="default-form">
+                                @csrf
                                 <div class="row clearfix">
                                     <div class="col-lg-6 col-md-6 col-sm-12 form-group">
                                     <label>Your Name</label>
-                                        <input type="text" name="username"  required>
+                                        <input type="text" name="username" value="{{ old('username') }}" required maxlength="120">
                                     </div>
                                     <div class="col-lg-6 col-md-6 col-sm-12 form-group">
                                         <label>Email address</label>
-                                        <input type="email" name="email" required>
+                                        <input type="email" name="email" value="{{ old('email') }}" required maxlength="254">
                                     </div>
                                     <div class="col-lg-6 col-md-6 col-sm-12 form-group">
                                         <label>Business Type</label>
-                                        <input type="text" name="Business Type" required>
+                                        <input type="text" name="business_type" value="{{ old('business_type') }}" required maxlength="150">
                                     </div>
                                     <div class="col-lg-6 col-md-6 col-sm-12 form-group">
                                         <label>Phone</label>
-                                        <input type="text" name="phone" required>
+                                        <input type="text" name="phone" value="{{ old('phone') }}" required maxlength="40">
                                     </div>
                                     <div class="col-lg-12 col-md-12 col-sm-12 form-group">
                                         <label>Message</label>
-                                        <textarea name="message"></textarea>
+                                        <textarea name="message" required maxlength="5000">{{ old('message') }}</textarea>
                                     </div>
                                     <div class="col-lg-6 col-md-6 col-sm-12 form-group message-btn">
                                         <button type="submit" name="submit-form">Send Message</button>

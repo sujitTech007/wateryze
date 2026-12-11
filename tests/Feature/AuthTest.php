@@ -2,11 +2,14 @@
 
 namespace Tests\Feature;
 
+use App\Mail\EmailOtp;
 use App\Mail\WelcomeUser;
 use App\Models\Admin;
+use App\Models\Otp;
 use App\Models\SubscriptionPlan;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Symfony\Component\Mailer\Exception\TransportException;
@@ -34,10 +37,34 @@ class AuthTest extends TestCase
             'password_confirmation' => 'A-strong-password-123',
             'terms' => '1',
         ]);
-        $response->assertRedirect('/user/dashboard')->assertSessionHasNoErrors();
+        $response->assertRedirect(route('otp.show'))->assertSessionHasNoErrors();
+        $this->assertDatabaseCount('users', 0);
+        $this->assertGuest();
+
+        $code = null;
+        Mail::assertSent(EmailOtp::class, function (EmailOtp $mail) use (&$code): bool {
+            $code = $mail->code;
+
+            return $mail->hasTo('taylor@example.com')
+                && $mail->purpose === 'signup'
+                && preg_match('/^\d{4}$/', $mail->code) === 1
+                && str_contains($mail->render(), $mail->code);
+        });
+        $storedOtp = Otp::where('email', 'taylor@example.com')->firstOrFail();
+        $this->assertNotSame($code, $storedOtp->otp);
+        $this->assertTrue(Hash::check($code, $storedOtp->otp));
+
+        $this->get(route('otp.show'))
+            ->assertOk()
+            ->assertSee('Verify your email')
+            ->assertSee('name="otp"', false);
+
+        $this->post(route('otp.verify'), ['otp' => $code])
+            ->assertRedirect('/user/dashboard')
+            ->assertSessionHasNoErrors();
 
         $user = User::where('email', 'taylor@example.com')->firstOrFail();
-
+        $this->assertDatabaseCount('otps', 0);
         $this->assertAuthenticatedAs($user);
         $this->assertSame('user', $user->role);
         $this->assertSame('Taylor Example', $user->name);
@@ -47,12 +74,13 @@ class AuthTest extends TestCase
         $this->assertSame('ca', $user->phone_country);
         $this->assertSame('(555) 123-4567', $user->phone);
         $this->assertSame('+1 (555) 123-4567', $user->full_phone);
+        $this->assertNotNull($user->email_verified_at);
         $this->assertTrue(Hash::check('A-strong-password-123', $user->password));
         $this->get('/user/dashboard')
             ->assertOk()
             ->assertSee('Dashboard')
             ->assertSee('Welcome to your dashboard')
-            ->assertSee('Your account has been created successfully.');
+            ->assertSee('Your account has been verified and created successfully.');
         Mail::assertSent(WelcomeUser::class, function (WelcomeUser $mail) use ($user): bool {
             return $mail->hasTo($user->email)
                 && $mail->customer->is($user)
@@ -128,6 +156,7 @@ class AuthTest extends TestCase
         $this->get(route('login'))
             ->assertOk()
             ->assertSee('action="'.route('login.store').'"', false)
+            ->assertSee(route('password.forgot'), false)
             ->assertSee('name="email"', false)
             ->assertSee('name="password"', false)
             ->assertSee('name="remember"', false);
@@ -144,7 +173,105 @@ class AuthTest extends TestCase
             ->assertSee('country-phone.js', false)
             ->assertSee('name="phone"', false)
             ->assertSee('name="password_confirmation"', false)
+            ->assertSee('uppercase letter, a lowercase letter, a number, and a symbol')
             ->assertSee('data-password-toggle="password"', false);
+
+        $this->get(route('password.forgot'))
+            ->assertOk()
+            ->assertSee('action="'.route('password.forgot.send').'"', false)
+            ->assertSee('name="email"', false);
+    }
+
+    public function test_user_can_reset_password_after_verifying_email_otp(): void
+    {
+        Mail::fake();
+        $this->withoutMiddleware(ThrottleRequests::class);
+        $user = User::factory()->create([
+            'email' => 'member@example.com',
+            'password' => Hash::make('old-password-123'),
+        ]);
+
+        $this->post(route('password.forgot.send'), [
+            'email' => ' MEMBER@example.com ',
+        ])->assertRedirect(route('otp.show'));
+
+        $code = null;
+        Mail::assertSent(EmailOtp::class, function (EmailOtp $mail) use ($user, &$code): bool {
+            $code = $mail->code;
+
+            return $mail->hasTo($user->email)
+                && $mail->purpose === 'password_reset'
+                && str_contains($mail->render(), 'verify your email before changing');
+        });
+        $this->assertDatabaseHas('otps', [
+            'email' => $user->email,
+            'purpose' => 'password_reset',
+        ]);
+
+        $this->get(route('otp.show'))
+            ->assertOk()
+            ->assertSee('Verify password reset');
+        $this->from(route('otp.show'))
+            ->post(route('otp.verify'), ['otp' => '0000'])
+            ->assertRedirect(route('otp.show'))
+            ->assertSessionHasErrors('otp');
+        $this->assertGuest();
+
+        $this->post(route('otp.verify'), ['otp' => $code])
+            ->assertRedirect(route('password.reset.form'));
+        $this->assertDatabaseCount('otps', 0);
+
+        $this->get(route('password.reset.form'))
+            ->assertOk()
+            ->assertSee('name="password"', false)
+            ->assertSee('name="password_confirmation"', false)
+            ->assertSee('uppercase letter, a lowercase letter, a number, and a symbol');
+
+        $this->from(route('password.reset.form'))
+            ->post(route('password.reset.update'), [
+                'password' => 'new-password-456',
+                'password_confirmation' => 'different-password',
+            ])
+            ->assertRedirect(route('password.reset.form'))
+            ->assertSessionHasErrors('password');
+        $this->assertTrue(Hash::check('old-password-123', $user->fresh()->password));
+
+        $this->from(route('password.reset.form'))
+            ->post(route('password.reset.update'), [
+                'password' => 'weak-password-123',
+                'password_confirmation' => 'weak-password-123',
+            ])
+            ->assertRedirect(route('password.reset.form'))
+            ->assertSessionHasErrors('password');
+        $this->assertTrue(Hash::check('old-password-123', $user->fresh()->password));
+
+        $this->post(route('password.reset.update'), [
+            'password' => 'New-password-456!',
+            'password_confirmation' => 'New-password-456!',
+        ])->assertRedirect(route('login'))
+            ->assertSessionHas('status', 'Your password has been changed. Please sign in with your new password.');
+
+        $this->assertTrue(Hash::check('New-password-456!', $user->fresh()->password));
+        $this->assertFalse(Hash::check('old-password-123', $user->fresh()->password));
+        $this->assertGuest();
+
+        $this->post(route('login.store'), [
+            'email' => $user->email,
+            'password' => 'New-password-456!',
+        ])->assertRedirect(route('otp.show'));
+    }
+
+    public function test_password_reset_does_not_send_code_for_unknown_email(): void
+    {
+        Mail::fake();
+
+        $this->from(route('password.forgot'))
+            ->post(route('password.forgot.send'), ['email' => 'unknown@example.com'])
+            ->assertRedirect(route('password.forgot'))
+            ->assertSessionHasErrors('email');
+
+        Mail::assertNothingOutgoing();
+        $this->assertDatabaseCount('otps', 0);
     }
 
     public function test_registration_rejects_invalid_or_duplicate_data(): void
@@ -168,20 +295,60 @@ class AuthTest extends TestCase
         $this->get(route('signup'))->assertSee('data-toast-errors', false);
     }
 
-    public function test_registration_succeeds_and_shows_warning_when_welcome_email_delivery_fails(): void
+    public function test_registration_rejects_passwords_missing_required_character_types(): void
+    {
+        Mail::fake();
+        $this->withoutMiddleware(ThrottleRequests::class);
+
+        $registration = [
+            'first_name' => 'Taylor',
+            'last_name' => 'Example',
+            'email' => 'taylor@example.com',
+            'country_code' => '+1',
+            'phone' => '5551234567',
+            'terms' => '1',
+        ];
+
+        $weakPasswords = [
+            'lowercase123!' => 'must contain at least one uppercase and one lowercase letter',
+            'UPPERCASE123!' => 'must contain at least one uppercase and one lowercase letter',
+            'Uppercase!' => 'must contain at least one number',
+            'Uppercase123' => 'must contain at least one symbol',
+        ];
+
+        foreach ($weakPasswords as $weakPassword => $errorMessage) {
+            $this->from(route('signup'))
+                ->post(route('signup.store'), [
+                    ...$registration,
+                    'password' => $weakPassword,
+                    'password_confirmation' => $weakPassword,
+                ])
+                ->assertRedirect(route('signup'))
+                ->assertSessionHasErrors('password');
+
+            $this->get(route('signup'))
+                ->assertSee($errorMessage);
+        }
+
+        $this->assertDatabaseCount('users', 0);
+        $this->assertDatabaseCount('otps', 0);
+        Mail::assertNothingOutgoing();
+    }
+
+    public function test_registration_does_not_create_an_account_when_otp_email_delivery_fails(): void
     {
         Mail::shouldReceive('to')
             ->once()
             ->with('taylor@example.com')
             ->andReturn(new class
             {
-                public function send(WelcomeUser $mail): void
+                public function send(EmailOtp $mail): void
                 {
                     throw new TransportException('Mail server unavailable');
                 }
             });
 
-        $this->post(route('signup.store'), [
+        $this->from(route('signup'))->post(route('signup.store'), [
             'first_name' => 'Taylor',
             'last_name' => 'Example',
             'email' => 'taylor@example.com',
@@ -190,20 +357,18 @@ class AuthTest extends TestCase
             'password' => 'A-strong-password-123',
             'password_confirmation' => 'A-strong-password-123',
             'terms' => '1',
-        ])->assertRedirect('/user/dashboard');
+        ])->assertRedirect(route('signup'))
+            ->assertSessionHasErrors('email');
 
-        $user = User::where('email', 'taylor@example.com')->firstOrFail();
-        $this->assertAuthenticatedAs($user);
-
-        $this->get('/user/dashboard')
-            ->assertOk()
-            ->assertSee('Your account has been created successfully.')
-            ->assertSee('could not send the welcome email.')
-            ->assertSee('data-flash-warning', false);
+        $this->assertDatabaseMissing('users', ['email' => 'taylor@example.com']);
+        $this->assertDatabaseCount('otps', 0);
+        $this->assertGuest();
     }
 
     public function test_user_can_log_in_and_log_out(): void
     {
+        Mail::fake();
+
         $user = User::factory()->create([
             'email' => 'member@example.com',
             'password' => Hash::make('correct-password'),
@@ -213,8 +378,28 @@ class AuthTest extends TestCase
             'email' => ' MEMBER@example.com ',
             'password' => 'correct-password',
             'remember' => '1',
-        ])->assertRedirect('/user/dashboard');
+        ])->assertRedirect(route('otp.show'));
 
+        $this->assertGuest();
+        $code = null;
+        Mail::assertSent(EmailOtp::class, function (EmailOtp $mail) use ($user, &$code): bool {
+            $code = $mail->code;
+
+            return $mail->hasTo($user->email)
+                && $mail->purpose === 'login';
+        });
+
+        $this->get(route('otp.show'))->assertOk();
+        $this->from(route('otp.show'))->post(route('otp.verify'), ['otp' => '0000'])
+            ->assertRedirect(route('otp.show'))
+            ->assertSessionHasErrors('otp');
+        $this->assertDatabaseHas('otps', ['email' => $user->email, 'attempts' => 1]);
+        $this->assertGuest();
+
+        $this->post(route('otp.verify'), ['otp' => $code])
+            ->assertRedirect('/user/dashboard');
+
+        $this->assertDatabaseCount('otps', 0);
         $this->assertAuthenticatedAs($user);
         $this->get('/user/dashboard')
             ->assertOk()
@@ -229,6 +414,7 @@ class AuthTest extends TestCase
 
     public function test_login_rejects_incorrect_credentials(): void
     {
+        Mail::fake();
         User::factory()->create([
             'email' => 'member@example.com',
             'password' => Hash::make('correct-password'),
@@ -240,6 +426,74 @@ class AuthTest extends TestCase
         ])->assertRedirect(route('login'))
             ->assertSessionHasErrors('email');
 
+        $this->assertGuest();
+        Mail::assertNothingOutgoing();
+    }
+
+    public function test_expired_login_code_can_be_resent_and_verified(): void
+    {
+        Mail::fake();
+        $user = User::factory()->create([
+            'email' => 'member@example.com',
+            'password' => Hash::make('correct-password'),
+        ]);
+
+        $this->post(route('login.store'), [
+            'email' => $user->email,
+            'password' => 'correct-password',
+        ])->assertRedirect(route('otp.show'));
+
+        $originalCode = Mail::sent(EmailOtp::class)->first()->code;
+        $this->assertDatabaseCount('otps', 1);
+        $this->travel(11)->minutes();
+
+        $this->from(route('otp.show'))
+            ->post(route('otp.verify'), ['otp' => $originalCode])
+            ->assertRedirect(route('otp.show'))
+            ->assertSessionHasErrors('otp');
+        $this->assertGuest();
+
+        $this->post(route('otp.resend'))
+            ->assertRedirect(route('otp.show'));
+
+        $this->assertCount(2, Mail::sent(EmailOtp::class));
+        $this->assertDatabaseCount('otps', 1);
+        $newCode = Mail::sent(EmailOtp::class)->last()->code;
+        $this->post(route('otp.verify'), ['otp' => $newCode])
+            ->assertRedirect('/user/dashboard');
+
+        $this->assertDatabaseCount('otps', 0);
+        $this->assertAuthenticatedAs($user);
+    }
+
+    public function test_five_incorrect_codes_invalidate_the_otp(): void
+    {
+        Mail::fake();
+        $this->withoutMiddleware(ThrottleRequests::class);
+        $user = User::factory()->create([
+            'email' => 'member@example.com',
+            'password' => Hash::make('correct-password'),
+        ]);
+
+        $this->post(route('login.store'), [
+            'email' => $user->email,
+            'password' => 'correct-password',
+        ])->assertRedirect(route('otp.show'));
+        $this->get(route('otp.show'))->assertOk();
+
+        for ($attempt = 1; $attempt < 5; $attempt++) {
+            $this->from(route('otp.show'))
+                ->post(route('otp.verify'), ['otp' => '0000'])
+                ->assertRedirect(route('otp.show'))
+                ->assertSessionHasErrors('otp');
+        }
+
+        $this->from(route('otp.show'))
+            ->post(route('otp.verify'), ['otp' => '0000'])
+            ->assertRedirect(route('login'))
+            ->assertSessionHasErrors('email');
+
+        $this->assertDatabaseCount('otps', 0);
         $this->assertGuest();
     }
 

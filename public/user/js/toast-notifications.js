@@ -40,6 +40,18 @@
         return;
     }
 
+    if (window.Swal && typeof window.Swal.fire === 'function') {
+        flashMessages.forEach(function (item) {
+            window.Swal.fire({
+                icon: item.type === 'error' ? 'error' : (item.type === 'warning' ? 'warning' : 'success'),
+                title: item.type === 'error' ? 'Please try again' : (item.type === 'warning' ? 'Please note' : 'Thank you!'),
+                text: item.message,
+                confirmButtonColor: '#0876b9'
+            });
+        });
+        return;
+    }
+
     const container = document.createElement('div');
     container.setAttribute('aria-live', 'polite');
     container.setAttribute('aria-relevant', 'additions');

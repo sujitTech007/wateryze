@@ -2,9 +2,20 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\ContactUsConfirmation;
+use App\Mail\NewsletterSubscriptionConfirmation;
+use App\Mail\ServiceRequestConfirmation;
+use App\Models\NewsletterSubscriber;
+use App\Models\ServiceRequest;
 use App\Models\SubscriptionPlan;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Validation\Rule;
+use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 
 class FrontController extends Controller
 {
@@ -15,6 +26,7 @@ class FrontController extends Controller
                 ->where('status', 'active')
                 ->orderBy('amount')
                 ->get(),
+            'faqs' => $this->faqItems(),
         ]);
     }
 
@@ -26,6 +38,51 @@ class FrontController extends Controller
     public function service(): View
     {
         return view('service');
+    }
+
+    public function submitServiceRequest(Request $request): RedirectResponse
+    {
+        if (is_string($request->input('email'))) {
+            $request->merge(['email' => mb_strtolower(trim($request->input('email')))]);
+        }
+
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:120'],
+            'business_name' => ['required', 'string', 'max:160'],
+            'email' => ['required', 'email', 'max:254'],
+            'phone' => ['required', 'string', 'max:40'],
+            'service_interest' => ['required', Rule::in(array_keys(ServiceRequest::SERVICE_OPTIONS))],
+            'request_type' => ['required', Rule::in(array_keys(ServiceRequest::REQUEST_TYPE_OPTIONS))],
+            'location' => ['required', 'string', 'max:160'],
+            'message' => ['required', 'string', 'max:5000'],
+            'consent' => ['accepted'],
+        ]);
+
+        unset($data['consent']);
+        $data['consented_at'] = now();
+
+        $serviceRequest = ServiceRequest::query()->create($data);
+
+        try {
+            Mail::to($serviceRequest->email)->send(new ServiceRequestConfirmation($serviceRequest));
+            $serviceRequest->forceFill(['confirmation_sent_at' => now()])->save();
+        } catch (TransportExceptionInterface $exception) {
+            Log::error('Service request confirmation email could not be delivered.', [
+                'service_request_id' => $serviceRequest->id,
+                'email' => $serviceRequest->email,
+                'reason' => $exception->getMessage(),
+            ]);
+
+            return redirect()->route('service')->with(
+                'warning',
+                'Your request was received, but we could not send the confirmation email. Our team can still follow up using the details you provided.',
+            );
+        }
+
+        return redirect()->route('service')->with(
+            'success',
+            'Thank you, '.$serviceRequest->name.'. Your service request was received, and a confirmation email has been sent to '.$serviceRequest->email.'.',
+        );
     }
 
     public function industry(): View
@@ -49,8 +106,136 @@ class FrontController extends Controller
         return view('contact');
     }
 
+    public function subscribeNewsletter(Request $request): JsonResponse|RedirectResponse
+    {
+        if (is_string($request->input('email'))) {
+            $request->merge(['email' => mb_strtolower(trim($request->input('email')))]);
+        }
+
+        $validated = $request->validate([
+            'email' => ['required', 'email', 'max:254', 'unique:newsletter_subscribers,email'],
+        ], [
+            'email.unique' => 'This email is already subscribed.',
+        ]);
+
+        $subscriber = NewsletterSubscriber::query()->create([
+            'email' => $validated['email'],
+            'subscribed_at' => now(),
+        ]);
+
+        try {
+            Mail::to($subscriber->email)->send(new NewsletterSubscriptionConfirmation($subscriber->email));
+        } catch (TransportExceptionInterface $exception) {
+            Log::error('Newsletter subscription confirmation email could not be delivered.', [
+                'newsletter_subscriber_id' => $subscriber->id,
+                'email' => $subscriber->email,
+                'reason' => $exception->getMessage(),
+            ]);
+
+            $message = 'Your email was saved, but we could not send a confirmation email. Please contact info@wateryze.com if you need help.';
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'status' => 'warning',
+                    'message' => $message,
+                ]);
+            }
+
+            return back()->with(
+                'warning',
+                $message,
+            );
+        }
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Thank you for subscribing',
+            ]);
+        }
+
+        return back()->with('success', 'Thank you for subscribing');
+    }
+
+    public function submitContact(Request $request): RedirectResponse
+    {
+        $contact = $request->validate([
+            'username' => ['required', 'string', 'max:120'],
+            'email' => ['required', 'email', 'max:254'],
+            'business_type' => ['required', 'string', 'max:150'],
+            'phone' => ['required', 'string', 'max:40'],
+            'message' => ['required', 'string', 'max:5000'],
+        ]);
+
+        try {
+            Mail::to($contact['email'])->send(new ContactUsConfirmation(
+                name: $contact['username'],
+                email: $contact['email'],
+                businessType: $contact['business_type'],
+                phone: $contact['phone'],
+                contactMessage: $contact['message'],
+            ));
+        } catch (TransportExceptionInterface $exception) {
+            Log::error('Contact confirmation email could not be delivered.', [
+                'email' => $contact['email'],
+                'reason' => $exception->getMessage(),
+            ]);
+
+            return redirect()->route('contact')->with(
+                'error',
+                'We could not send your message right now. Please try again or email info@wateryze.com.',
+            );
+        }
+
+        return redirect()->route('contact')->with(
+            'success',
+            'Thank you for contacting Wateryze. We have sent a confirmation email to '.$contact['email'].'.',
+        );
+    }
+
     public function terms(): View
     {
         return view('terms-condition');
+    }
+
+    public function privacy(): View
+    {
+        return view('privacy-policy');
+    }
+
+    public function faq(): View
+    {
+        return view('faq', [
+            'faqs' => $this->faqItems(),
+        ]);
+    }
+
+    private function faqItems(): array
+    {
+        return [
+            [
+                'question' => 'What is Wateryze?',
+                'answer' => 'Wateryze helps businesses manage wastewater treatment and compliance with subscription-based services that may include pre-calibrated kits, water monitoring, reporting tools, and expert support.',
+            ],
+            [
+                'question' => 'What is included in a subscription plan?',
+                'answer' => 'Plan features vary. Review the current plan details on our subscription page to see the services and features included with each option.',
+            ],
+            [
+                'question' => 'Does every plan include water monitoring?',
+                'answer' => 'Water monitoring is available with eligible plans. Check the plan details on the subscription page for current availability.',
+            ],
+            [
+                'question' => 'When does my subscription become active?',
+                'answer' => 'Payments are processed by Stripe. Your subscription is activated after Stripe confirms that payment was successful.',
+            ],
+            [
+                'question' => 'How can I get help or ask about a plan?',
+                'answer' => 'Use the contact page to send our team a message, or email info@wateryze.com.',
+            ],
+            [
+                'question' => 'Where can I find more information about billing and terms?',
+                'answer' => 'Subscription pricing and plan details are available on the subscription page. Please also review our Terms & Conditions for the terms that apply to using Wateryze.',
+            ],
+        ];
     }
 }

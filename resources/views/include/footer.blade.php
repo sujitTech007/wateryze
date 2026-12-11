@@ -99,18 +99,30 @@
             <div class="auto-container">
                 <div class="inner-box clearfix">
                     <div class="subscribe-form pull-left">
-                        <form action="#" method="post" class="subscribe-form">
+                        <form action="{{ route('newsletter.subscribe') }}" method="POST" class="subscribe-form"
+                            data-newsletter-form novalidate>
+                            @csrf
                             <div class="form-group">
-                                <input 
-                                    type="email" 
-                                    name="email" 
-                                    placeholder="Email address to subscribe" 
+                                <input
+                                    type="email"
+                                    name="email"
+                                    value="{{ old('email') }}"
+                                    placeholder="Email address to subscribe"
+                                    maxlength="254"
+                                    autocomplete="email"
+                                    aria-label="Email address to subscribe"
+                                    aria-describedby="newsletter-subscribe-feedback"
                                     required
                                 >
                                 <button type="submit" class="theme-btn style-two">
                                     Subscribe
                                 </button>
                             </div>
+                            <div id="newsletter-subscribe-feedback" class="small mt-2"
+                                data-newsletter-feedback role="status" aria-live="polite" hidden></div>
+                            @error('email')
+                                <div class="text-danger small" role="alert">{{ $message }}</div>
+                            @enderror
                         </form>
 
                     </div>
@@ -144,7 +156,9 @@
                                         <li><a href="{{ route('service') }}">Why Choose Us</a></li>
                                         <li><a href="{{ route('industry') }}">Industries We Serve</a></li>
                                         <li><a href="{{ route('contact') }}">Contact us</a></li>
+                                        <li><a href="{{ route('faq') }}">FAQs</a></li>
                                         <li><a href="{{ route('terms') }}">Terms & Conditions</a></li>
+                                        <li><a href="{{ route('privacy') }}">Privacy & Cookies Policy</a></li>
                                     </ul>
                                 </div>
                             </div>
@@ -168,7 +182,7 @@
                                     <ul class="list clearfix">
                                         <li>Vancouver - British Columbia</li>
                                         <!-- <li>Call Us <a href="tel:12078761059">+1 207-876-1059</a></li> -->
-                                        <li>E-mail: <a href="mailto:info@example.com"> info@wateryze.com</a></li>
+                                        <li>E-mail: <a href="mailto:info@wateryze.com"> info@wateryze.com</a></li>
                                     </ul>
                                 </div>
                             </div>
@@ -205,6 +219,16 @@
 
     <!-- main-js -->
     <script src="{{ asset('public/front/js/script.js') }}"></script>
+    <script src="{{ asset('public/front/js/newsletter-subscription.js?v=1.0') }}" defer></script>
+    @if (request()->routeIs('contact'))
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    @endif
+    @auth
+        <form id="checkout-return-form" action="{{ route('user.subscription.abandon') }}" method="post" hidden>
+            @csrf
+        </form>
+        <script src="{{ asset('public/user/js/checkout-return.js?v=1.0') }}" defer></script>
+    @endauth
     @if (session('success') || session('error') || session('warning') || $errors->any())
         <div hidden>
             @foreach (['success', 'error', 'warning'] as $flashType)

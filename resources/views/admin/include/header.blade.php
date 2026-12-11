@@ -205,6 +205,30 @@
 
                 </li>
 
+                <li class="nav-item">
+
+                    <a href="{{ route('admin.service-requests.index') }}" class="nav-link {{ request()->routeIs('admin.service-requests.*') ? 'active' : '' }}">
+
+                        <i class="fas fa-envelope"></i>
+
+                        <span>Service Requests</span>
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a href="{{ route('admin.newsletter-subscribers.index') }}" class="nav-link {{ request()->routeIs('admin.newsletter-subscribers.*') ? 'active' : '' }}">
+
+                        <i class="fas fa-envelope-open-text"></i>
+
+                        <span>Newsletter Subscribers</span>
+
+                    </a>
+
+                </li>
+
                {{-- <li class="nav-item">
 
                     <a href="{{ route('admin.partner-labs') }}" class="nav-link {{ request()->routeIs('admin.partner-labs*') ? 'active' : '' }}">

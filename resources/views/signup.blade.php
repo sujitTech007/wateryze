@@ -56,9 +56,9 @@
                         </label>
                         <input id="country_code" name="country_code" type="text"
                             class="form-control @error('country_code') is-invalid @enderror"
-                            value="{{ old('country_code', '+91') }}" maxlength="4" autocomplete="tel-country-code"
-                            inputmode="tel" pattern="\+[1-9][0-9]{0,2}" placeholder="+91"
-                            title="Enter a country calling code, for example +91 or +1." required>
+                            value="{{ old('country_code', '+1') }}" maxlength="4" autocomplete="tel-country-code"
+                            inputmode="tel" pattern="\+[1-9][0-9]{0,2}" placeholder="+1"
+                            title="Enter a country calling code, for example +1." required>
                         <input id="phone_country" name="phone_country" type="hidden" value="{{ old('phone_country') }}">
                         @error('country_code')
                             <div class="text-danger small">{{ $message }}</div>
@@ -75,10 +75,13 @@
                         <label for="password" class="form-label mb-0">Password</label>
                         <input id="password" name="password" type="password"
                             class="form-control @error('password') is-invalid @enderror"
-                            autocomplete="new-password" minlength="8" required>
+                            autocomplete="new-password" minlength="8" aria-describedby="password-requirements" required>
                         @error('password')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
+                        <div id="password-requirements" class="form-text">
+                            Use at least 8 characters, including an uppercase letter, a lowercase letter, a number, and a symbol.
+                        </div>
                         <span style="position:absolute; right:25px; top:38px; cursor:pointer;">👁</span>
                         <!-- <button class="btn btn-outline-secondary mt-1" type="button" data-password-toggle="password"
                             aria-label="Show password" aria-pressed="false">Show password</button> -->
@@ -99,8 +102,8 @@
                     <input id="terms" name="terms" class="form-check-input @error('terms') is-invalid @enderror"
                         type="checkbox" value="1" @checked(old('terms')) required>
                     <label for="terms" class="form-check-label" style="font-size: 14px;">
-                        I agree to all the <a href="{{ route('terms') }}">Terms</a> and
-                        <a href="{{ route('terms') }}">Privacy Policies</a>
+                        I agree to the <a href="{{ route('terms') }}">Terms</a> and have read the
+                        <a href="{{ route('privacy') }}">Privacy Policy</a>.
                     </label>
                     @error('terms')
                         <div class="invalid-feedback d-block">{{ $message }}</div>

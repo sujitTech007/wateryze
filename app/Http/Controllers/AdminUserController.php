@@ -134,7 +134,7 @@ class AdminUserController extends Controller
             'province' => ['nullable', 'string', 'max:100'],
             'postal_code' => ['nullable', 'string', 'max:20'],
             'country' => ['nullable', 'string', 'max:100'],
-            'password' => [$creating ? 'required' : 'nullable', 'confirmed', Password::min(8)],
+            'password' => [$creating ? 'required' : 'nullable', 'confirmed', Password::defaults()],
         ]);
     }
 }

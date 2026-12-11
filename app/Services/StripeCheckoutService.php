@@ -74,6 +74,20 @@ class StripeCheckoutService
         return $this->request('GET', '/checkout/sessions/'.rawurlencode($sessionId));
     }
 
+    public function expireCheckoutSession(string $sessionId): array
+    {
+        if (! preg_match('/^cs_[A-Za-z0-9_]+$/', $sessionId)) {
+            throw new StripePaymentException('The checkout session reference is invalid.');
+        }
+
+        return $this->request(
+            'POST',
+            '/checkout/sessions/'.rawurlencode($sessionId).'/expire',
+            [],
+            'wateryze-expire-'.$sessionId,
+        );
+    }
+
     public function cancelSubscriptionAtPeriodEnd(string $stripeSubscriptionId): array
     {
         if (! preg_match('/^sub_[A-Za-z0-9_]+$/', $stripeSubscriptionId)) {

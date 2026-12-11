@@ -30,7 +30,8 @@
                     </div>
                     <div class="col-md-4">
                         <label class="form-label" for="password">New password</label>
-                        <input class="form-control" id="password" name="password" type="password" autocomplete="new-password" required>
+                        <input class="form-control" id="password" name="password" type="password" autocomplete="new-password" aria-describedby="password-requirements" required>
+                        <small id="password-requirements" class="form-text text-muted">At least 8 characters with uppercase and lowercase letters, a number, and a symbol.</small>
                     </div>
                     <div class="col-md-4">
                         <label class="form-label" for="password_confirmation">Confirm new password</label>

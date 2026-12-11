@@ -24,8 +24,30 @@ use Symfony\Component\HttpFoundation\Response;
 
 class SubscriptionPurchaseController extends Controller
 {
-    public function index(Request $request): View
+    public function index(
+        Request $request,
+        StripeCheckoutService $stripe,
+        SubscriptionPaymentProcessor $processor,
+    ): View
     {
+        try {
+            $checkoutState = $this->closeReturnedCheckout($request, $stripe, $processor, 'expired');
+            if ($checkoutState === 'expired') {
+                $request->session()->flash('status', 'The unpaid checkout was closed. You can start a new checkout whenever you are ready.');
+            } elseif ($checkoutState === 'paid') {
+                $request->session()->flash('status', 'Payment confirmed. Your subscription is active.');
+            }
+        } catch (StripePaymentException|ConnectionException $exception) {
+            Log::warning('A returned checkout could not be verified or expired.', [
+                'user_id' => $request->user()->id,
+                'reason' => $exception->getMessage(),
+            ]);
+            $request->session()->flash(
+                'warning',
+                'We could not confirm the checkout status yet. Please refresh this page or contact support.',
+            );
+        }
+
         $user = $request->user();
         $subscriptions = $user->subscriptions()
             ->with('plan')
@@ -43,6 +65,34 @@ class SubscriptionPurchaseController extends Controller
             'invoices' => $invoices,
             'waterMonitoringAccess' => $user->hasWaterMonitoringAccess(),
         ]);
+    }
+
+    public function abandonPendingCheckout(
+        Request $request,
+        StripeCheckoutService $stripe,
+        SubscriptionPaymentProcessor $processor,
+    ): \Illuminate\Http\JsonResponse {
+        try {
+            $status = $this->closeReturnedCheckout($request, $stripe, $processor, 'expired');
+        } catch (StripePaymentException|ConnectionException $exception) {
+            Log::warning('A checkout returned to the browser could not be verified or expired.', [
+                'user_id' => $request->user()->id,
+                'reason' => $exception->getMessage(),
+            ]);
+
+            return response()->json(['status' => 'pending'], 503);
+        }
+
+        if ($status === 'expired') {
+            $request->session()->flash(
+                'status',
+                'The unpaid checkout was closed. You can start a new checkout whenever you are ready.',
+            );
+        } elseif ($status === 'paid') {
+            $request->session()->flash('status', 'Payment confirmed. Your subscription is active.');
+        }
+
+        return response()->json(['status' => $status]);
     }
 
     public function downloadInvoice(Request $request, int $invoice): Response
@@ -168,6 +218,8 @@ class SubscriptionPurchaseController extends Controller
             ]);
         });
 
+        $request->session()->put('pending_checkout_attempt_id', $attempt->id);
+
         return redirect()->away($session['url']);
     }
 
@@ -203,6 +255,8 @@ class SubscriptionPurchaseController extends Controller
             ]);
         }
 
+        $this->forgetPendingCheckout($request, $attempt);
+
         if ($subscription->water_monitoring_enabled) {
             return redirect()->route('user.water-monitoring')
                 ->with('status', 'Payment confirmed. Your Premium water-monitoring access is active.');
@@ -212,7 +266,12 @@ class SubscriptionPurchaseController extends Controller
             ->with('status', 'Payment confirmed. Your subscription is active.');
     }
 
-    public function cancelled(Request $request, SubscriptionPaymentNotifier $notifier): RedirectResponse
+    public function cancelled(
+        Request $request,
+        StripeCheckoutService $stripe,
+        SubscriptionPaymentNotifier $notifier,
+        SubscriptionPaymentProcessor $processor,
+    ): RedirectResponse
     {
         $validated = $request->validate([
             'attempt_id' => ['nullable', 'integer', 'min:1'],
@@ -226,7 +285,33 @@ class SubscriptionPurchaseController extends Controller
                 ->first();
 
             if ($attempt !== null) {
-                $attempt->update(['status' => 'cancelled']);
+                try {
+                    $checkoutState = $this->closeCheckout($attempt, $stripe, $processor, 'cancelled');
+                } catch (StripePaymentException|ConnectionException $exception) {
+                    Log::warning('A cancelled checkout could not be verified.', [
+                        'payment_attempt_id' => $attempt->id,
+                        'reason' => $exception->getMessage(),
+                    ]);
+
+                    return redirect()->route('user.subscription')->withErrors([
+                        'payment' => 'We could not confirm whether the checkout was cancelled. No payment record was changed.',
+                    ]);
+                }
+
+                if ($checkoutState === 'paid') {
+                    $this->forgetPendingCheckout($request, $attempt);
+
+                    return redirect()->route('user.subscription')
+                        ->with('status', 'Payment was confirmed. Your subscription is active.');
+                }
+
+                if ($checkoutState === 'pending') {
+                    return redirect()->route('user.subscription')->withErrors([
+                        'payment' => 'Stripe is still processing this checkout. Please refresh your billing page in a moment.',
+                    ]);
+                }
+
+                $this->forgetPendingCheckout($request, $attempt);
                 $notifier->sendFailure(
                     $attempt,
                     'Checkout was cancelled before Stripe confirmed payment. You can safely try again from your billing page.',
@@ -270,5 +355,101 @@ class SubscriptionPurchaseController extends Controller
         $subscription->update(['auto_renew' => false]);
 
         return back()->with('status', 'Cancellation is scheduled at the end of the current billing period.');
+    }
+
+    private function closeReturnedCheckout(
+        Request $request,
+        StripeCheckoutService $stripe,
+        SubscriptionPaymentProcessor $processor,
+        string $expiredStatus,
+    ): string {
+        $attemptId = $request->session()->get('pending_checkout_attempt_id');
+
+        if ($attemptId === null) {
+            $attemptId = $request->user()->paymentAttempts()
+                ->where('status', 'pending')
+                ->whereNotNull('stripe_checkout_session_id')
+                ->latest('id')
+                ->value('id');
+
+            if ($attemptId === null) {
+                return 'no_pending';
+            }
+        }
+
+        $attempt = $request->user()->paymentAttempts()
+            ->whereKey($attemptId)
+            ->where('status', 'pending')
+            ->first();
+
+        if ($attempt === null) {
+            $request->session()->forget('pending_checkout_attempt_id');
+
+            return 'no_pending';
+        }
+
+        $status = $this->closeCheckout($attempt, $stripe, $processor, $expiredStatus);
+
+        if ($status !== 'pending') {
+            $this->forgetPendingCheckout($request, $attempt);
+        }
+
+        return $status;
+    }
+
+    private function closeCheckout(
+        PaymentAttempt $attempt,
+        StripeCheckoutService $stripe,
+        SubscriptionPaymentProcessor $processor,
+        string $expiredStatus,
+    ): string {
+        if (! $attempt->stripe_checkout_session_id) {
+            return 'pending';
+        }
+
+        $checkout = $stripe->retrieveCheckoutSession($attempt->stripe_checkout_session_id);
+        $status = $this->handleCheckoutStatus($attempt, $checkout, $processor, $expiredStatus);
+
+        if ($status !== 'open') {
+            return $status;
+        }
+
+        try {
+            $checkout = $stripe->expireCheckoutSession($attempt->stripe_checkout_session_id);
+        } catch (StripePaymentException) {
+            $checkout = $stripe->retrieveCheckoutSession($attempt->stripe_checkout_session_id);
+        }
+
+        return $this->handleCheckoutStatus($attempt, $checkout, $processor, $expiredStatus);
+    }
+
+    private function handleCheckoutStatus(
+        PaymentAttempt $attempt,
+        array $checkout,
+        SubscriptionPaymentProcessor $processor,
+        string $expiredStatus,
+    ): string {
+        if (($checkout['id'] ?? null) !== $attempt->stripe_checkout_session_id) {
+            throw new StripePaymentException('Stripe returned a different checkout session.');
+        }
+
+        if (($checkout['payment_status'] ?? null) === 'paid') {
+            return $processor->fulfillCheckout($checkout) === null ? 'pending' : 'paid';
+        }
+
+        if (($checkout['status'] ?? null) === 'expired') {
+            $attempt->update(['status' => $expiredStatus]);
+
+            return 'expired';
+        }
+
+        return ($checkout['status'] ?? null) === 'open' ? 'open' : 'pending';
+    }
+
+    private function forgetPendingCheckout(Request $request, PaymentAttempt $attempt): void
+    {
+        if ((int) $request->session()->get('pending_checkout_attempt_id') === $attempt->id) {
+            $request->session()->forget('pending_checkout_attempt_id');
+        }
     }
 }

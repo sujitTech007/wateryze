@@ -33,6 +33,10 @@
                     @enderror
                 </div>
 
+                <p class="text-end mb-3">
+                    <a href="{{ route('password.forgot') }}">Forgot password?</a>
+                </p>
+
                 <div class="form-check mb-4">
                     <input id="remember" name="remember" class="form-check-input" type="checkbox" value="1"
                         @checked(old('remember'))>
