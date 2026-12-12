@@ -172,12 +172,15 @@ class AuthTest extends TestCase
             ->assertSee('intl-tel-input@25.15.1', false)
             ->assertSee('country-phone.js', false)
             ->assertSee('name="phone"', false)
-            ->assertSee('pattern="[0-9]{10}"', false)
+            ->assertSee('type="tel"', false)
+            ->assertSee('inputmode="numeric"', false)
             ->assertSee('maxlength="10"', false)
             ->assertSee('id="email-error"', false)
             ->assertSee('name="password_confirmation"', false)
             ->assertSee('uppercase letter, a lowercase letter, a number, and a symbol')
-            ->assertSee('data-password-toggle="password"', false);
+            ->assertSee('data-password-toggle="password"', false)
+            ->assertSee('data-password-toggle="password_confirmation"', false)
+            ->assertSee('fas fa-eye', false);
 
         $this->get(route('password.forgot'))
             ->assertOk()

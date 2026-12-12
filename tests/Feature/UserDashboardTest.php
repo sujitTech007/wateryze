@@ -253,6 +253,70 @@ class UserDashboardTest extends TestCase
         $this->assertDatabaseMissing('water_readings', ['id' => $reading->id]);
     }
 
+    public function test_site_name_must_be_unique_for_each_user_when_creating_or_editing(): void
+    {
+        $user = User::factory()->create();
+        $this->actingAs($user);
+
+        $site = $user->sites()->create($this->siteData());
+        $anotherSite = $user->sites()->create($this->siteData(['name' => 'Another site']));
+
+        $this->postJson(route('user.site-locations.check-name'), [
+            'name' => $site->name,
+        ])->assertOk()->assertJson(['available' => false]);
+        $this->postJson(route('user.site-locations.check-name'), [
+            'name' => $site->name,
+            'site_id' => $site->id,
+        ])->assertOk()->assertJson(['available' => true]);
+
+        $createResponse = $this->from(route('user.site-locations.create'))
+            ->post(route('user.site-locations.store'), $this->siteData());
+        $createResponse->assertRedirect(route('user.site-locations.create'))
+            ->assertSessionHasErrors('name')
+            ->assertSessionHas('errors', fn ($errors) => $errors->first('name') === 'A site with this name already exists');
+        $this->get(route('user.site-locations.create'))
+            ->assertSee('A site with this name already exists')
+            ->assertSee('is-invalid', false);
+
+        $updateResponse = $this->from(route('user.site-locations.edit', $anotherSite))
+            ->put(route('user.site-locations.update', $anotherSite), $this->siteData());
+        $updateResponse->assertRedirect(route('user.site-locations.edit', $anotherSite))
+            ->assertSessionHasErrors('name')
+            ->assertSessionHas('errors', fn ($errors) => $errors->first('name') === 'A site with this name already exists');
+        $this->get(route('user.site-locations.edit', $anotherSite))
+            ->assertSee('A site with this name already exists')
+            ->assertSee('is-invalid', false);
+
+        $this->put(route('user.site-locations.update', $site), $this->siteData())
+            ->assertRedirect(route('user.site-locations'))
+            ->assertSessionHasNoErrors();
+
+        $otherUser = User::factory()->create();
+        $this->actingAs($otherUser)
+            ->post(route('user.site-locations.store'), $this->siteData())
+            ->assertRedirect(route('user.site-locations'))
+            ->assertSessionHasNoErrors();
+        $this->assertSame(1, $otherUser->sites()->count());
+    }
+
+    public function test_empty_site_creation_shows_errors_under_each_required_field(): void
+    {
+        $user = User::factory()->create();
+        $this->actingAs($user);
+
+        $this->from(route('user.site-locations.create'))
+            ->post(route('user.site-locations.store'), [])
+            ->assertRedirect(route('user.site-locations.create'))
+            ->assertSessionHasErrors(['name', 'address', 'city', 'province', 'country']);
+
+        $page = $this->get(route('user.site-locations.create'));
+        foreach (['name', 'address', 'city', 'province', 'country'] as $field) {
+            $page->assertSee('name="'.$field.'"', false)
+                ->assertSee('The '.$field.' field is required.')
+                ->assertSee('class="form-control  is-invalid " name="'.$field.'"', false);
+        }
+    }
+
     public function test_site_and_reminder_crud_pages_are_separate_and_scoped_to_the_signed_in_user(): void
     {
         $user = User::factory()->create();
@@ -266,7 +330,10 @@ class UserDashboardTest extends TestCase
         $this->get(route('user.site-locations.create'))
             ->assertOk()
             ->assertSee('Add a site')
-            ->assertSee(route('user.site-locations.store'), false);
+            ->assertSee('novalidate', false)
+            ->assertSee(route('user.site-locations.store'), false)
+            ->assertSee(route('user.site-locations.check-name'), false)
+            ->assertSee('site-name-validation.js', false);
 
         $site = $user->sites()->create($this->siteData());
         $this->get(route('user.site-locations'))

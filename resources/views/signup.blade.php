@@ -53,7 +53,7 @@
                         <label for="phone" class="form-label mb-0">Phone Number</label>
                         <input id="phone" name="phone" type="tel"
                             class="form-control @error('phone') is-invalid @enderror"
-                            value="{{ old('phone') }}" minlength="10" maxlength="10" autocomplete="tel"
+                            value="{{ old('phone') }}" maxlength="10" autocomplete="tel"
                             inputmode="numeric" pattern="[0-9]{10}" placeholder="10-digit phone number"
                             title="Enter exactly 10 digits." aria-describedby="phone-error" required>
                         <label id="country-code-label" for="country_code" class="form-label small mt-2 mb-0">
@@ -78,28 +78,35 @@
                 <div class="row">
                     <div class="col-md-6 mb-2">
                         <label for="password" class="form-label mb-0">Password</label>
-                        <input id="password" name="password" type="password"
-                            class="form-control @error('password') is-invalid @enderror"
-                            autocomplete="new-password" minlength="8" aria-describedby="password-requirements" required>
-                        @error('password')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
+                        <div class="position-relative">
+                            <input id="password" name="password" type="password"
+                                class="form-control pe-5 @error('password') is-invalid @enderror"
+                                autocomplete="new-password" minlength="8" aria-describedby="password-requirements" required>
+                            <button type="button"
+                                class="btn p-0 border-0 bg-transparent position-absolute top-50 end-0 translate-middle-y me-3 text-secondary"
+                                data-password-toggle="password" aria-label="Show password" aria-pressed="false">
+                                <i class="fas fa-eye" aria-hidden="true"></i>
+                            </button>
+                            @error('password')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
                         <div id="password-requirements" class="form-text">
                             Use at least 8 characters, including an uppercase letter, a lowercase letter, a number, and a symbol.
                         </div>
-                        <span style="position:absolute; right:25px; top:38px; cursor:pointer;">👁</span>
-                        <!-- <button class="btn btn-outline-secondary mt-1" type="button" data-password-toggle="password"
-                            aria-label="Show password" aria-pressed="false">Show password</button> -->
                     </div>
 
                     <div class="col-md-6 mb-2">
                         <label for="password_confirmation" class="form-label mb-0">Confirm Password</label>
-                        <input id="password_confirmation" name="password_confirmation" type="password"
-                            class="form-control" autocomplete="new-password" minlength="8" required>
-                        <!-- <button class="btn btn-outline-secondary mt-1" type="button"
-                            data-password-toggle="password_confirmation" aria-label="Show confirm password"
-                            aria-pressed="false">Show password</button> -->
-                            <span style="position:absolute; right:25px; top:38px; cursor:pointer;">👁</span>
+                        <div class="position-relative">
+                            <input id="password_confirmation" name="password_confirmation" type="password"
+                                class="form-control pe-5" autocomplete="new-password" minlength="8" required>
+                            <button type="button"
+                                class="btn p-0 border-0 bg-transparent position-absolute top-50 end-0 translate-middle-y me-3 text-secondary"
+                                data-password-toggle="password_confirmation" aria-label="Show password" aria-pressed="false">
+                                <i class="fas fa-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
                     </div>
                 </div>
 

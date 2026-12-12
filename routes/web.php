@@ -104,6 +104,7 @@ Route::prefix('user')
         Route::get('/reports/view/{reading?}', 'viewReport')->middleware(EnsureWaterMonitoringSubscription::class)->name('reports.view');
         Route::get('/site-locations', 'siteLocations')->name('site-locations');
         Route::get('/site-locations/create', 'createSite')->name('site-locations.create');
+        Route::post('/site-locations/check-name', 'checkSiteNameAvailability')->name('site-locations.check-name');
         Route::get('/site-locations/{site}/edit', 'editSite')->name('site-locations.edit');
         Route::get('/site-locations/{site}', 'viewSite')->name('site-locations.view');
         Route::post('/site-locations', 'storeSite')->name('site-locations.store');

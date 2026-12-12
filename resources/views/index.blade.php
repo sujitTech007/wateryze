@@ -24,7 +24,7 @@
                         </p>
 
                         <div class="hero-buttons">
-                            <a href="{{ route('contact') }}" class="btn btn-secondary-custom">GET A FREE CONSULTANT</a>
+                            <a href="{{ route('contact') }}" class="btn btn-secondary-custom">GET A FREE CONSULTATION</a>
                         </div>
                     </div>
                 </div>
