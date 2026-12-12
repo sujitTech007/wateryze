@@ -14,7 +14,7 @@
         @endforeach
     </datalist>
 
-    <form action="{{ route('user.site-locations.update', $site) }}" method="POST" class="card card-body row g-3">
+    <form action="{{ route('user.site-locations.update', $site) }}" method="POST" class="card card-body row g-3" novalidate>
         @csrf
         @method('PUT')
         @include('user.partials.site-fields', ['site' => $site])

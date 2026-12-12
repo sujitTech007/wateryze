@@ -10,6 +10,7 @@ use App\Services\SensorApiException;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -404,9 +405,26 @@ class UserDashboardController extends Controller
         return redirect()->route('user.site-locations')->with('status', 'Site created.');
     }
 
+    public function checkSiteNameAvailability(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'site_id' => ['nullable', 'integer'],
+        ]);
+        $sites = $request->user()->sites()->where('name', $validated['name']);
+
+        if (isset($validated['site_id'])) {
+            $request->user()->sites()->findOrFail($validated['site_id']);
+            $sites->where('id', '!=', $validated['site_id']);
+        }
+
+        return response()->json(['available' => ! $sites->exists()]);
+    }
+
     public function updateSite(Request $request, int $site): RedirectResponse
     {
-        $request->user()->sites()->findOrFail($site)->update($this->validateSite($request));
+        $site = $request->user()->sites()->findOrFail($site);
+        $site->update($this->validateSite($request, $site));
 
         return redirect()->route('user.site-locations')->with('status', 'Site updated.');
     }
@@ -816,10 +834,17 @@ class UserDashboardController extends Controller
         ]);
     }
 
-    private function validateSite(Request $request): array
+    private function validateSite(Request $request, ?Site $site = null): array
     {
+        $uniqueName = Rule::unique('sites', 'name')
+            ->where('user_id', $request->user()->id);
+
+        if ($site !== null) {
+            $uniqueName->ignore($site->id);
+        }
+
         return $request->validate([
-            'name' => ['required', 'string', 'max:255'],
+            'name' => ['required', 'string', 'max:255', $uniqueName],
             'facility_type' => ['nullable', 'string', 'max:120'],
             'address' => ['required', 'string', 'max:255'],
             'city' => ['required', 'string', 'max:120'],
@@ -830,6 +855,8 @@ class UserDashboardController extends Controller
             'treatment_type' => ['nullable', 'string', 'max:120'],
             'latitude' => ['nullable', 'numeric', 'between:-90,90'],
             'longitude' => ['nullable', 'numeric', 'between:-180,180'],
+        ], [
+            'name.unique' => 'A site with this name already exists',
         ]);
     }
 

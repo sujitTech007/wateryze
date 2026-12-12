@@ -213,7 +213,9 @@ $(document).ready(function () {
                 const password = document.getElementById(button.dataset.passwordToggle);
                 const visible = password.type === 'password';
                 password.type = visible ? 'text' : 'password';
-                button.textContent = visible ? 'Hide password' : 'Show password';
+                const icon = button.querySelector('i');
+                icon.classList.toggle('fa-eye', !visible);
+                icon.classList.toggle('fa-eye-slash', visible);
                 button.setAttribute('aria-label', visible ? 'Hide password' : 'Show password');
                 button.setAttribute('aria-pressed', String(visible));
             });
