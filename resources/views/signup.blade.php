@@ -39,18 +39,23 @@
                         <label for="email" class="form-label mb-0">Email</label>
                         <input id="email" name="email" type="email"
                             class="form-control @error('email') is-invalid @enderror"
-                            value="{{ old('email') }}" maxlength="255" autocomplete="email" required>
+                            value="{{ old('email') }}" maxlength="255" autocomplete="email"
+                            pattern="[^@\s]+@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?"
+                            title="Enter a valid email address, for example name@example.com."
+                            aria-describedby="email-error" required>
                         @error('email')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
+                        <div id="email-error" class="text-danger small" role="alert"></div>
                     </div>
 
                     <div class="col-md-6 mb-2">
                         <label for="phone" class="form-label mb-0">Phone Number</label>
                         <input id="phone" name="phone" type="tel"
                             class="form-control @error('phone') is-invalid @enderror"
-                            value="{{ old('phone') }}" maxlength="25" autocomplete="tel" inputmode="tel"
-                            placeholder="Phone number" aria-describedby="phone-error" required>
+                            value="{{ old('phone') }}" minlength="10" maxlength="10" autocomplete="tel"
+                            inputmode="numeric" pattern="[0-9]{10}" placeholder="10-digit phone number"
+                            title="Enter exactly 10 digits." aria-describedby="phone-error" required>
                         <label id="country-code-label" for="country_code" class="form-label small mt-2 mb-0">
                             Country calling code
                         </label>

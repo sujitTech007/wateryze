@@ -32,7 +32,7 @@ class AuthTest extends TestCase
             'role' => 'admin',
             'country_code' => '+1',
             'phone_country' => 'ca',
-            'phone' => '(555) 123-4567',
+            'phone' => '5551234567',
             'password' => 'A-strong-password-123',
             'password_confirmation' => 'A-strong-password-123',
             'terms' => '1',
@@ -72,8 +72,8 @@ class AuthTest extends TestCase
         $this->assertSame('Example', $user->last_name);
         $this->assertSame('+1', $user->country_code);
         $this->assertSame('ca', $user->phone_country);
-        $this->assertSame('(555) 123-4567', $user->phone);
-        $this->assertSame('+1 (555) 123-4567', $user->full_phone);
+        $this->assertSame('5551234567', $user->phone);
+        $this->assertSame('+1 5551234567', $user->full_phone);
         $this->assertNotNull($user->email_verified_at);
         $this->assertTrue(Hash::check('A-strong-password-123', $user->password));
         $this->get('/user/dashboard')
@@ -172,6 +172,9 @@ class AuthTest extends TestCase
             ->assertSee('intl-tel-input@25.15.1', false)
             ->assertSee('country-phone.js', false)
             ->assertSee('name="phone"', false)
+            ->assertSee('pattern="[0-9]{10}"', false)
+            ->assertSee('maxlength="10"', false)
+            ->assertSee('id="email-error"', false)
             ->assertSee('name="password_confirmation"', false)
             ->assertSee('uppercase letter, a lowercase letter, a number, and a symbol')
             ->assertSee('data-password-toggle="password"', false);
@@ -293,6 +296,41 @@ class AuthTest extends TestCase
         $this->assertDatabaseCount('users', 1);
         $this->assertGuest();
         $this->get(route('signup'))->assertSee('data-toast-errors', false);
+    }
+
+    public function test_registration_requires_a_valid_email_and_exactly_ten_phone_digits(): void
+    {
+        Mail::fake();
+
+        $registration = [
+            'first_name' => 'Taylor',
+            'last_name' => 'Example',
+            'email' => 'taylor@example.com',
+            'country_code' => '+1',
+            'phone' => '5551234567',
+            'password' => 'A-strong-password-123',
+            'password_confirmation' => 'A-strong-password-123',
+            'terms' => '1',
+        ];
+
+        foreach ([
+            ['email', 'taylor@localhost'],
+            ['phone', '123456789'],
+            ['phone', '12345678901'],
+            ['phone', '12345abc90'],
+        ] as [$field, $value]) {
+            $this->from(route('signup'))
+                ->post(route('signup.store'), [
+                    ...$registration,
+                    $field => $value,
+                ])
+                ->assertRedirect(route('signup'))
+                ->assertSessionHasErrors($field);
+        }
+
+        Mail::assertNothingOutgoing();
+        $this->assertDatabaseCount('users', 0);
+        $this->assertDatabaseCount('otps', 0);
     }
 
     public function test_registration_rejects_passwords_missing_required_character_types(): void

@@ -191,10 +191,17 @@ class AuthController extends Controller
         $validated = $request->validate([
             'first_name' => ['required', 'string', 'max:100'],
             'last_name' => ['required', 'string', 'max:100'],
-            'email' => ['required', 'email', 'max:255', 'unique:users,email', 'unique:admins,email'],
+            'email' => [
+                'required',
+                'email:rfc',
+                'regex:/^[^@\s]+@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])$/',
+                'max:255',
+                'unique:users,email',
+                'unique:admins,email',
+            ],
             'country_code' => ['required', 'string', 'regex:/^\+[1-9][0-9]{0,2}$/'],
             'phone_country' => ['nullable', 'string', 'regex:/^[a-z]{2}$/'],
-            'phone' => ['required', 'string', 'max:25', 'regex:/^(?=(?:\D*\d){4,15}$)[0-9().\-\s]+$/'],
+            'phone' => ['required', 'string', 'regex:/^[0-9]{10}$/'],
             'password' => ['required', 'confirmed', Password::defaults()],
             'terms' => ['accepted'],
             'plan_id' => [
@@ -202,6 +209,9 @@ class AuthController extends Controller
                 'integer',
                 Rule::exists('subscription_plans', 'id')->where('status', 'active'),
             ],
+        ], [
+            'email.regex' => 'Enter a valid email address with a domain, for example name@example.com.',
+            'phone.regex' => 'Enter exactly 10 digits for your phone number.',
         ]);
 
         $request->session()->put(self::PENDING_REGISTRATION_SESSION_KEY, [
