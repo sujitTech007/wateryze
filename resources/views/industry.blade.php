@@ -20,84 +20,189 @@
 
     </section>
 
-    <div class="top-title clearfix mt-3">
-        <div class="title-inner">
-            <div class="sec-title">
-                <h3>Industry Landscape</h3>
-            </div>
-        </div>
-        <div class="text-inner">
-            <div class="text">
-                Wateryze is uniquely positioned to unlock this potential by simplifying operations, ensuring regulatory peace of mind, and reducing the environmental impact of SME water discharge across Canada.
+    
 
-            </div>
+    
+<!-- Industries Introduction -->
+<section class="info-section">
+    <div class="info-card">
+
+        <div class="info-image">
+            <img src="{{ asset('public/front/images/news-4.jpg') }}"
+                 alt="Wateryze wastewater treatment solutions for Canadian industries">
         </div>
+
+        <div class="info-text">
+            <span>Industry Landscape</span>
+            <h2>Wastewater Solutions for Growing Industries</h2>
+
+            <p>
+                Different industries have different water treatment and wastewater
+                management requirements. Wateryze supports small and mid-sized
+                businesses across Canada with industry-specific chemical treatment
+                solutions, expert guidance, water quality monitoring, and compliance
+                tracking.
+            </p>
+
+            <p>
+                Our platform focuses on three key sectors: spas and skin clinics,
+                wineries and breweries, and small FMCG manufacturers.
+            </p>
+        </div>
+
     </div>
+</section>
 
 
-    <section class="info-section">
-        <div class="info-card">
+<!-- Industry 1: Spas / Skin Clinics -->
+<section class="info-section">
+    <div class="info-card reverse">
 
-            <div class="info-image">
-                <img src="{{ asset('public/front/images/news-4.jpg') }}" alt="Regulatory Burden">
-            </div>
+        <div class="info-text">
+            <h2>Spas & Skin Clinics</h2>
 
-            <div class="info-text">
-                <h2>Growing Regulatory Burden</h2>
-               <p>
-    Small and mid-sized businesses across Canada—particularly spas,
-    wineries, breweries, and FMCG manufacturers—are increasingly
-    burdened by the complexity of wastewater treatment and compliance.
-    Keeping up with changing requirements, testing schedules, reporting
-    obligations, and discharge standards can place significant pressure
-    on internal teams and operational resources.
-</p>
-            </div>
+            <p>
+                Spas and skin clinics depend on consistent water quality for
+                facials, steamers, sanitation, and water recirculation systems.
+                Poor water quality can lead to hard water scaling, chlorine
+                irritation, and potential bacterial or microbial risks.
+            </p>
 
+            <p>
+                Wateryze helps these businesses manage their water treatment needs
+                through suitable chemical treatment kits, water quality monitoring,
+                and expert guidance to support hygiene and operational requirements.
+            </p>
+
+            <h4>Key Water Treatment Needs</h4>
+
+            <ul>
+                <li>Soft and purified water for facials and steamers.</li>
+                <li>Water quality management for sanitation and recirculation systems.</li>
+                <li>Monitoring of pH and disinfection levels.</li>
+                <li>Support for managing scaling and microbial risks.</li>
+            </ul>
         </div>
-    </section>
 
-
-    <section class="info-section">
-        <div class="info-card reverse">
-
-            <div class="info-text">
-                <h2>Compliance Challenges</h2>
-              <p>
-    While municipal and federal regulations mandate strict monitoring of
-    discharge quality, most of these businesses lack the in-house
-    expertise, tools, or infrastructure to meet evolving standards.
-    Manual monitoring and record keeping can make it difficult to maintain
-    accurate compliance records, identify potential issues early, and
-    respond efficiently when requirements change.
-</p>
-            </div>
-
-            <div class="info-image">
-                <img src="{{ asset('public/front/images/news_1.jpg') }}" alt="Compliance Challenges">
-            </div>
-
+        <div class="info-image">
+            <img src="{{ asset('public/front/images/industry-spa.webp') }}"
+                 alt="Spa and skin clinic water treatment">
         </div>
-    </section>
-    <section class="info-section">
-        <div class="info-card">
 
-            <div class="info-image">
-                <img src="{{ asset('public/front/images/video_1.jpg') }}" alt="Regulatory Burden">
-            </div>
+    </div>
+</section>
 
-            <div class="info-text">
-                <h2>Market Opportunity</h2>
-               <p>
-    This results in a high risk of non-compliance, operational inefficiencies,
-    and over-reliance on fragmented service providers. Businesses may also
-    struggle to maintain consistent monitoring, organize compliance records,
-    track wastewater performance, and respond quickly to potential issues.
-    Without a centralized approach, managing these requirements can become
-    time-consuming, costly, and difficult to scale as operational needs grow.
-</p>
-            </div>
 
+<!-- Industry 2: Wineries & Breweries -->
+<section class="info-section">
+    <div class="info-card">
+
+        <div class="info-image">
+            <img src="{{ asset('public/front/images/industry-winery-brewery.webp') }}"
+                 alt="Winery and brewery water treatment solutions">
         </div>
-    </section>
+
+        <div class="info-text">
+            <h2>Wineries & Breweries</h2>
+
+            <p>
+                Wineries and breweries require reliable process water for
+                brewing, fermentation, equipment cleaning, and production.
+                Their wastewater may contain organic matter, yeast, suspended
+                solids, and fluctuating pH levels that require appropriate
+                treatment before discharge.
+            </p>
+
+            <p>
+                Wateryze supports these businesses with chemical treatment
+                guidance, water quality monitoring, and wastewater compliance
+                tracking to help manage treatment processes and discharge
+                requirements.
+            </p>
+
+            <h4>Key Water Treatment Needs</h4>
+
+            <ul>
+                <li>Consistent process water for brewing and fermentation.</li>
+                <li>Cleaning in Place (CIP) water management.</li>
+                <li>Monitoring of pH and organic wastewater loads (COD/BOD).</li>
+                <li>Management of yeast, suspended solids, and odour issues.</li>
+                <li>Wastewater discharge monitoring and compliance records.</li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Industry 3: Small FMCG Manufacturers -->
+<section class="info-section">
+    <div class="info-card reverse">
+
+        <div class="info-text">
+            <h2>Small FMCG Manufacturers</h2>
+
+            <p>
+                Small FMCG manufacturers need consistent water quality for
+                product formulation, processing, equipment cleaning, and
+                rinsing operations. Changes in water composition and chemical
+                residues can affect production quality and wastewater discharge.
+            </p>
+
+            <p>
+                Wateryze provides industry-specific chemical treatment solutions,
+                expert consultation, and monitoring support to help manufacturers
+                manage water quality and wastewater treatment more effectively.
+            </p>
+
+            <h4>Key Water Treatment Needs</h4>
+
+            <ul>
+                <li>Consistent water quality for product formulation and rinsing.</li>
+                <li>Wastewater treatment before discharge.</li>
+                <li>Monitoring of TDS and other important water quality parameters.</li>
+                <li>Management of chemical residues and ammonia or chlorine traces.</li>
+                <li>Water quality records and compliance reporting.</li>
+            </ul>
+        </div>
+
+        <div class="info-image">
+            <img src="{{ asset('public/front/images/industry-fmcg-manufacturing.webp') }}"
+                 alt="Small FMCG manufacturing and wastewater treatment">
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Wateryze Market Opportunity -->
+<section class="info-section">
+    <div class="info-card">
+
+        <div class="info-image">
+            <img src="{{ asset('public/front/images/industry-water-monitoring.webp') }}"
+                 alt="Industrial water quality monitoring">
+        </div>
+
+        <div class="info-text">
+            <h2>A Smarter Approach to Water Management</h2>
+
+            <p>
+                Businesses across these industries often face challenges in
+                selecting the right treatment chemicals, maintaining accurate
+                water quality records, and coordinating reliable service support.
+            </p>
+
+            <p>
+                Wateryze brings together pre-calibrated chemical kits, expert
+                consultations, sensor access, equipment health checks, and
+                compliance tracking through a subscription-based platform.
+                This integrated approach helps businesses simplify their
+                wastewater management and make more informed operational decisions.
+            </p>
+        </div>
+
+    </div>
+</section>
+
    @include('include.footer')

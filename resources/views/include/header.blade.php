@@ -1,13 +1,7 @@
 <!DOCTYPE html>
 
 <html lang="en">
-
-
-
 <meta http-equiv="content-type" content="text/html;charset=utf-8" />
-
-
-
 <head> 
 
     <meta charset="utf-8">
@@ -17,9 +11,179 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
 
 
+@php
+    /*
+    |--------------------------------------------------------------------------
+    | Wateryze SEO Settings
+    |--------------------------------------------------------------------------
+    */
 
-    <title>Wateryze</title>
+    $seoPages = [
+        'home' => [
+            'title' => 'Wateryze | Wastewater Treatment Solutions',
+            'description' => 'Discover smarter wastewater treatment solutions with Wateryze. Simplify water management, monitor water quality, and support environmental compliance for businesses.',
+        ],
 
+        'about' => [
+            'title' => 'About Us | Wateryze',
+            'description' => 'Learn about Wateryze and our mission to simplify water and wastewater management through chemical intelligence, monitoring solutions, and expert support.',
+        ],
+
+        'service' => [
+            'title' => 'Solutions | Wateryze',
+            'description' => 'Explore Wateryze solutions for water treatment, chemical management, sensor monitoring, wastewater tracking, and compliance support for businesses.',
+        ],
+
+        'industry' => [
+            'title' => 'Industries | Wateryze',
+            'description' => 'Discover water and wastewater management solutions for spas and skin clinics, wineries and breweries, and small FMCG manufacturers.',
+        ],
+
+        'subscription' => [
+            'title' => 'Subscription Plans | Wateryze',
+            'description' => 'Explore Wateryze subscription options for chemical treatment kits, monitoring solutions, water management, and expert support.',
+        ],
+
+        'contact' => [
+            'title' => 'Contact Us | Wateryze',
+            'description' => 'Get in touch with Wateryze to learn more about water treatment solutions, wastewater management, subscriptions, and business support.',
+        ],
+
+        'terms' => [
+            'title' => 'Terms and Conditions | Wateryze',
+            'description' => 'Read the terms and conditions governing the use of Wateryze services, website, and platform.',
+        ],
+
+        'privacy' => [
+            'title' => 'Privacy Policy | Wateryze',
+            'description' => 'Learn how Wateryze collects, uses, and protects your personal information when you use our website and services.',
+        ],
+
+        'faq' => [
+            'title' => 'Frequently Asked Questions | Wateryze',
+            'description' => 'Find answers to frequently asked questions about Wateryze water treatment solutions, wastewater management, monitoring, and services.',
+        ],
+
+        'login' => [
+            'title' => 'Login | Wateryze',
+            'description' => 'Log in to your Wateryze account.',
+        ],
+
+        'signup' => [
+            'title' => 'Create Account | Wateryze',
+            'description' => 'Create your Wateryze account to access platform services and solutions.',
+        ],
+
+        'forgot' => [
+            'title' => 'Forgot Password | Wateryze',
+            'description' => 'Reset your Wateryze account password.',
+        ],
+
+        'reset' => [
+            'title' => 'Reset Password | Wateryze',
+            'description' => 'Reset your Wateryze account password securely.',
+        ],
+
+        'otp' => [
+            'title' => 'Verify Account | Wateryze',
+            'description' => 'Verify your Wateryze account using the OTP sent to you.',
+        ],
+    ];
+
+    /*
+    |--------------------------------------------------------------------------
+    | Identify Current Page
+    |--------------------------------------------------------------------------
+    */
+
+    $currentSeoPage = 'home';
+
+    if (request()->routeIs('about')) {
+        $currentSeoPage = 'about';
+    } elseif (request()->routeIs('service')) {
+        $currentSeoPage = 'service';
+    } elseif (request()->routeIs('industry')) {
+        $currentSeoPage = 'industry';
+    } elseif (request()->routeIs('subscription')) {
+        $currentSeoPage = 'subscription';
+    } elseif (request()->routeIs('contact', 'contact.submit')) {
+        $currentSeoPage = 'contact';
+    } elseif (request()->routeIs('terms')) {
+        $currentSeoPage = 'terms';
+    } elseif (request()->routeIs('privacy')) {
+        $currentSeoPage = 'privacy';
+    } elseif (request()->routeIs('faq')) {
+        $currentSeoPage = 'faq';
+    } elseif (request()->routeIs('login', 'login.store')) {
+        $currentSeoPage = 'login';
+    } elseif (request()->routeIs('signup', 'signup.store')) {
+        $currentSeoPage = 'signup';
+    } elseif (request()->routeIs('password.forgot', 'password.forgot.send')) {
+        $currentSeoPage = 'forgot';
+    } elseif (request()->routeIs('password.reset.form', 'password.reset.update')) {
+        $currentSeoPage = 'reset';
+    } elseif (request()->routeIs('otp.show', 'otp.verify', 'otp.resend')) {
+        $currentSeoPage = 'otp';
+    }
+
+    $seoTitle = $seoPages[$currentSeoPage]['title'] ?? 'Wateryze';
+    $seoDescription = $seoPages[$currentSeoPage]['description'] ?? 'Discover water and wastewater management solutions with Wateryze.';
+
+    /*
+    |--------------------------------------------------------------------------
+    | Canonical URL
+    |--------------------------------------------------------------------------
+    | Removes query parameters from the canonical URL.
+    */
+
+    $canonicalUrl = url()->current();
+
+    /*
+    |--------------------------------------------------------------------------
+    | Website is currently in UAT / Development
+    |--------------------------------------------------------------------------
+    | Keep search engine indexing disabled until the website goes live.
+    */
+
+    $robotsContent = 'noindex, nofollow, noarchive';
+@endphp
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    {{-- SEO Title --}}
+    <title>{{ $seoTitle }}</title>
+
+    {{-- SEO Description --}}
+    <meta name="description" content="{{ $seoDescription }}">
+
+    {{-- Search Engine Instructions: UAT / Development --}}
+    <meta name="robots" content="{{ $robotsContent }}">
+    <meta name="googlebot" content="{{ $robotsContent }}">
+
+    {{-- Canonical URL --}}
+    <link rel="canonical" href="{{ $canonicalUrl }}">
+
+    {{-- Website Information --}}
+    <meta name="author" content="Wateryze">
+    <meta name="application-name" content="Wateryze">
+
+    {{-- Open Graph --}}
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ $seoTitle }}">
+    <meta property="og:description" content="{{ $seoDescription }}">
+    <meta property="og:url" content="{{ $canonicalUrl }}">
+    <meta property="og:site_name" content="Wateryze">
+
+    {{-- Twitter Card --}}
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{{ $seoTitle }}">
+    <meta name="twitter:description" content="{{ $seoDescription }}">
 
 
     <!-- Fav Icon -->
@@ -146,7 +310,7 @@
 
 
 
-                <!-- Mobile Menu Toggle -->
+           
 
                 <div class="mobile-nav-toggler"><i class="fas fa-bars"></i></div>
 

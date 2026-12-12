@@ -818,9 +818,7 @@ html, body {
 
 /* Header and Navigation Responsive */
 @media (max-width: 991px) {
-  .header-inner {
-    flex-wrap: wrap;
-  }
+  
 
   .logo img {
     max-width: 150px;
@@ -912,21 +910,7 @@ html, body {
   }
 }
 
-/* Flex and Grid Responsive */
-@media (max-width: 768px) {
-  .d-flex {
-    flex-direction: column;
-  }
 
-  .flex-wrap {
-    flex-wrap: wrap;
-  }
-
-  .justify-content-between {
-    justify-content: center;
-    text-align: center;
-  }
-}
 
 /* Text Alignment and Display */
 @media (max-width: 768px) {

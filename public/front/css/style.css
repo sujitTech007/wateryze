@@ -4416,7 +4416,7 @@ content: "✔";
 
    position: relative;
 
-   padding-right: 60px;
+   padding-right: 40px;
 
  }
 
@@ -4424,7 +4424,7 @@ content: "✔";
 
  .composition-section .right-column .single-item {
 
-   padding-left: 60px;
+   padding-left: 40px;
 
    padding-right: 0;
 
@@ -4462,7 +4462,7 @@ content: "✔";
 
  .composition-section .icon-box img {
 
-   width: 40px;
+   width: 35px;
 
  }
 
@@ -4470,15 +4470,14 @@ content: "✔";
 
  /* Dashed connector */
 
- .composition-section .single-item::after {
+ .composition-section .single-item h3::after {
 
    content: "";
 
-   position: absolute;
-
-   top: 25px;
 
    width: 70px;
+   display: block;
+   margin-top: 12px;
 
    border-top: 2px dashed #9cc7ff;
 
@@ -4487,7 +4486,9 @@ content: "✔";
 
 
 
-
+.composition-section .single-item.slideInLeft h3::after {
+    margin-left: auto;
+}
 
 
 
@@ -4515,9 +4516,6 @@ content: "✔";
    line-height: 1.7;
 
    color: #666;
-
-   max-width: 260px;
-
  }
 
 
@@ -7343,23 +7341,13 @@ content: "✔";
 
 
  .filtration-process .single-item h3 {
-
    position: relative;
-
    display: block;
-
-   font-size: 22px;
-
-   line-height: 30px;
-
+   font-size: 18px;
+   line-height: 1.2;
    font-weight: 600;
-
    color: #fff;
-
-   padding-bottom: 15px;
-
-   padding-top: 10px;
-
+   padding:10px 0
  }
 
 
@@ -7374,7 +7362,7 @@ content: "✔";
 
 
 
- .filtration-process .single-item h3 a:hover {}
+
 
 
 
@@ -13101,68 +13089,6 @@ content: "✔";
 
 
 
-   .d-flex {
-
-     flex-direction: column;
-
-   }
-
-
-
-   .flex-row {
-
-     flex-direction: column;
-
-   }
-
-
-
-   .justify-content-between {
-
-     justify-content: center;
-
-   }
-
-
-
-   .justify-content-end {
-
-     justify-content: flex-start;
-
-   }
-
-
-
-   .text-end {
-
-     text-align: left;
-
-   }
-
-
-
-   .text-right {
-
-     text-align: left;
-
-   }
-
-
-
-   .float-right {
-
-     float: none;
-
-   }
-
-
-
-   .float-left {
-
-     float: none;
-
-   }
-
  }
 
 
@@ -13633,45 +13559,6 @@ content: "✔";
 
 }
 
-
-
-.single-column:not(:last-child) .inner-box::after {
-
-    content: "";
-
-    position: absolute;
-
-    width: 70px;
-
-    height: 40px;
-
-
-
-    /* Replace arrow.png with your actual white arrow image */
-
-    background: url("../images/arrow.png") center/contain no-repeat;
-
-
-
-    top: 30px;
-
-    right: -35px;
-
-
-
-    z-index: 5;
-
-}
-
-@media (max-width: 991px) {
-
-    .single-column:not(:last-child) .inner-box::after {
-
-        display: none;
-
-    }
-
-}
 
       /* ===== INFO SECTIONS ===== */
 

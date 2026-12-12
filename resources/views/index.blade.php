@@ -45,60 +45,60 @@
 
     <!-- feature-section -->
     <section class="wateryze-features">
-        <div class="container">
-            <h2 class="section-title text-center">
-                Your All-in-One Wateryze Partner
-            </h2>
+        
+            <div class="container">
+                <h2 class="section-title text-center">
+                    Your All-in-One Wateryze Partner
+                </h2>
 
-            <div class="row feature-row">
+                <div class="row feature-row">
 
-                <div class="col-lg-3 col-md-3 feature-item">
-                    <div class="icon">
-                        <img src="{{ asset('public/front/images//vector-1.png') }}" alt="">
+                    <div class="col-lg-3 col-md-3 feature-item">
+                        <div class="icon">
+                            <img src="{{ asset('public/front/images//vector-1.png') }}" alt="">
+                        </div>
+                        <h4>Pre-Calibrated Kits</h4>
+                        <p>
+                            Our industry-specific chemical kits are pre-formulated and pre-measured to make water treatment simple, accurate, and effective.
+                        </p>
+                        <a href="{{ route('service') }}">Know More</a>
                     </div>
-                    <h4>Pre-Calibrated Kits</h4>
-                    <p>
-                       Our industry-specific chemical kits are pre-formulated and pre-measured, making water treatment  effective.
-                    </p>
-                    <a href="{{ route('service') }}">Know More</a>
-                </div>
 
-                <div class="col-lg-3 col-md-3 feature-item ">
-                    <div class="icon">
-                        <img src="{{ asset('public/front/images/vector_2.png') }}" alt="">
+                    <div class="col-lg-3 col-md-3 feature-item">
+                        <div class="icon">
+                            <img src="{{ asset('public/front/images/vector_2.png') }}" alt="">
+                        </div>
+                        <h4>Smart Monitoring</h4>
+                        <p>
+                            With real-time sensor integration, you can monitor water quality and system performance around the clock.
+                        </p>
+                        <a href="{{ route('service') }}">Know More</a>
                     </div>
-                    <h4>Smart Monitoring</h4>
-                    <p>
-                        With our real-time sensor integration, you can monitor water quality and system performance
-                        24/7.
-                    </p>
-                    <a href="{{ route('service') }}">Know More</a>
-                </div>
 
-                <div class="col-lg-3 col-md-3 feature-item ">
-                    <div class="icon">
-                        <img src="{{ asset('public/front/images/vector-3.png') }}" alt="">
+                    <div class="col-lg-3 col-md-3 feature-item">
+                        <div class="icon">
+                            <img src="{{ asset('public/front/images/vector-3.png') }}" alt="">
+                        </div>
+                        <h4>Auto Compliance Reporting</h4>
+                        <p>
+                            Our automated system generates detailed compliance reports, helping businesses track water quality and stay prepared for regulatory audits.
+                        </p>
+                        <a href="{{ route('service') }}">Know More</a>
                     </div>
-                    <h4>Auto Compliance Reporting</h4>
-                    <p>
-                        Our automated compliance reporting keeps you audit-ready at all times. Reports are generated.
-                    </p>
-                    <a href="{{ route('service') }}">Know More</a>
-                </div>
 
-                <div class="col-lg-3 col-md-3 feature-item ">
-                    <div class="icon">
-                        <img src="{{ asset('public/front/images/container.png') }}" alt="">
+                    <div class="col-lg-3 col-md-3 feature-item">
+                        <div class="icon">
+                            <img src="{{ asset('public/front/images/container.png') }}" alt="">
+                        </div>
+                        <h4>Expert Support</h4>
+                        <p>
+                            Our platform provides access to on-demand experts and certified technicians for reliable guidance and support with water treatment.
+                        </p>
+                        <a href="{{ route('service') }}">Know More</a>
                     </div>
-                    <h4>Expert Support</h4>
-                    <p>
-                        That’s why our platform connects you to on-demand experts and certified technicians.
-                    </p>
-                    <a href="{{ route('service') }}">Know More</a>
-                </div>
 
+                </div>
             </div>
-        </div>
     </section>
     <!-- feature-section end -->
 
@@ -408,57 +408,91 @@
                     <div class="text">Hear from our satisfied customers who have transformed their water treatment processes with Wateryze.</div>
                 </div>
             </div>
-            <div class="inner-content">
-                <div class="client-testimonial-carousel owl-carousel owl-theme owl-dots-none">
-                    <div class="testimonial-content">
-                        <div class="inner-box">
-                            <div class="text">"Wateryze has transformed our spa's water treatment process. The
-                                pre-calibrated kits make compliance effortless, and we've saved thousands on potential
-                                fines. Highly recommended!"</div>
-                            <div class="author-info">
-                                <h5 class="name">Sarah Mitchell</h5>
-                                <span class="designation">Spa Owner, Ontario</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="testimonial-content">
-                        <div class="inner-box">
-                            <div class="text">"The real-time monitoring and automated reports have been game-changers
-                                for our restaurant. We're always inspection-ready and our water quality has never been
-                                better."</div>
-                            <div class="author-info">
-                                <h5 class="name">Mike Chen</h5>
-                                <span class="designation">Restaurant Manager, BC</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="testimonial-content">
-                        <div class="inner-box">
-                            <div class="text">"As a small manufacturing business, Wateryze's subscription model fits our
-                                budget perfectly. The expert support is invaluable when we need guidance."</div>
-                            <div class="author-info">
-                                <h5 class="name">Jennifer Adams</h5>
-                                <span class="designation">Operations Director, Alberta</span>
-                            </div>
-                        </div>
-                    </div>
+            
+<div class="inner-content">
+
+    <div class="client-testimonial-carousel owl-carousel owl-theme owl-dots-none">
+
+        <!-- Testimonial 1 -->
+        <div class="testimonial-content">
+            <div class="inner-box">
+                <div class="text">
+                    "Managing water quality is essential for spas and skin clinics.
+                    Wateryze offers a structured approach to water treatment,
+                    helping businesses address water quality, sanitation, and
+                    monitoring requirements."
                 </div>
 
-                <!--Client Thumbs Carousel-->
-                <div class="client-thumb-outer">
-                    <div class="client-thumbs-carousel owl-carousel owl-theme owl-dots-none owl-nav-none">
-                        <div class="thumb-item">
-                            <figure class="thumb-box"><img src="{{ asset('public/front/images/testimonial_1.png') }}" alt=""></figure>
-                        </div>
-                        <div class="thumb-item">
-                            <figure class="thumb-box"><img src="{{ asset('public/front/images/testimonial_2.png') }}" alt=""></figure>
-                        </div>
-                        <div class="thumb-item">
-                            <figure class="thumb-box"><img src="{{ asset('public/front/images/testimonial_3.png') }}" alt=""></figure>
-                        </div>
-                    </div>
+                <div class="author-info">
+                    <h5 class="name">Spa & Skin Clinic</h5>
+                    <span class="designation">Industry Perspective | Ontario</span>
                 </div>
             </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="testimonial-content">
+            <div class="inner-box">
+                <div class="text">
+                    "Breweries and wineries need consistent process water and
+                    effective wastewater management. Wateryze brings chemical
+                    treatment guidance, monitoring, and compliance tracking
+                    together in one platform."
+                </div>
+
+                <div class="author-info">
+                    <h5 class="name">Winery & Brewery</h5>
+                    <span class="designation">Industry Perspective | British Columbia</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="testimonial-content">
+            <div class="inner-box">
+                <div class="text">
+                    "For small manufacturers, managing water quality and
+                    wastewater discharge can be challenging. Wateryze provides
+                    an integrated approach to chemical treatment, expert
+                    guidance, and compliance documentation."
+                </div>
+
+                <div class="author-info">
+                    <h5 class="name">Small FMCG Manufacturer</h5>
+                    <span class="designation">Industry Perspective | Alberta</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Client Thumbs Carousel -->
+    <div class="client-thumb-outer">
+        <div class="client-thumbs-carousel owl-carousel owl-theme owl-dots-none owl-nav-none">
+
+            <div class="thumb-item">
+                <figure class="thumb-box">
+                    <img src="{{ asset('public/front/images/testimonial_1.png') }}" alt="Spa and Skin Clinic">
+                </figure>
+            </div>
+
+            <div class="thumb-item">
+                <figure class="thumb-box">
+                    <img src="{{ asset('public/front/images/testimonial_2.png') }}" alt="Winery and Brewery">
+                </figure>
+            </div>
+
+            <div class="thumb-item">
+                <figure class="thumb-box">
+                    <img src="{{ asset('public/front/images/testimonial_3.png') }}" alt="FMCG Manufacturer">
+                </figure>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
         </div>
     </section>
     <!-- testimonial-section end -->

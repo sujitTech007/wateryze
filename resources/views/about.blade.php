@@ -44,121 +44,48 @@
 
     <!-- feature-section -->
 
-    <section class="wateryze-features">
+        <section class="wateryze-about section-lg mt-5">
+            <div class="container">
+                <div class="row align-items-center g-4">
 
-
-
-        <div class="container">
-
-            <h2 class="section-title text-center">
-
-                Your All-in-One Wateryze Partner
-
-            </h2>
-
-
-
-            <div class="row feature-row">
-
-
-
-                <div class="col-lg-3 col-md-3 feature-item">
-
-                    <div class="icon">
-
-                        <img src="{{ asset('public/front/images/vector-1.png') }}" alt="">
-
+                    <!-- Left Image -->
+                    <div class="col-lg-6">
+                        <img src="{{ asset('public/front/images/about-wateryze.webp') }}"
+                            alt="Wateryze wastewater management solutions"
+                            class="img-fluid rounded">
                     </div>
 
-                    <h4>Pre-Calibrated Kits</h4>
+                    <!-- Right Content -->
+                    <div class="col-lg-6">
+                        <div class="ps-0 pt-3 pt-md-0 ps-md-5">
+                            <span class="theme-text-color">ABOUT WATERYZE</span>
 
-                    <p>
+                            <h2 class="section-title mb-4">
+                                Making Wastewater Management Simpler and Smarter
+                            </h2>
 
-                        Our industry-specific chemical kits are pre-formulated and pre-measured, making water treatment
+                            <p>
+                                Wateryze helps small and mid-sized businesses across Canada
+                                manage wastewater treatment with greater confidence. We bring
+                                together practical treatment solutions, smart monitoring,
+                                and expert guidance to simplify everyday water management
+                                and compliance requirements.
+                            </p>
 
-                        effective.
+                            <p>
+                                Our approach focuses on helping businesses understand their
+                                water quality, improve operational processes, and reduce
+                                the environmental impact of wastewater discharge.
+                            </p>
 
-                    </p>
-
-                    <a href="{{ route('service') }}">Know More</a>
-
-                </div>
-
-
-
-                <div class="col-lg-3 col-md-3 feature-item ">
-
-                    <div class="icon">
-
-                        <img src="{{ asset('public/front/images/vector_2.png') }}" alt="">
-
+                          
+                        </div>
                     </div>
 
-                    <h4>Smart Monitoring</h4>
-
-                    <p>
-
-                        With our real-time sensor integration, you can monitor water quality and system performance
-
-                        24/7.
-
-                    </p>
-
-                    <a href="{{ route('service') }}">Know More</a>
-
                 </div>
-
-
-
-                <div class="col-lg-3 col-md-3 feature-item ">
-
-                    <div class="icon">
-
-                        <img src="{{ asset('public/front/images/vector-3.png') }}" alt="">
-
-                    </div>
-
-                    <h4>Auto Compliance Reporting</h4>
-
-                    <p>
-
-                        Our automated compliance reporting keeps you audit-ready at all times. Reports are generated.
-
-                    </p>
-
-                    <a href="{{ route('service') }}">Know More</a>
-
-                </div>
-
-
-
-                <div class="col-lg-3 col-md-3 feature-item ">
-
-                    <div class="icon">
-
-                        <img src="{{ asset('public/front/images/container.png') }}" alt="">
-
-                    </div>
-
-                    <h4>Expert Support</h4>
-
-                    <p>
-
-                        That’s why our platform connects you to on-demand experts and certified technicians.
-
-                    </p>
-
-                    <a href="{{ route('service') }}">Know More</a>
-
-                </div>
-
-
-
             </div>
+        </section>
 
-        </div>
-
-    </section>
 
     <!-- feature-section end -->
 
@@ -284,11 +211,13 @@
 
             position: relative;
 
-            width: 140px;
 
-            height: 100px;
-
-            margin: 0 auto 20px;
+            margin: 0 auto;
+                background: #f5a93f;
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    padding: 20px;
 
         }
 
@@ -305,25 +234,6 @@
             transform: rotate(-12deg);
 
         }
-
-
-
-        /* White icon on top */
-
-        .icon-foreground {
-
-            position: absolute;
-
-            top: 60%;
-
-            left: 50%;
-
-            width: 65px;
-
-            transform: translate(-50%, -50%);
-
-        }
-
 
 
         /* Text */
@@ -360,177 +270,175 @@
 
     <!-- filtration-process -->
 
-    <section class="filtration-process bg-color-2">
+    <section class="filtration-process bg-color-2 py-5">
 
-        <div class="bg-pattern" style="background-image: url({{ asset('public/front/images/icons/pattern-3.png') }});"></div>
+        
+<div class="auto-container">
 
-        <div class="border-shap">
+    <div class="top-title clearfix">
 
-            <div class="border-1" style="background-image: url({{ asset('public/front/images/icons/border-5.png') }});"></div>
-
+        <div class="title-inner">
+            <div class="sec-title">
+                <h3 class="text-white">How Our Platform Works</h3>
+            </div>
         </div>
 
-        <div class="auto-container">
-
-            <div class="top-title clearfix">
-
-                <div class="title-inner">
-
-                    <div class="sec-title">
-
-                        <h3 class="text-white">How Our Platform Works</h3>
-
-                    </div>
-
-                </div>
-
-                <div class="text-inner">
-
-                    <div class="text">We simplify wastewater treatment and compliance for small and mid-sized businesses
-
-                        through a step-by-step process that ensures clean discharge, regulatory alignment, and
-
-                        sustainability.</div>
-
-                </div>
-
+        <div class="text-inner">
+            <div class="text">
+                We simplify wastewater treatment and compliance for small and mid-sized businesses
+                through a step-by-step process that ensures clean discharge, regulatory alignment, and
+                sustainability.
             </div>
-
-            <div class="row clearfix">
-
-                <div class="col-lg-3 col-md-6 col-sm-12 single-column">
-
-                    <div class="single-item wow slideInUp" data-wow-delay="0ms" data-wow-duration="1500ms">
-
-                        <div class="inner-box">
-
-                            <div class="icon-image-box">
-
-                                <!-- Background shape image -->
-
-                                <img src="{{ asset('public/front/images/icon-bg.png') }}" class="icon-bg" alt="bg">
-
-
-
-                                <!-- Foreground icon image -->
-
-                                <img src="{{ asset('public/front/images/icon-white.png') }}" class="icon-foreground" alt="icon">
-
-                            </div>
-
-
-
-                            <h3><a href="#">Business Assessment</a></h3>
-
-                            <div class="text">Customer provides business type, water usage patterns, and location for
-
-                                initial assessment</div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <div class="col-lg-3 col-md-6 col-sm-12 single-column">
-
-                    <div class="single-item wow slideInUp" data-wow-delay="300ms" data-wow-duration="1500ms">
-
-                        <div class="inner-box">
-
-                            <div class="icon-image-box">
-
-                                <!-- Background shape image -->
-
-                                <img src="{{ asset('public/front/images/icon-bg.png') }}" class="icon-bg" alt="bg">
-
-
-
-                                <!-- Foreground icon image -->
-
-                                <img src="{{ asset('public/front/images/icon-white_2.png') }}" class="icon-foreground" alt="icon">
-
-                            </div>
-
-                            <h3><a href="#">Chemical Kit Matching</a></h3>
-
-                            <div class="text">AI-powered engine matches optimal chemical treatment kit based on business
-
-                                profile and regional requirements</div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <div class="col-lg-3 col-md-6 col-sm-12 single-column">
-
-                    <div class="single-item wow slideInUp" data-wow-delay="600ms" data-wow-duration="1500ms">
-
-                        <div class="inner-box">
-
-                            <div class="icon-image-box">
-
-                                <!-- Background shape image -->
-
-                                <img src="{{ asset('public/front/images/icon-bg.png') }}" class="icon-bg" alt="bg">
-
-
-
-                                <!-- Foreground icon image -->
-
-                                <img src="{{ asset('public/front/images/icon-white_3.png') }}" class="icon-foreground" alt="icon">
-
-                            </div>
-
-                            <h3><a href="#">Sensor Installation</a></h3>
-
-                            <div class="text">Plug-and-play sensors are installed to monitor pH, turbidity, TDS, and ORP
-
-                                in real-time</div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <div class="col-lg-3 col-md-6 col-sm-12 single-column">
-
-                    <div class="single-item wow slideInUp" data-wow-delay="600ms" data-wow-duration="1500ms">
-
-                        <div class="inner-box">
-
-                            <div class="icon-image-box">
-
-                                <!-- Background shape image -->
-
-                                <img src="{{ asset('public/front/images/icon-bg.png') }}" class="icon-bg" alt="bg">
-
-
-
-                                <!-- Foreground icon image -->
-
-                                <img src="{{ asset('public/front/images/icon-white_4.png') }}" class="icon-foreground" alt="icon">
-
-                            </div>
-
-                            <h3><a href="#">Monthly Kit Delivery</a></h3>
-
-                            <div class="text">Pre-calibrated chemical kits delivered monthly with clear dosing
-
-                                instructions and QR tracking</div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
         </div>
+
+    </div>
+
+    <div class="row clearfix gy-5">
+
+        <!-- Step 1: Business Assessment -->
+        <div class="col-lg-3 col-md-6 col-sm-12 single-column">
+            <div class="single-item wow slideInUp" data-wow-delay="0ms" data-wow-duration="1500ms">
+                <div class="inner-box">
+
+                    <div class="icon-image-box">
+                        
+                        <img src="{{ asset('public/front/images/icon-white.png') }}" class="icon-foreground w-100" alt="Business Assessment">
+                    </div>
+
+                    <h3>Business Assessment</h3>
+
+                    <div class="text">
+                        Customers provide their business type, water usage patterns, and location for an initial assessment.
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 2: Chemical Kit Matching -->
+        <div class="col-lg-3 col-md-6 col-sm-12 single-column">
+            <div class="single-item wow slideInUp" data-wow-delay="300ms" data-wow-duration="1500ms">
+                <div class="inner-box">
+
+                    <div class="icon-image-box">
+                        
+                        <img src="{{ asset('public/front/images/icon-white_2.png') }}" class="icon-foreground w-100" alt="Chemical Kit Matching">
+                    </div>
+
+                    <h3>Chemical Kit Matching</h3>
+
+                    <div class="text">
+                        Our AI-powered engine matches the optimal chemical treatment kit based on the business profile and regional requirements.
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3: Sensor Installation -->
+        <div class="col-lg-3 col-md-6 col-sm-12 single-column">
+            <div class="single-item wow slideInUp" data-wow-delay="600ms" data-wow-duration="1500ms">
+                <div class="inner-box">
+
+                    <div class="icon-image-box">
+                        
+                        <img src="{{ asset('public/front/images/icon-white_3.png') }}" class="icon-foreground w-100" alt="Sensor Installation">
+                    </div>
+
+                    <h3>Sensor Installation</h3>
+
+                    <div class="text">
+                        Plug-and-play sensors are installed to monitor pH, turbidity, TDS, and ORP in real time.
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 4: Monthly Kit Delivery -->
+        <div class="col-lg-3 col-md-6 col-sm-12 single-column">
+            <div class="single-item wow slideInUp" data-wow-delay="900ms" data-wow-duration="1500ms">
+                <div class="inner-box">
+
+                    <div class="icon-image-box">
+                        
+                        <img src="{{ asset('public/front/images/icon-white_4.png') }}" class="icon-foreground w-100" alt="Monthly Kit Delivery">
+                    </div>
+
+                    <h3>Monthly Kit Delivery</h3>
+
+                    <div class="text">
+                        Pre-calibrated chemical kits are delivered monthly with clear dosing instructions and QR tracking.
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 5: Real-time Monitoring -->
+        <div class="col-lg-3 col-md-6 col-sm-12 single-column">
+            <div class="single-item wow slideInUp" data-wow-delay="0ms" data-wow-duration="1500ms">
+                <div class="inner-box">
+
+                    <div class="icon-image-box">
+                        
+                        <img src="{{ asset('public/front/images/icon-white.png') }}" class="icon-foreground w-100" alt="Real-time Monitoring">
+                    </div>
+
+                    <h3>Real-time Monitoring</h3>
+
+                    <div class="text">
+                        The dashboard tracks water quality metrics and provides alerts when monitored parameters exceed defined thresholds.
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 6: Compliance Reporting -->
+        <div class="col-lg-3 col-md-6 col-sm-12 single-column">
+            <div class="single-item wow slideInUp" data-wow-delay="300ms" data-wow-duration="1500ms">
+                <div class="inner-box">
+
+                    <div class="icon-image-box">
+                        
+                        <img src="{{ asset('public/front/images/icon-white_2.png') }}" class="icon-foreground w-100" alt="Compliance Reporting">
+                    </div>
+
+                    <h3>Compliance Reporting</h3>
+
+                    <div class="text">
+                        Automated reports are generated to provide audit-ready records aligned with local and federal regulations.
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 7: Expert Support -->
+        <div class="col-lg-3 col-md-6 col-sm-12 single-column">
+            <div class="single-item wow slideInUp" data-wow-delay="600ms" data-wow-duration="1500ms">
+                <div class="inner-box">
+
+                    <div class="icon-image-box">
+                        
+                        <img src="{{ asset('public/front/images/icon-white_3.png') }}" class="icon-foreground w-100" alt="Expert Support">
+                    </div>
+
+                    <h3>Expert Support</h3>
+
+                    <div class="text">
+                        Customers receive monthly consultations with water treatment experts and access to a certified technician network.
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
 
     </section>
 
@@ -549,13 +457,13 @@
 
         <div class="auto-container">
 
-            <div class="sec-title text-center">
+            <div class="sec-title text-center mb-5">
 
-                <h3>Why Choose Our Platform?</h3>
+                <h2>Why Choose Our Platform?</h2>
 
             </div>
 
-            <div class="upper-content">
+            <div class="upper-content mb-0">
 
                 <div class="row clearfix">
 
@@ -563,7 +471,7 @@
 
                         <div class="inner-box">
 
-                            <div class="single-item wow slideInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
+                            <div class="single-item wow slideInLeft text-end" data-wow-delay="0ms" data-wow-duration="1500ms">
 
                                 <figure class="icon-box">
 
@@ -583,7 +491,7 @@
 
                             </div>
 
-                            <div class="single-item wow slideInLeft" data-wow-delay="300ms" data-wow-duration="1500ms">
+                            <div class="single-item wow slideInLeft text-end" data-wow-delay="300ms" data-wow-duration="1500ms">
 
                                 <figure class="icon-box">
 
@@ -687,7 +595,7 @@
 
     <!-- team-section -->
 
-    <section class="team-section">
+    <section class="team-section pt-5">
 
         <div class="auto-container">
 

@@ -1,95 +1,4 @@
 
-
-    <!-- news-section -->
-    <!-- <section class="news-section">
-        <div class="auto-container">
-            <div class="sec-title text-center">
-                <h1>Clean Water. Clear Compliance. Smarter Business</h1>
-            </div>
-            <div class="row clearfix">
-                <div class="col-lg-6 col-md-6 col-sm-12 news-block">
-                    <div class="news-block-one wow fadeInUp" data-wow-delay="00ms" data-wow-duration="1500ms">
-                        <div class="inner-box">
-                            <figure class="image-box"><a href="blog-details.html"><img src="images/news_1.jpg"
-                                        alt=""></a></figure>
-                            <div class="lower-content">
-                                <div class="inner">
-                                    <ul class="info-box clearfix mb-3">
-                                        <li><a href="#"><i class="fa-solid fa-user"></i>Emal Kanson</a></li>
-                                        <li>Oct 25, 2019</li>
-                                        <li><a href="#"><i class="fa-solid fa-comment"></i>Comments
-                                                34</a></li>
-                                    </ul>
-                                    <h2><a href="blog-details.html">Insights & Resources for Smarter Compliance</a></h2>
-                                    <p class="text">From understanding wastewater treatment basics to mastering
-                                        digital compliance...</p>
-                                    <div class="lower-box clearfix">
-                                        <div class="btn-box pull-left"><a href="blog-details.html">Read More</a></div>
-                                        
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-6 col-md-6 col-sm-12 news-block">
-                    <div class="news-block-one wow fadeInUp" data-wow-delay="300ms" data-wow-duration="1500ms">
-                        <div class="inner-box">
-                            <figure class="image-box"><a href="blog-details.html"><img src="images/news_2.jpg" alt=""
-                                        style="    height: 370px;"></a></figure>
-                            <div class="lower-content">
-                                <div class="inner">
-                                    <ul class="info-box clearfix mb-3">
-                                        <li><a href="#"><i class="fa-solid fa-user"></i>Mahfuz Riad</a></li>
-                                        <li>Oct 24, 2019</li>
-                                        <li><a href="#"><i class="fa-solid fa-comment"></i>Comments
-                                                22</a></li>
-                                    </ul>
-                                    <h2><a href="blog-details.html">Wastewater, Compliance & Sustainability</a></h2>
-                                    <p class="text">We bring you the latest updates on wastewater regulations,
-                                        environmental best practices ...</p>
-                                    <div class="lower-box clearfix">
-                                        <div class="btn-box pull-left"><a href="blog-details.html">Read More</a></div>
-                                        
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section> -->
-    <!-- news-section end -->
-
-
-    <!-- clients-section  -->
-    <!-- <section class="clients-section">
-        <div class="auto-container">
-            <div class="top-title clearfix">
-                <div class="title-inner">
-                    <div class="sec-title">
-                        <h1>Trusted Partners</h1>
-                    </div>
-                </div>
-                <div class="text-inner">
-                    <div class="text">We collaborate with leading laboratories, sensor providers, and environmental
-                        consultants to deliver reliable, sustainable, and regulation-ready wastewater treatment
-                        solutions.</div>
-                </div>
-            </div>
-            <div class="clients-carousel owl-carousel owl-theme owl-nav-none owl-dots-none">
-                <figure class="image-box"><a href="#"><img src="images/client_1.png" alt=""></a></figure>
-                <figure class="image-box"><a href="#"><img src="images/client_2.png" alt=""></a></figure>
-                <figure class="image-box"><a href="#"><img src="images/client_3.png" alt=""></a></figure>
-                <figure class="image-box"><a href="#"><img src="images/client_4.png" alt=""></a></figure>
-                <figure class="image-box"><a href="#"><img src="images/client_5.png" alt=""></a></figure>
-            </div>
-        </div>
-    </section> -->
-    <!-- clients-section end -->
-
-
     <!-- main-footer -->
     <footer class="main-footer">
         <div class="footer-top">
@@ -210,7 +119,7 @@
     <!-- jequery plugins -->
     <script src="{{ asset('public/front/js/jquery.js') }}"></script>
     <script src="{{ asset('public/front/js/popper.min.js') }}"></script>
-    <script src="{{ asset('public/front/js/bootstrap.min.js') }}"></script>
+    <script src="{{ asset('public/front/js/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ asset('public/front/js/owl.js') }}"></script>
     <script src="{{ asset('public/front/js/wow.js') }}"></script>
     <script src="{{ asset('public/front/js/validation.js') }}"></script>
@@ -219,6 +128,54 @@
 
     <!-- main-js -->
     <script src="{{ asset('public/front/js/script.js') }}"></script>
+    <script>
+
+$(document).ready(function () {
+
+    // Open / Close Mobile Menu
+    $(document).on('click', '.mobile-nav-toggler', function (e) {
+        e.preventDefault();
+
+        $('body').toggleClass('mobile-menu-visible');
+
+        if ($('body').hasClass('mobile-menu-visible')) {
+            $('body').css('overflow', 'hidden');
+        } else {
+            $('body').css('overflow', '');
+        }
+    });
+
+    // Close menu when clicking navigation links
+    $(document).on('click', '.mobile-menu .navigation a, .mobile-menu .main-menu a', function () {
+
+        if ($(this).attr('href') !== '#') {
+            $('body').removeClass('mobile-menu-visible');
+            $('body').css('overflow', '');
+        }
+
+    });
+
+    // Close menu on backdrop click
+    $(document).on('click', '.mobile-menu .menu-backdrop, .mobile-menu .close-btn', function () {
+
+        $('body').removeClass('mobile-menu-visible');
+        $('body').css('overflow', '');
+
+    });
+
+    // Close menu on desktop screen resize
+    $(window).on('resize', function () {
+
+        if ($(window).width() > 991) {
+            $('body').removeClass('mobile-menu-visible');
+            $('body').css('overflow', '');
+        }
+
+    });
+
+});
+
+    </script>
     <script src="{{ asset('public/front/js/newsletter-subscription.js?v=1.0') }}" defer></script>
     @if (request()->routeIs('contact'))
         <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
