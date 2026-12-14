@@ -6033,6 +6033,13 @@ content: "✔";
  }
 
 
+  .main-footer .footer-bottom ul a{
+    
+     font-size: 14px;
+
+   color: #a5a9b0;
+
+  }
 
  .main-footer .footer-bottom .copyright a {
 
@@ -15271,3 +15278,5 @@ color: #1e88e5 !important;
     .accordion-button:focus {
         box-shadow: none;
     }
+
+

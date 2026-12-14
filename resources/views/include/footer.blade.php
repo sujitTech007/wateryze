@@ -92,8 +92,9 @@
         <div class="footer-bottom">
             <div class="auto-container p-0 d-flex justify-content-between align-items-center flex-column flex-md-row">
                 <p class="copyright">Copyrights &copy; {{ date('Y') }} <a href="{{ route('home') }}">Wateryze Platform</a>. All rights reserved.</p>
-                <ul class="d-flex flex-column flex-md-row align-items-center justify-content-center mb-0">
+                <ul class="d-flex flex-column flex-md-row align-items-center justify-content-center mb-0 gap-2">
                      <li><a href="{{ route('terms') }}">Terms & Conditions</a></li>
+                     <li>|</li>
                                         <li><a href="{{ route('privacy') }}">Privacy & Cookies Policy</a></li>
                 </ul>
             </div>
