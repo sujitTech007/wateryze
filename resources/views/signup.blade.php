@@ -91,9 +91,7 @@
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
-                        <div id="password-requirements" class="form-text">
-                            Use at least 8 characters, including an uppercase letter, a lowercase letter, a number, and a symbol.
-                        </div>
+                        
                     </div>
 
                     <div class="col-md-6 mb-2">
@@ -108,6 +106,9 @@
                             </button>
                         </div>
                     </div>
+                    <div id="password-requirements" class="form-text fs-11">
+                            Use at least 8 characters, including an uppercase letter, a lowercase letter, a number, and a symbol.
+                        </div>
                 </div>
 
                 <div class="form-check mb-4 mt-2">
@@ -133,7 +134,7 @@
         </div>
 
         <div class="col-md-6 d-none d-md-flex align-items-center justify-content-center p-4">
-            <img src="{{ asset('public/front/images/signup.png') }}" alt="" class="img-fluid rounded-4" style="height:100%; object-fit:cover;">
+            <img src="{{ asset('public/assets/images/signup.png') }}" alt="" class="img-fluid rounded-4" style="height:100%; object-fit:cover;">
         </div>
     </div>
 </div>

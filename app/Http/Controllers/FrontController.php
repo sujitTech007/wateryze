@@ -42,7 +42,11 @@ class FrontController extends Controller
     {
         return view('about');
     }
-
+    
+  public function solution(): View
+    {
+        return view('solution');
+    }
     public function service(): View
     {
         return view('service');

@@ -1,9 +1,9 @@
 @include('include.header')
 
 <section class="page-title centred">
-    <div class="page-title-bg"><img src="{{ asset('public/front/images/water_bg.jpg') }}" alt=""></div>
-    <div class="auto-container"><div class="content-box"><h3>Subscription plans</h3></div></div>
-    <div class="page-title-wave"><img src="{{ asset('public/front/images/wave.png') }}" alt="wave"></div>
+    <div class="page-title-bg"><img src="{{ asset('public/assets/images/water_bg.jpg') }}" alt="water"></div>
+    <div class="auto-container"><div class="content-box"><h1>Subscription plans</h1></div></div>
+    <div class="page-title-wave"><img src="{{ asset('public/assets/images/wave.png') }}" alt="wave"></div>
 </section>
 
   <section class="pricing-section bg-white">
@@ -14,7 +14,7 @@
             SIMPLE <span>•</span> FLEXIBLE <span>•</span> POWERFUL
           </div>
 
-          <h1>Choose Your <span>Plan</span></h1>
+          <h2>Choose Your <span>Plan</span></h2>
 
           <p>Plans are billed in CAD. No tax is calculated or added at checkout.</p>
         </div>
@@ -37,7 +37,7 @@
               @endif
               <div class="d-flex justify-content-start align-items-center gap-3 mb-2">
                     <div class="plan-icon mb-0">
-                        <img src="{{ asset('public/front/images/bottle_2.png') }}" alt="">
+                        <img src="{{ asset('public/assets/images/bottle_2.png') }}" alt="{{ $plan->name }}">
                     </div>
                     <h2 class="mb-0">{{ $plan->name }}</h2>
               </div>

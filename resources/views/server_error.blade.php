@@ -8,8 +8,7 @@
 
     <title>404 - Page Not Found | Wateryze</title>
 
-    <!-- Bootstrap 5.3.3 -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{{ asset('public/assets/css/bootstrap.min.css') }}" rel="stylesheet">
 </head>
 
 <body>

@@ -20,8 +20,8 @@
 
 
     <!-- Bootstrap 5 CSS -->
-    <link rel="stylesheet" href="{{ asset('public/front/css/bootstrap.min.css') }}">
-     <link rel="stylesheet" href="{{ asset('public/front//css/all.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('public/assets/css/bootstrap.min.css') }}">
+     <link rel="stylesheet" href="{{ asset('public/assets//css/all.min.css') }}">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 

@@ -1048,7 +1048,7 @@ font-size: 16px;
 
    .hero-section {
 
-     padding: 80px 0;
+     padding: 80px 0 0;
 
    }
 
@@ -1066,7 +1066,8 @@ font-size: 16px;
 
    .hero-content h1 {
 
-     font-size: 36px;
+     font-size: 25px;
+     margin-bottom: 15px;
 
    }
 
@@ -1213,12 +1214,12 @@ font-size: 16px;
      display: none;
 
    }
-
+  
 
 
    .section-title {
 
-     font-size: 28px;
+     font-size: 22px;
 
    }
 
@@ -4858,14 +4859,9 @@ content: "✔";
 
    padding:  120px 0px 60px;
 
-   background: #ffffff;
+   background:#f3f9ff;
 
    text-align: center;
-
-   font-family: 'Poppins', sans-serif;
-
-   /* background: url(../images/testimonials-after.png) no-repeat center bottom; */
-
 
 
  }
@@ -6176,7 +6172,7 @@ content: "✔";
 
  /* Menu */
 
- .main-menu {
+ .main-menu ul.nav {
 
    list-style: none;
 
@@ -6203,6 +6199,7 @@ content: "✔";
    text-decoration: none;
 
    position: relative;
+   text-transform: capitalize;
 
  }
 
@@ -6306,17 +6303,6 @@ content: "✔";
 
 
 
- /* Mobile Header Responsive */
-
- @media (max-width: 1200px) {
-
-   .header-inner {
-
-     margin: 0px -45px;
-
-   }
-
- }
 
 
 
@@ -6330,7 +6316,7 @@ content: "✔";
 
 
 
-   .header-inner {
+   /* .header-inner {
 
      margin: 0;
 
@@ -6339,7 +6325,7 @@ content: "✔";
      flex-wrap: wrap;
 
    }
-
+ */
 
 
    .logo img {
@@ -6351,8 +6337,21 @@ content: "✔";
 
 
    .main-menu {
+        position: fixed;
+        right: -100%;
+        z-index: 99999;
+        background: #fff;
+        width: 70%;
+        padding: 100px 20px 20px;
+        height: 100%;
+        top: 0;
+        overflow: auto;
+   }
 
-     display: none;
+
+   .main-menu.active {
+
+        right: 0%;
 
    }
 
@@ -7892,7 +7891,7 @@ content: "✔";
 
  .team-section .top-title {
 
-   margin-bottom: 60px;
+   margin-bottom: 20px;
 
  }
 
@@ -8172,7 +8171,6 @@ content: "✔";
 
    text-align: center;
 
-   margin-top: 30px;
 
  }
 
@@ -8302,18 +8300,19 @@ content: "✔";
 
    position: relative;
 
-   font-size: 35px;
-
-   line-height: 80px;
-
-   /* font-weight: 600; */
+   font-size: 30px;
+   line-height: 1.3;
+   font-weight: 600; 
 
    color: #222;
 
    margin-bottom: 8px;
 
-   text-transform: uppercase;
+   text-transform: capitalize;
 
+ }
+ .page-title .content-box p{
+  color: #000;
  }
 
 
@@ -8624,13 +8623,14 @@ content: "✔";
 
 ================================ */
 
-
+.inner_box_form{
+  max-width: 700px;
+  margin: 0 auto;
+}
 
  .request-section {
 
    position: relative;
-
-   padding: 120px 0 100px;
 
    background: #2f6fb2;
 
@@ -8948,6 +8948,9 @@ content: "✔";
      font-size: 26px;
 
    }
+   .hero-image img{
+    transform: scale(1);
+   }
 
 
 
@@ -8995,7 +8998,7 @@ content: "✔";
 
    position: relative;
 
-   padding: 80px 0px 110px 0px;
+   padding: 50px 0px;
 
  }
 
@@ -11662,7 +11665,7 @@ content: "✔";
  .contact-section .inner-box .form-inner .form-group input[type='text'],
 
  .contact-section .inner-box .form-inner .form-group input[type='email'],
-
+ .contact-section .inner-box .form-inner .form-group select,
  .contact-section .inner-box .form-inner .form-group textarea {
 
    position: relative;
@@ -12330,10 +12333,12 @@ content: "✔";
 
 
 
-
+ .team-section .item{
+  padding:0 0 50px;
+ }
  .team-section {
 
-   padding: 100px 0;
+   padding: 100px 0 0;
 
    background: #fff;
 
@@ -12360,16 +12365,28 @@ content: "✔";
    position: relative;
 
    text-align: center;
+       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
 
  }
 
 
+ .team-image {
+
+   position: relative;
+
+   overflow: hidden;
+
+   border-radius: 2px;
+   
+   height: 350px;
+
+ }
 
  .team-image img {
 
    width: 100%;
+   height: 100%;
 
-   height: 420px;
 
    object-fit: cover;
 
@@ -12382,22 +12399,12 @@ content: "✔";
  /* White card */
 
  .team-info {
+    position: absolute;
+    bottom: 0;
+    background: #fff;
+    width: 100%;
+    padding: 15px;
 
-   position: absolute;
-
-   bottom: -40px;
-
-   left: 50%;
-
-   transform: translateX(-50%);
-
-   background: #fff;
-
-   width: 85%;
-
-   padding: 25px 20px;
-
-   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
 
  }
 
@@ -12405,7 +12412,7 @@ content: "✔";
 
  .team-info h3 {
 
-   font-size: 18px;
+   font-size: 17px;
 
    font-weight: 600;
 
@@ -12418,17 +12425,11 @@ content: "✔";
  .team-info span {
 
    font-size: 12px;
-
+  display: block;
    color: #777;
-
-   letter-spacing: 0.8px;
-
-   text-transform: uppercase;
-
-   line-height: 1.5;
+   line-height: 1.2;
 
  }
-
 
 
  /* Responsive */
@@ -12452,14 +12453,8 @@ content: "✔";
 
 
    .team-info {
-
-     position: relative;
-
-     bottom: 0;
-
-     transform: none;
-
-     margin-top: -30px;
+            bottom: 0;
+        width: 100%;
 
    }
 
@@ -12617,157 +12612,8 @@ content: "✔";
 
  /* Mobile First Typography */
 
- @media (max-width: 1200px) {
 
-   body {
 
-     font-size: 15px;
-
-   }
-
-
-
-   h1 {
-
-     font-size: 32px;
-
-   }
-
-
-
-   h2 {
-
-     font-size: 28px;
-
-   }
-
-
-
-   h3 {
-
-     font-size: 24px;
-
-   }
-
- }
-
-
-
- @media (max-width: 768px) {
-
-   body {
-
-     font-size: 14px;
-
-   }
-
-
-
-   h1 {
-
-     font-size: 28px;
-
-     line-height: 1.3;
-
-   }
-
-
-
-   h2 {
-
-     font-size: 24px;
-
-     line-height: 1.3;
-
-   }
-
-
-
-   h3 {
-
-     font-size: 20px;
-
-     line-height: 1.3;
-
-   }
-
-
-
-   h4 {
-
-     font-size: 18px;
-
-   }
-
-
-
-   p {
-
-     font-size: 13px;
-
-     line-height: 1.6;
-
-   }
-
- }
-
-
-
- @media (max-width: 576px) {
-
-   body {
-
-     font-size: 13px;
-
-   }
-
-
-
-   h1 {
-
-     font-size: 24px;
-
-     line-height: 1.3;
-
-   }
-
-
-
-   h2 {
-
-     font-size: 20px;
-
-     line-height: 1.3;
-
-   }
-
-
-
-   h3 {
-
-     font-size: 18px;
-
-     line-height: 1.3;
-
-   }
-
-
-
-   h4 {
-
-     font-size: 16px;
-
-   }
-
-
-
-   p {
-
-     font-size: 12px;
-
-   }
-
- }
 
 
 
@@ -12831,35 +12677,21 @@ content: "✔";
 
  @media (max-width: 768px) {
 
-   section {
+  
 
-     padding: 40px 0 !important;
-
-     margin: 0 !important;
-
-   }
-
-
-
-   .section-title {
-
-     margin-bottom: 30px;
-
-   }
-
- }
-
-
-
- @media (max-width: 576px) {
-
-   section {
-
-     padding: 30px 0 !important;
-
-   }
-
-
+    .hero-buttons .btn {
+        font-size: 12px;
+        padding: 10px 10px;
+        min-width: auto;
+        min-height: auto;
+    }
+    .hero-content p{
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+    .hero-content{
+      padding-bottom: 0px;
+    }
 
    .section-title {
 
@@ -12868,6 +12700,7 @@ content: "✔";
    }
 
  }
+
 
 
 
@@ -13768,13 +13601,12 @@ background: #d8edff;
 
 
 
-.pricing-header h1 {
+.pricing-header h2 {
 
     margin: 0;
 
     color: #092a59;
-
-    font-size: clamp(32px, 4vw, 40px);
+  font-size: 30px;
 
     line-height: 1.15;
 
@@ -13784,7 +13616,7 @@ background: #d8edff;
 
 
 
-.pricing-header h1 span {
+.pricing-header h2 span {
 
     color: #1673e8;
 
@@ -15206,11 +15038,7 @@ background: #d8edff;
 
     .wz-compliance-title {
 
-        font-size: 31px;
-
-        line-height: 1.2;
-
-
+        font-size: 25px;
 
         margin-bottom: 20px;
 
@@ -15256,15 +15084,6 @@ background: #d8edff;
 
 
 
-    .wz-compliance-buttons {
-
-        flex-direction: column;
-
-        align-items: stretch !important;
-
-    }
-
-
 
     .wz-btn {
 
@@ -15274,6 +15093,10 @@ background: #d8edff;
 
     }
 
+    .wz-compliance-buttons a.wz-btn{
+      padding: 10px 10px;
+      font-size: 11px;
+    }
 
 
 }
@@ -15300,3 +15123,151 @@ form .form-control {
 
 }
 
+
+
+/* Mobile Navigation */
+.mobile-nav-toggler {
+    display: none;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 10002;
+    position: relative;
+    color: #222;
+}
+
+.mobile-menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 10000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.35s ease;
+}
+
+.mobile-menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Sidebar */
+@media (max-width: 991px) {
+
+    .mobile-nav-toggler {
+        display: block;
+        z-index: 99999999;
+    }
+
+
+    .main-header .main-menu.main-menu-sidebar {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 320px;
+        max-width: 85%;
+        height: 100vh;
+        background: #fff;
+        z-index: 10001;
+        padding: 30px 25px;
+        overflow-y: auto;
+        transform: translateX(100%);
+        visibility: hidden;
+        transition: transform 0.35s ease, visibility 0.35s ease;
+        box-shadow: -5px 0 25px rgba(0,0,0,0.12);
+    }
+
+    .main-header .main-menu.main-menu-sidebar.active {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+    .mobile-menu-header {
+        padding-bottom: 20px;
+        margin-bottom: 15px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .mobile-menu-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: #222;
+    }
+
+    .main-header .main-menu .nav {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .main-header .main-menu .nav li a.active {
+        color: #007bff;
+    }
+
+    body.mobile-menu-visible {
+        overflow: hidden;
+    }
+
+    .mobile-nav-toggler.active i:before {
+        content: "\f00d";
+    }
+    .pricing-list{
+      min-height: auto;
+    }
+    .composition-section .single-item.slideInLeft h3::after {
+    margin: 0 auto;
+    margin-top: 10px;
+}
+.fact-counter .sec-title{
+  padding-bottom: 0px;
+}
+.top-title .title-inner .sec-title{
+  text-align: center;
+}
+.service-section .top-title{
+  margin-bottom: 20px;
+}
+.service-block-one .inner-box .lower-content{
+  padding:20px 10px 10px;
+}
+}
+
+@media (min-width: 1200px) {
+
+    .mobile-menu-overlay,
+    .mobile-menu-header {
+        display: none !important;
+    }
+}
+
+
+
+
+
+
+.fs-11{
+  font-size: 11px !important;
+  line-height: 1.2;
+}
+
+.primary-text-color{
+color: #1e88e5 !important;
+}
+
+.primary-bg-color{
+  background-color: #1e88e5 !important;
+}
+ .accordion-button::after {
+        display: none;
+    }
+
+    .faq-icon {
+        transition: transform .3s ease;
+    }
+
+    .accordion-button:not(.collapsed) .faq-icon {
+        transform: rotate(180deg);
+    }
+
+    .accordion-button:focus {
+        box-shadow: none;
+    }

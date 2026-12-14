@@ -3,7 +3,7 @@
     <footer class="main-footer">
         <div class="footer-top">
             <div class="border-shap">
-                <div class="border-3" style="background-image: url({{ asset('public/front/images/border-4.png') }});"></div>
+                <div class="border-3" style="background-image: url({{ asset('public/assets/images/border-4.png') }});"></div>
             </div>
             <div class="auto-container">
                 <div class="inner-box clearfix">
@@ -52,7 +52,7 @@
                     <div class="row clearfix">
                         <div class="col-lg-4 col-md-6 col-sm-12 footer-column">
                             <div class="logo-widget footer-widget">
-                                <figure class="footer-logo"><a href="{{ route('home') }}"><img src="{{ asset('public/front/images/footer.png') }}" alt="Wateryze"></a></figure>
+                                <figure class="footer-logo"><a href="{{ route('home') }}"><img src="{{ asset('public/assets/images/footer.png') }}" alt="Wateryze"></a></figure>
                                 <div class="text">A subscription-based platform that simplifies wastewater treatment and
                                     compliance for small and mid-sized businesses across Canada.</div>
                             </div>
@@ -64,26 +64,15 @@
                                     <ul class="list clearfix">
                                         <li><a href="{{ route('service') }}">Why Choose Us</a></li>
                                         <li><a href="{{ route('industry') }}">Industries We Serve</a></li>
+                                        <li><a href="{{ route('solution') }}">Solution</a></li>
                                         <li><a href="{{ route('contact') }}">Contact us</a></li>
                                         <li><a href="{{ route('faq') }}">FAQs</a></li>
-                                        <li><a href="{{ route('terms') }}">Terms & Conditions</a></li>
-                                        <li><a href="{{ route('privacy') }}">Privacy & Cookies Policy</a></li>
+                                       
                                     </ul>
                                 </div>
                             </div>
                         </div>
-                        <!-- <div class="col-lg-3 col-md-6 col-sm-12 footer-column">
-                            <div class="shediul-widget footer-widget">
-                                <h3 class="widget-title">Business Hours</h3>
-                                <div class="widget-content">
-                                    <ul class="list clearfix">
-                                        <li>Monday-Friday: 9am to 5pm</li>
-                                        <li>Saturday: 10am to 4pm</li>
-                                        <li>Sunday: Closed</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div> -->
+                        
                         <div class="col-lg-4 col-md-6 col-sm-12 footer-column">
                             <div class="contact-widget footer-widget">
                                 <h3 class="widget-title">Contact us</h3>
@@ -101,9 +90,12 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <div class="auto-container p-0">
-                <div class="copyright">Copyrights &copy; {{ date('Y') }} <a href="{{ route('home') }}">Wateryze Platform</a>. All rights reserved.
-                </div>
+            <div class="auto-container p-0 d-flex justify-content-between align-items-center flex-column flex-md-row">
+                <p class="copyright">Copyrights &copy; {{ date('Y') }} <a href="{{ route('home') }}">Wateryze Platform</a>. All rights reserved.</p>
+                <ul class="d-flex flex-column flex-md-row align-items-center justify-content-center mb-0">
+                     <li><a href="{{ route('terms') }}">Terms & Conditions</a></li>
+                                        <li><a href="{{ route('privacy') }}">Privacy & Cookies Policy</a></li>
+                </ul>
             </div>
         </div>
     </footer>
@@ -117,17 +109,17 @@
 
 
     <!-- jequery plugins -->
-    <script src="{{ asset('public/front/js/jquery.js') }}"></script>
-    <script src="{{ asset('public/front/js/popper.min.js') }}"></script>
-    <script src="{{ asset('public/front/js/bootstrap.bundle.min.js') }}"></script>
-    <script src="{{ asset('public/front/js/owl.carousel.min.js') }}"></script>
-    <script src="{{ asset('public/front/js/wow.js') }}"></script>
-    <script src="{{ asset('public/front/js/validation.js') }}"></script>
-    <script src="{{ asset('public/front/js/jquery.fancybox.js') }}"></script>
-    <script src="{{ asset('public/front/js/scrollbar.js') }}"></script>
+    <script src="{{ asset('public/assets/js/jquery.js') }}"></script>
+    <script src="{{ asset('public/assets/js/popper.min.js') }}"></script>
+    <script src="{{ asset('public/assets/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ asset('public/assets/js/owl.carousel.min.js') }}"></script>
+    <script src="{{ asset('public/assets/js/wow.js') }}"></script>
+    <script src="{{ asset('public/assets/js/validation.js') }}"></script>
+    <script src="{{ asset('public/assets/js/jquery.fancybox.js') }}"></script>
+    <script src="{{ asset('public/assets/js/scrollbar.js') }}"></script>
 
     <!-- main-js -->
-    <script src="{{ asset('public/front/js/script.js') }}"></script>
+    <script src="{{ asset('public/assets/js/script.js') }}"></script>
     <script>
 
 $(document).ready(function () {
@@ -176,10 +168,10 @@ $(document).ready(function () {
 });
 
     </script>
-    <script src="{{ asset('public/front/js/newsletter-subscription.js?v=1.0') }}" defer></script>
+    <script src="{{ asset('public/assets/js/newsletter-subscription.js?v=1.0') }}" defer></script>
     @if (request()->routeIs('contact'))
         <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-        <script src="{{ asset('public/front/js/contact-form.js?v=1.0') }}" defer></script>
+        <script src="{{ asset('public/assets/js/contact-form.js?v=1.0') }}" defer></script>
     @endif
     @auth
         <form id="checkout-return-form" action="{{ route('user.subscription.abandon') }}" method="post" hidden>
@@ -205,7 +197,7 @@ $(document).ready(function () {
     @endif
     @if (request()->routeIs('signup'))
         <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@25.15.1/build/js/intlTelInput.min.js"></script>
-        <script src="{{ asset('public/front/js/country-phone.js') }}"></script>
+        <script src="{{ asset('public/assets/js/country-phone.js') }}"></script>
     @endif
     <script>
         document.querySelectorAll('[data-password-toggle]').forEach(function (button) {

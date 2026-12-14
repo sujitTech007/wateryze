@@ -4,18 +4,18 @@
 
         <!-- Background Image -->
         <div class="page-title-bg">
-            <img src="{{ asset('public/front/images/water_bg.jpg') }}" alt="">
+            <img src="{{ asset('public/assets/images/water_bg.jpg') }}" alt="">
         </div>
 
         <div class="auto-container">
             <div class="content-box">
-                <h3>Industry</h3>
+                <h1>Industry</h1>
             </div>
         </div>
 
         <!-- Bottom Wave Image -->
         <div class="page-title-wave">
-            <img src="{{ asset('public/front/images/wave.png') }}" alt="wave">
+            <img src="{{ asset('public/assets/images/wave.png') }}" alt="wave">
         </div>
 
     </section>
@@ -28,7 +28,7 @@
     <div class="info-card">
 
         <div class="info-image">
-            <img src="{{ asset('public/front/images/news-4.jpg') }}"
+            <img src="{{ asset('public/assets/images/news-4.jpg') }}"
                  alt="Wateryze wastewater treatment solutions for Canadian industries">
         </div>
 
@@ -85,7 +85,7 @@
         </div>
 
         <div class="info-image">
-            <img src="{{ asset('public/front/images/industry-spa.webp') }}"
+            <img src="{{ asset('public/assets/images/industry-spa.webp') }}"
                  alt="Spa and skin clinic water treatment">
         </div>
 
@@ -98,7 +98,7 @@
     <div class="info-card">
 
         <div class="info-image">
-            <img src="{{ asset('public/front/images/industry-winery-brewery.webp') }}"
+            <img src="{{ asset('public/assets/images/industry-winery-brewery.webp') }}"
                  alt="Winery and brewery water treatment solutions">
         </div>
 
@@ -167,7 +167,7 @@
         </div>
 
         <div class="info-image">
-            <img src="{{ asset('public/front/images/industry-fmcg-manufacturing.webp') }}"
+            <img src="{{ asset('public/assets/images/industry-fmcg-manufacturing.webp') }}"
                  alt="Small FMCG manufacturing and wastewater treatment">
         </div>
 
@@ -180,7 +180,7 @@
     <div class="info-card">
 
         <div class="info-image">
-            <img src="{{ asset('public/front/images/industry-water-monitoring.webp') }}"
+            <img src="{{ asset('public/assets/images/industry-water-monitoring.webp') }}"
                  alt="Industrial water quality monitoring">
         </div>
 

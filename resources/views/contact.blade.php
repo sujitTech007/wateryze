@@ -4,18 +4,18 @@
 
         <!-- Background Image -->
         <div class="page-title-bg">
-            <img src="{{ asset('public/front/images/water_bg.jpg') }}" alt="">
+            <img src="{{ asset('public/assets/images/water_bg.jpg') }}" alt="water">
         </div>
 
         <div class="auto-container">
             <div class="content-box">
-                <h3>Contact us</h3>
+                <h1>Contact us</h1>
             </div>
         </div>
 
         <!-- Bottom Wave Image -->
         <div class="page-title-wave">
-            <img src="{{ asset('public/front/images/wave.png') }}" alt="wave">
+            <img src="{{ asset('public/assets/images/wave.png') }}" alt="wave">
         </div>
 
     </section>
@@ -47,12 +47,12 @@
                                 <div class="row clearfix">
                                     <div class="col-lg-6 col-md-6 col-sm-12 form-group">
                                         <label for="contact-username">Your Name</label>
-                                        <input id="contact-username" type="text" name="username" value="{{ old('username') }}" required maxlength="100" autocomplete="name" class="@error('username') is-invalid @enderror">
+                                        <input id="contact-username" type="text" name="username" value="{{ old('username') }}" required maxlength="100" placeholder="Enter your name" autocomplete="name" class="@error('username') is-invalid @enderror">
                                         @error('username')<div class="invalid-feedback">{{ $message }}</div>@enderror
                                     </div>
                                     <div class="col-lg-6 col-md-6 col-sm-12 form-group">
                                         <label for="contact-email">Email address</label>
-                                        <input id="contact-email" type="email" name="email" value="{{ old('email') }}" required maxlength="254" autocomplete="email" class="@error('email') is-invalid @enderror">
+                                        <input id="contact-email" type="email" name="email" value="{{ old('email') }}" required maxlength="254" placeholder="Enter your email" autocomplete="email" class="@error('email') is-invalid @enderror">
                                         @error('email')<div class="invalid-feedback">{{ $message }}</div>@enderror
                                     </div>
                                     <div class="col-lg-6 col-md-6 col-sm-12 form-group">
@@ -67,12 +67,12 @@
                                     </div>
                                     <div class="col-lg-6 col-md-6 col-sm-12 form-group">
                                         <label for="contact-phone">Phone (10 digits)</label>
-                                        <input id="contact-phone" type="text" name="phone" value="{{ old('phone') }}" required minlength="10" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" autocomplete="tel-national" title="Enter exactly 10 digits without spaces or symbols." data-digits-only class="@error('phone') is-invalid @enderror">
+                                        <input id="contact-phone" type="text" name="phone" value="{{ old('phone') }}" required minlength="10" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" autocomplete="tel-national" title="Enter exactly 10 digits without spaces or symbols." data-digits-only class="@error('phone') is-invalid @enderror" placeholder="Enter your phone number">
                                         @error('phone')<div class="invalid-feedback">{{ $message }}</div>@enderror
                                     </div>
                                     <div class="col-lg-12 col-md-12 col-sm-12 form-group">
                                         <label for="contact-message">Message</label>
-                                        <textarea id="contact-message" name="message" required maxlength="2000" class="@error('message') is-invalid @enderror">{{ old('message') }}</textarea>
+                                        <textarea id="contact-message" name="message" required maxlength="2000" placeholder="Enter your message" class="@error('message') is-invalid @enderror">{{ old('message') }}</textarea>
                                         @error('message')<div class="invalid-feedback">{{ $message }}</div>@enderror
                                     </div>
                                     <div class="col-lg-6 col-md-6 col-sm-12 form-group message-btn">

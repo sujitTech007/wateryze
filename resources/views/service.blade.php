@@ -5,18 +5,18 @@
 
         <!-- Background Image -->
         <div class="page-title-bg">
-            <img src="{{ asset('public/front/images/water_bg.jpg') }}" alt="">
+            <img src="{{ asset('public/assets/images/water_bg.jpg') }}" alt="water">
         </div>
 
         <div class="auto-container">
             <div class="content-box">
-                <h3>Our Service</h3>
+                <h1>Our Service</h1>
             </div>
         </div>
 
         <!-- Bottom Wave Image -->
         <div class="page-title-wave">
-            <img src="{{ asset('public/front/images/wave.png') }}" alt="wave">
+            <img src="{{ asset('public/assets/images/wave.png') }}" alt="wave">
         </div>
 
     </section>
@@ -93,7 +93,7 @@
                 <div class="col-lg-4 col-md-6 col-sm-12 service-block">
                     <div class="service-block-one wow flipInY" data-wow-delay="00ms" data-wow-duration="1500ms">
                         <div class="inner-box">
-                            <figure class="image-box"><a href="{{ route('subscription') }}"><img src="{{ asset('public/front/images/service_card_1.jpg') }}" alt=""></a>
+                            <figure class="image-box"><a href="{{ route('subscription') }}"><img src="{{ asset('public/assets/images/service_card_1.jpg') }}" alt="Smart Chemical Intelligence"></a>
                             </figure>
                             <div class="lower-content">
                                 <h3><a href="{{ route('subscription') }}">Smart Chemical Intelligence</a></h3>
@@ -108,7 +108,7 @@
                 <div class="col-lg-4 col-md-6 col-sm-12 service-block">
                     <div class="service-block-one wow flipInY" data-wow-delay="00ms" data-wow-duration="1500ms">
                         <div class="inner-box">
-                            <figure class="image-box"><a href="{{ route('subscription') }}"><img src="{{ asset('public/front/images/service_card_2.jpg') }}" alt=""></a>
+                            <figure class="image-box"><a href="{{ route('subscription') }}"><img src="{{ asset('public/assets/images/service_card_2.jpg') }}" alt="Real-Time Compliance & Reporting"></a>
                             </figure>
                             <div class="lower-content">
                                 <h3><a href="{{ route('subscription') }}">Real-Time Compliance & Reporting</a></h3>
@@ -122,7 +122,7 @@
                 <div class="col-lg-4 col-md-6 col-sm-12 service-block">
                     <div class="service-block-one wow flipInY" data-wow-delay="00ms" data-wow-duration="1500ms">
                         <div class="inner-box">
-                            <figure class="image-box"><a href="{{ route('subscription') }}"><img src="{{ asset('public/front/images/service_card_6.jpg') }}" alt=""></a>
+                            <figure class="image-box"><a href="{{ route('subscription') }}"><img src="{{ asset('public/assets/images/service_card_6.jpg') }}" alt="Subscription Chemical Kits"></a>
                             </figure>
                             <div class="lower-content">
                                 <h3><a href="{{ route('subscription') }}">Subscription Chemical Kits</a></h3>
@@ -137,7 +137,7 @@
                 <div class="col-lg-4 col-md-6 col-sm-12 service-block">
                     <div class="service-block-one wow flipInY" data-wow-delay="300ms" data-wow-duration="1500ms">
                         <div class="inner-box">
-                            <figure class="image-box"><a href="{{ route('subscription') }}"><img src="{{ asset('public/front/images/service_card_3.jpg') }}" alt=""></a>
+                            <figure class="image-box"><a href="{{ route('subscription') }}"><img src="{{ asset('public/assets/images/service_card_3.jpg') }}" alt="Technician Access & Marketplace"></a>
                             </figure>
                             <div class="lower-content">
                                 <h3><a href="{{ route('subscription') }}">Technician Access & Marketplace</a></h3>
@@ -152,7 +152,7 @@
                 <div class="col-lg-4 col-md-6 col-sm-12 service-block">
                     <div class="service-block-one wow flipInY" data-wow-delay="300ms" data-wow-duration="1500ms">
                         <div class="inner-box">
-                            <figure class="image-box"><a href="{{ route('subscription') }}"><img src="{{ asset('public/front/images/service_card_4.jpg') }}" alt=""></a>
+                            <figure class="image-box"><a href="{{ route('subscription') }}"><img src="{{ asset('public/assets/images/service_card_4.jpg') }}" alt="Equipment & Sensor Support"></a>
                             </figure>
                             <div class="lower-content">
                                 <h3><a href="{{ route('subscription') }}">Equipment & Sensor Support</a></h3>
@@ -166,7 +166,7 @@
                 <div class="col-lg-4 col-md-6 col-sm-12 service-block">
                     <div class="service-block-one wow flipInY" data-wow-delay="300ms" data-wow-duration="1500ms">
                         <div class="inner-box">
-                            <figure class="image-box"><a href="{{ route('subscription') }}"><img src="{{ asset('public/front/images/service_card_5.jpg') }}" alt=""></a>
+                            <figure class="image-box"><a href="{{ route('subscription') }}"><img src="{{ asset('public/assets/images/service_card_5.jpg') }}" alt="ESG & Sustainability Tracking"></a>
                             </figure>
                             <div class="lower-content">
                                 <h3><a href="{{ route('subscription') }}">ESG & Sustainability Tracking</a></h3>
@@ -187,13 +187,16 @@
 
 
     <!-- request-section -->
-    <section class="request-section bg-color-2">
+    <section class="request-section bg-color-2 py-5">
         <div class="bg-pattern" style="background-image: url(images/pattern-3.png);"></div>
         <div class="auto-container">
-            <div class="sec-title text-center">
-                <h3 class="text-white">Get Pure & Healthy <br> Drinking Water</h3>
+            <div class="sec-title text-center mb-3">
+                <h2 class="text-white">Get Pure & Healthy  Drinking Water</h2>
+                <p class="text-white">
+    Experience cleaner, safer, and healthier drinking water with smart water purification and quality monitoring solutions.
+</p>
             </div>
-            <div class="inner-box">
+            <div class="inner-box inner_box_form">
                 <form action="{{ route('service-request.submit') }}" method="POST" class="request-form">
                     @csrf
                     <div class="row clearfix">
@@ -261,7 +264,7 @@
                                     @error('consent')<div class="text-danger small">{{ $message }}</div>@enderror
                                 </div>
 
-                                <div class="btn-box pull-right">
+                                <div class="btn-box pull-right mt-3">
                                     <button type="submit" class="theme-btn style-two">Send service request</button>
                                 </div>
                             </div>

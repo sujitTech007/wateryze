@@ -22,6 +22,7 @@ Route::controller(FrontController::class)->group(function () {
     Route::get('/industry', 'industry')->name('industry');
     Route::get('/subscription', 'subscription')->name('subscription');
     Route::get('/contact', 'contact')->name('contact');
+    Route::get('/solution', 'solution')->name('solution');
     Route::post('/contact', 'submitContact')->middleware('throttle:5,1')->name('contact.submit');
     Route::post('/newsletter/subscribe', 'subscribeNewsletter')->middleware('throttle:5,1')->name('newsletter.subscribe');
     Route::post('/service/request', 'submitServiceRequest')->middleware('throttle:5,1')->name('service-request.submit');

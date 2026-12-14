@@ -3,7 +3,7 @@
 <div class="container min-vh-100 d-flex align-items-center justify-content-center mt-5">
     <div class="row shadow-lg rounded-4 overflow-hidden" style="width: 100%; background:#fff; border-radius: 8px;">
         <div class="col-md-6 p-5">
-            <h3 class="fw-bold mb-1">Login</h3>
+            <h1 class="fw-bold mb-1">Login</h1>
             <p class="text-muted mb-4">Login to access your account</p>
 
             <form action="{{ route('login.store') }}" method="POST">
@@ -33,14 +33,17 @@
                     @enderror
                 </div>
 
-                <p class="text-end mb-3">
-                    <a href="{{ route('password.forgot') }}">Forgot password?</a>
-                </p>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    
 
                 <div class="form-check mb-4">
                     <input id="remember" name="remember" class="form-check-input" type="checkbox" value="1"
                         @checked(old('remember'))>
                     <label for="remember" class="form-check-label">Remember me</label>
+                </div>
+                <p class="text-end mb-3">
+                    <a href="{{ route('password.forgot') }}">Forgot password?</a>
+                </p>
                 </div>
 
                 <button type="submit" class="login w-100 py-2 mb-3 text-white"
@@ -55,7 +58,7 @@
         </div>
 
         <div class="col-md-6 d-none d-md-flex align-items-center justify-content-center">
-            <img src="{{ asset('public/front/images/rectangle.png') }}" alt="" class="img-fluid rounded-4" style="max-width:85%; height: 95%;">
+            <img src="{{ asset('public/assets/images/rectangle.png') }}" alt="" class="img-fluid rounded-4" style="max-width:85%; height: 95%;">
         </div>
     </div>
 </div>

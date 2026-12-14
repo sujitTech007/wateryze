@@ -32,7 +32,7 @@
                 <!-- RIGHT IMAGE -->
                 <div class="col-lg-6 col-md-12 text-center">
                     <div class="hero-image">
-                        <img src="{{ asset('public/front/images/side-img.png') }}" alt="Smart Water">
+                        <img src="{{ asset('public/assets/images/side-img.png') }}" alt="Smart Water">
                     </div>
                 </div>
 
@@ -55,7 +55,7 @@
 
                     <div class="col-lg-3 col-md-3 feature-item">
                         <div class="icon">
-                            <img src="{{ asset('public/front/images//vector-1.png') }}" alt="">
+                            <img src="{{ asset('public/assets/images//vector-1.png') }}" alt="Pre-Calibrated Kits">
                         </div>
                         <h4>Pre-Calibrated Kits</h4>
                         <p>
@@ -66,7 +66,7 @@
 
                     <div class="col-lg-3 col-md-3 feature-item">
                         <div class="icon">
-                            <img src="{{ asset('public/front/images/vector_2.png') }}" alt="">
+                            <img src="{{ asset('public/assets/images/vector_2.png') }}" alt="Smart Monitoring">
                         </div>
                         <h4>Smart Monitoring</h4>
                         <p>
@@ -77,7 +77,7 @@
 
                     <div class="col-lg-3 col-md-3 feature-item">
                         <div class="icon">
-                            <img src="{{ asset('public/front/images/vector-3.png') }}" alt="">
+                            <img src="{{ asset('public/assets/images/vector-3.png') }}" alt="Auto Compliance Reporting">
                         </div>
                         <h4>Auto Compliance Reporting</h4>
                         <p>
@@ -88,7 +88,7 @@
 
                     <div class="col-lg-3 col-md-3 feature-item">
                         <div class="icon">
-                            <img src="{{ asset('public/front/images/container.png') }}" alt="">
+                            <img src="{{ asset('public/assets/images/container.png') }}" alt="Expert Support">
                         </div>
                         <h4>Expert Support</h4>
                         <p>
@@ -135,7 +135,7 @@
               @endif
               <div class="d-flex justify-content-start align-items-center gap-3 mb-2">
                     <div class="plan-icon mb-0">
-                        <img src="{{ asset('public/front/images/bottle_2.png') }}" alt="">
+                        <img src="{{ asset('public/assets/images/bottle_2.png') }}" alt="">
                     </div>
                     <h2 class="mb-0">{{ $plan->name }}</h2>
               </div>
@@ -191,7 +191,7 @@
                 <div id="video_block_one">
                     <div class="video-inner">
                         <div class="video-box wow fadeInLeft" data-wow-delay="00ms" data-wow-duration="1500ms"
-                            style="background-image: url(public/front/images/video-img-01.png);">
+                            style="background-image: url(public/assets/images/video-img-01.png);">
                             <div class="video-btn">
                                 <a href="https://www.youtube.com/watch?v=nfP5N9Yc72A&amp;t=28s" class="lightbox-image"
                                     data-caption=""><i class="fa fa-play-circle"></i></a>
@@ -215,18 +215,18 @@
                 <div class="row clearfix">
                     <div class="col-lg-4 col-md-6 col-sm-12 image-column">
                         <figure class="image-box wow flipInY" data-wow-delay="00ms" data-wow-duration="1500ms"><a
-                                href="{{ asset('public/front/images/video-img-3.png') }}" class="lightbox-image" data-fancybox="gallery"><img
-                                    src="{{ asset('public/front/images/video-img-3.png') }}" alt=""></a></figure>
+                                href="{{ asset('public/assets/images/video-img-3.png') }}" class="lightbox-image" data-fancybox="gallery"><img
+                                    src="{{ asset('public/assets/images/video-img-3.png') }}" alt="video"></a></figure>
                     </div>
                     <div class="col-lg-4 col-md-6 col-sm-12 image-column">
                         <figure class="image-box wow flipInY" data-wow-delay="300ms" data-wow-duration="1500ms"><a
-                                href="{{ asset('public/front/images/video_2.jpg') }}" class="lightbox-image" data-fancybox="gallery"><img
-                                    src="{{ asset('public/front/images/video_1.jpg') }}" alt=""></a></figure>
+                                href="{{ asset('public/assets/images/video_2.jpg') }}" class="lightbox-image" data-fancybox="gallery"><img
+                                    src="{{ asset('public/assets/images/video_1.jpg') }}" alt="video"></a></figure>
                     </div>
                     <div class="col-lg-4 col-md-6 col-sm-12 image-column">
                         <figure class="image-box wow flipInY" data-wow-delay="600ms" data-wow-duration="1500ms"><a
-                                href="{{ asset('public/front/images/video_3.jpg') }}" class="lightbox-image" data-fancybox="gallery"><img
-                                    src="{{ asset('public/front/images/video_3.jpg') }}" alt=""></a></figure>
+                                href="{{ asset('public/assets/images/video_3.jpg') }}" class="lightbox-image" data-fancybox="gallery"><img
+                                    src="{{ asset('public/assets/images/video_3.jpg') }}" alt="video"></a></figure>
                     </div>
                 </div>
             </div>
@@ -267,7 +267,7 @@
 
 
 
-                                    <img src="{{ asset('public/front/images/water_drop_1.png') }}" alt="">
+                                    <img src="{{ asset('public/assets/images/water_drop_1.png') }}" alt="Avoid regulatory fines">
 
                                 </figure>
 
@@ -287,7 +287,7 @@
 
 
 
-                                    <img src="{{ asset('public/front/images/water_drop_1.png') }}" alt="">
+                                    <img src="{{ asset('public/assets/images/water_drop_1.png') }}" alt="Reduce chemical waste & impact">
 
                                 </figure>
 
@@ -309,9 +309,9 @@
 
                         <div class="image-box">
 
-                            <div class="pattern-bg" style="background-image: url({{ asset('public/front/images/icons/pattern-2.png') }});"></div>
+                            <div class="pattern-bg" style="background-image: url({{ asset('public/assets/images/icons/pattern-2.png') }});"></div>
 
-                            <figure class="image wow slideInUp" data-wow-delay="0ms" data-wow-duration="1500ms"><img src="{{ asset('public/front/images/water_glass_1.png') }}" alt="" style="width: 215px; margin-bottom: 20px;">
+                            <figure class="image wow slideInUp" data-wow-delay="0ms" data-wow-duration="1500ms"><img src="{{ asset('public/assets/images/water_glass_1.png') }}" alt="water glass" style="width: 215px; margin-bottom: 20px;">
 
                             </figure>
 
@@ -329,7 +329,7 @@
 
 
 
-                                    <img src="{{ asset('public/front/images/water_drop_1.png') }}" alt="">
+                                    <img src="{{ asset('public/assets/images/water_drop_1.png') }}" alt="Save time with automated reporting">
 
                                 </figure>
 
@@ -349,7 +349,7 @@
 
 
 
-                                    <img src="{{ asset('public/front/images/water_drop_1.png') }}" alt="">
+                                    <img src="{{ asset('public/assets/images/water_drop_1.png') }}" alt="Affordable subscription model">
 
                                 </figure>
 
@@ -383,9 +383,7 @@
 
 
 
-    <!-- team-section -->
-
-    <section class="team-section pt-5">
+     <section class="team-section pt-5">
 
         <div class="auto-container">
 
@@ -409,84 +407,109 @@
 
             </div>
 
+            <div class="owl-slider">
+                <div id="carousel" class="owl-carousel">
+                    <div class="item">
 
+                                <!-- CEO -->
+                                <div class="team-card text-center">
 
-            <div class="team-grid">
+                                    <div class="team-image">
+                                        <img src="{{ asset('public/assets/images/tan-dinh-ho.jpg') }}"
+                                            class="img-fluid"
+                                            alt="Tan Dinh, Ho - CEO">
+                                    </div>
 
+                                    <div class="team-info">
+                                        <h3>Tan Dinh, Ho</h3>
+                                        <span>Co-founder &amp; Chief Executive Officer</span>
+                                    </div>
 
+                                </div>
+                            </div>
+                            
+                    <div class="item">
+                    <!-- COO -->
+                    <div class="team-card text-center">
 
-                <!-- Team Member -->
+                        <div class="team-image">
+                            <img src="{{ asset('public/assets/images/an-quoc-nguyen.jpg') }}"
+                                class="img-fluid"
+                                alt="An Quoc, Nguyen - COO">
+                        </div>
 
-                <div class="team-card">
-
-                    <div class="team-image">
-
-                        <img src="{{ asset('public/front/images/team_1.jpg') }}" alt="">
+                        <div class="team-info">
+                            <h3>An Quoc, Nguyen</h3>
+                            <span>Co-founder &amp; Chief Operating Officer (COO)</span>
+                        </div>
 
                     </div>
+                    </div>
+                    
+                    <div class="item">
+                    <!-- CMO -->
+                    <div class="team-card text-center">
 
-                    <div class="team-info">
+                        <div class="team-image">
+                            <img src="{{ asset('public/assets/images/minh-trang-cao.jpg') }}"
+                                class="img-fluid"
+                                alt="Minh Trang, Cao - CMO">
+                        </div>
 
-                        <h3>Minh Trang, Cao</h3>
+                        <div class="team-info">
+                            <h3>Minh Trang, Cao</h3>
+                            <span>Co-founder &amp; Chief Marketing Officer (CMO)</span>
+                        </div>
 
-                        <span>CO-FOUNDER &<br>CHIEF MARKETING OFFICER (CMO)</span>
+                    </div>
+                    </div>
+                    
+                    <div class="item">
+                    <!-- CBDO -->
+                    <div class="team-card text-center">
 
+                        <div class="team-image">
+                            <img src="{{ asset('public/assets/images/trung-diem-nguyen.jpg') }}"
+                                class="img-fluid"
+                                alt="Trung Diem, Nguyen - CBDO">
+                        </div>
+
+                        <div class="team-info">
+                            <h3>Trung Diem, Nguyen</h3>
+                            <span>Co-founder &amp; Chief Business Development Officer (CBDO)</span>
+                        </div>
+
+                    </div>
+                    </div>
+                    
+                    <div class="item">
+                    <!-- CFO -->
+                    <div class="team-card text-center">
+
+                        <div class="team-image">
+                            <img src="{{ asset('public/assets/images/xuan-dai-nguyen.jpg') }}"
+                                class="img-fluid"
+                                alt="Xuan Dai, Nguyen - CFO">
+                        </div>
+
+                        <div class="team-info">
+                            <h3>Xuan Dai, Nguyen</h3>
+                            <span>Co-founder &amp; Chief Financial Officer (CFO)</span>
+                        </div>
+
+                    </div>
                     </div>
 
                 </div>
-
-
-
-                <!-- Team Member -->
-
-                <div class="team-card">
-
-                    <div class="team-image">
-
-                        <img src="{{ asset('public/front/images/team_2.jpg') }}" alt="">
-
-                    </div>
-
-                    <div class="team-info">
-
-                        <h3>Trung Diem, Nguyen</h3>
-
-                        <span>CO-FOUNDER & CHIEF BUSINESS<br>DEVELOPMENT OFFICER (CBDO)</span>
-
-                    </div>
-
-                </div>
-
-
-
-                <!-- Team Member -->
-
-                <div class="team-card">
-
-                    <div class="team-image">
-
-                        <img src="{{ asset('public/front/images/team_3.jpg') }}" alt="">
-
-                    </div>
-
-                    <div class="team-info">
-
-                        <h3>Xuan Dai, Nguyen</h3>
-
-                        <span>CO-FOUNDER &<br>CHIEF FINANCIAL OFFICER (CFO)</span>
-
-                    </div>
-
-                </div>
-
-
-
             </div>
+
+
+
+
 
         </div>
 
     </section>
-
 
     <!-- info-section -->
   <!-- Wastewater Compliance Section -->
@@ -497,7 +520,7 @@
 
             <!-- LEFT IMAGE -->
             <div class="col-lg-6 wz-compliance-image">
-                <img src="{{ asset('public/front/images/side-img-02.png') }}"
+                <img src="{{ asset('public/assets/images/side-img-02.png') }}"
                      alt="Wastewater Compliance"
                      class="img-fluid">
             </div>
@@ -573,7 +596,7 @@
     @include('include.faq-section', ['preview' => true])
 
     <!-- testimonial-section  -->
-    <section class="testimonial-section">
+    <section class="testimonial-section py-5">
         <div class="auto-container">
             <div class="top-title clearfix">
                 <div class="title-inner">
@@ -649,19 +672,19 @@
 
             <div class="thumb-item">
                 <figure class="thumb-box">
-                    <img src="{{ asset('public/front/images/testimonial_1.png') }}" alt="Spa and Skin Clinic">
+                    <img src="{{ asset('public/assets/images/testimonial_1.png') }}" alt="Spa and Skin Clinic">
                 </figure>
             </div>
 
             <div class="thumb-item">
                 <figure class="thumb-box">
-                    <img src="{{ asset('public/front/images/testimonial_2.png') }}" alt="Winery and Brewery">
+                    <img src="{{ asset('public/assets/images/testimonial_2.png') }}" alt="Winery and Brewery">
                 </figure>
             </div>
 
             <div class="thumb-item">
                 <figure class="thumb-box">
-                    <img src="{{ asset('public/front/images/testimonial_3.png') }}" alt="FMCG Manufacturer">
+                    <img src="{{ asset('public/assets/images/testimonial_3.png') }}" alt="FMCG Manufacturer">
                 </figure>
             </div>
 

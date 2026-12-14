@@ -329,7 +329,7 @@
 
         <!-- Logo -->
         <div class="brand-logo">
-            <img src="{{ asset('public/front/images/logo.png') }}"
+            <img src="{{ asset('public/assets/images/logo.png') }}"
                  alt="Wateryze">
         </div>
 

@@ -198,7 +198,7 @@
     <meta name="twitter:description" content="{{ $seoDescription }}">
 
     <!-- Favicon -->
-    <link rel="icon" href="{{ asset('front/images/favicon.png') }}" type="image/x-icon">
+    <link rel="icon" href="{{ asset('public/assets/images/favicon.png') }}" type="image/x-icon">
 
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css?family=PT+Sans:400,400i,700,700i&display=swap" rel="stylesheet">
@@ -206,29 +206,29 @@
     <link href="https://fonts.googleapis.com/css?family=Playfair+Display:400,400i,700,700i,900,900i&display=swap" rel="stylesheet">
 
     <!-- Stylesheets -->
-    <link href="{{ asset('public/front/css/all.min.css?v=1.0') }}" rel="stylesheet">
+    <link href="{{ asset('public/assets/css/all.min.css?v=1.0') }}" rel="stylesheet">
 
-    <link href="{{ asset('public/front/css/flaticon.css?v=1.0') }}" rel="stylesheet">
+    <link href="{{ asset('public/assets/css/flaticon.css?v=1.0') }}" rel="stylesheet">
 
-    <link href="{{ asset('public/front/css/owl.carousel.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('public/assets/css/owl.carousel.min.css') }}" rel="stylesheet">
 
-    <link href="{{ asset('public/front/css/bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('public/assets/css/bootstrap.min.css') }}" rel="stylesheet">
 
-    <link href="{{ asset('public/front/css/jquery.fancybox.min.css?v=1.0') }}" rel="stylesheet">
+    <link href="{{ asset('public/assets/css/jquery.fancybox.min.css?v=1.0') }}" rel="stylesheet">
 
-    <link href="{{ asset('public/front/css/animate.css?v=1.0') }}" rel="stylesheet">
+    <link href="{{ asset('public/assets/css/animate.css?v=1.0') }}" rel="stylesheet">
 
-    <link href="{{ asset('public/front/css/imagebg.css?v=1.0') }}" rel="stylesheet">
+    <link href="{{ asset('public/assets/css/imagebg.css?v=1.0') }}" rel="stylesheet">
 
-    <link href="{{ asset('public/front/css/color.css?v=1.0') }}" rel="stylesheet">
+    <link href="{{ asset('public/assets/css/color.css?v=1.0') }}" rel="stylesheet">
 
-    <link href="{{ asset('public/front/css/style.css?v=1.2') }}" rel="stylesheet">
+    <link href="{{ asset('public/assets/css/style.css?v=1.2') }}" rel="stylesheet">
 
-    <link href="{{ asset('public/front/css/responsive.css?v=1.0') }}" rel="stylesheet">
+    <link href="{{ asset('public/assets/css/responsive.css?v=1.0') }}" rel="stylesheet">
 
     <!-- Signup Phone Input CSS -->
     @if (request()->routeIs('signup'))
-        <link rel="stylesheet" href="{{ asset('public/front/css/intlTelInput.css') }}">
+        <link rel="stylesheet" href="{{ asset('public/assets/css/intlTelInput.css') }}">
 
         <style>
             .iti {
@@ -263,7 +263,7 @@
                 <!-- Logo -->
 
                 <a href="{{ route('home') }}" class="logo d-flex align-items-center">
-                    <img src="{{ asset('public/front/images/logo.png') }}" alt="Wateryze Logo">
+                    <img src="{{ asset('public/assets/images/logo.png') }}" alt="Wateryze Logo">
 
                 </a>
 
@@ -296,6 +296,9 @@
 
                         <li>
                             <a href="{{ route('industry') }}" @class(['active' => request()->routeIs('industry')])>Industries</a>
+                        </li>
+                        <li>
+                            <a href="{{ route('solution') }}" @class(['active' => request()->routeIs('solution')])>solution</a>
                         </li>
 
                         <li>
