@@ -120,7 +120,7 @@
     <script src="{{ asset('public/front/js/jquery.js') }}"></script>
     <script src="{{ asset('public/front/js/popper.min.js') }}"></script>
     <script src="{{ asset('public/front/js/bootstrap.bundle.min.js') }}"></script>
-    <script src="{{ asset('public/front/js/owl.js') }}"></script>
+    <script src="{{ asset('public/front/js/owl.carousel.min.js') }}"></script>
     <script src="{{ asset('public/front/js/wow.js') }}"></script>
     <script src="{{ asset('public/front/js/validation.js') }}"></script>
     <script src="{{ asset('public/front/js/jquery.fancybox.js') }}"></script>
@@ -220,6 +220,89 @@ $(document).ready(function () {
                 button.setAttribute('aria-pressed', String(visible));
             });
         });
+    </script>
+    <script>
+        $(document).ready(function () {
+
+    // Open / Close Sidebar
+    $('.mobile-nav-toggler').on('click', function () {
+
+        $('.main-header .main-menu').toggleClass('active');
+        $('.mobile-menu-overlay').toggleClass('active');
+
+        $(this).toggleClass('active');
+
+        $('body').toggleClass('mobile-menu-visible');
+
+    });
+
+    // Close on Overlay Click
+    $('.mobile-menu-overlay').on('click', function () {
+        closeMobileMenu();
+    });
+
+    // Close on Menu Link Click
+    $('.main-header .main-menu .nav a').on('click', function () {
+        closeMobileMenu();
+    });
+
+    // Close on Escape
+    $(document).on('keydown', function (e) {
+        if (e.key === 'Escape') {
+            closeMobileMenu();
+        }
+    });
+
+    function closeMobileMenu() {
+
+        $('.main-header .main-menu').removeClass('active');
+        $('.mobile-menu-overlay').removeClass('active');
+        $('.mobile-nav-toggler').removeClass('active');
+
+        $('body').removeClass('mobile-menu-visible');
+
+    }
+
+});
+    </script>
+    <script>
+jQuery("#carousel").owlCarousel({
+  autoplay: true,
+  rewind: false, /* use rewind if you don't want loop */
+  margin: 20,
+  loop: true,
+   /*
+  animateOut: 'fadeOut',
+  animateIn: 'fadeIn',
+  */
+  responsiveClass: true,
+  autoHeight: true,
+  autoplayTimeout: 7000,
+  smartSpeed: 800,
+  nav: true,
+  navText: [
+                '<i class="fas fa-chevron-left"></i>',
+                '<i class="fas fa-chevron-right"></i>'
+            ],
+  responsive: {
+    0: {
+      items: 1
+    },
+
+    600: {
+      items: 3
+    },
+
+    1024: {
+      items: 4
+    },
+
+    1366: {
+      items: 4
+    }
+  }
+});
+
     </script>
 
 </body>

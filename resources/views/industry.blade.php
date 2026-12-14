@@ -74,7 +74,7 @@
                 and expert guidance to support hygiene and operational requirements.
             </p>
 
-            <h4>Key Water Treatment Needs</h4>
+            <h5 class="fw-bold my-2 mt-3">Key Water Treatment Needs</h5>
 
             <ul>
                 <li>Soft and purified water for facials and steamers.</li>
@@ -120,7 +120,7 @@
                 requirements.
             </p>
 
-            <h4>Key Water Treatment Needs</h4>
+            <h5 class="fw-bold my-2 mt-3">Key Water Treatment Needs</h5>
 
             <ul>
                 <li>Consistent process water for brewing and fermentation.</li>
@@ -155,7 +155,7 @@
                 manage water quality and wastewater treatment more effectively.
             </p>
 
-            <h4>Key Water Treatment Needs</h4>
+            <h5 class="fw-bold my-2 mt-3">Key Water Treatment Needs</h5>
 
             <ul>
                 <li>Consistent water quality for product formulation and rinsing.</li>

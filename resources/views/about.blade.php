@@ -293,7 +293,7 @@
 
     </div>
 
-    <div class="row clearfix gy-5">
+    <div class="row clearfix gy-0 gy-md-5">
 
         <!-- Step 1: Business Assessment -->
         <div class="col-lg-3 col-md-6 col-sm-12 single-column">
@@ -619,79 +619,105 @@
 
             </div>
 
+<div class="owl-slider">
+<div id="carousel" class="owl-carousel">
+	<div class="item">
 
-
-            <div class="team-grid">
-
-
-
-                <!-- Team Member -->
-
-                <div class="team-card">
+                <!-- CEO -->
+                <div class="team-card text-center">
 
                     <div class="team-image">
-
-                        <img src="{{ asset('public/front/images/team_1.jpg') }}" alt="">
-
+                        <img src="{{ asset('public/front/images/tan-dinh-ho.jpg') }}"
+                            class="img-fluid"
+                            alt="Tan Dinh, Ho - CEO">
                     </div>
 
                     <div class="team-info">
-
-                        <h3>Minh Trang, Cao</h3>
-
-                        <span>CO-FOUNDER &<br>CHIEF MARKETING OFFICER (CMO)</span>
-
+                        <h3>Tan Dinh, Ho</h3>
+                        <span>Co-founder &amp; Chief Executive Officer</span>
                     </div>
 
                 </div>
-
-
-
-                <!-- Team Member -->
-
-                <div class="team-card">
-
-                    <div class="team-image">
-
-                        <img src="{{ asset('public/front/images/team_2.jpg') }}" alt="">
-
-                    </div>
-
-                    <div class="team-info">
-
-                        <h3>Trung Diem, Nguyen</h3>
-
-                        <span>CO-FOUNDER & CHIEF BUSINESS<br>DEVELOPMENT OFFICER (CBDO)</span>
-
-                    </div>
-
-                </div>
-
-
-
-                <!-- Team Member -->
-
-                <div class="team-card">
-
-                    <div class="team-image">
-
-                        <img src="{{ asset('public/front/images/team_3.jpg') }}" alt="">
-
-                    </div>
-
-                    <div class="team-info">
-
-                        <h3>Xuan Dai, Nguyen</h3>
-
-                        <span>CO-FOUNDER &<br>CHIEF FINANCIAL OFFICER (CFO)</span>
-
-                    </div>
-
-                </div>
-
-
-
             </div>
+            
+    <div class="item">
+    <!-- COO -->
+    <div class="team-card text-center">
+
+        <div class="team-image">
+            <img src="{{ asset('public/front/images/an-quoc-nguyen.jpg') }}"
+                 class="img-fluid"
+                 alt="An Quoc, Nguyen - COO">
+        </div>
+
+        <div class="team-info">
+            <h3>An Quoc, Nguyen</h3>
+            <span>Co-founder &amp; Chief Operating Officer (COO)</span>
+        </div>
+
+    </div>
+    </div>
+    
+    <div class="item">
+    <!-- CMO -->
+    <div class="team-card text-center">
+
+        <div class="team-image">
+            <img src="{{ asset('public/front/images/minh-trang-cao.jpg') }}"
+                 class="img-fluid"
+                 alt="Minh Trang, Cao - CMO">
+        </div>
+
+        <div class="team-info">
+            <h3>Minh Trang, Cao</h3>
+            <span>Co-founder &amp; Chief Marketing Officer (CMO)</span>
+        </div>
+
+    </div>
+    </div>
+    
+    <div class="item">
+    <!-- CBDO -->
+    <div class="team-card text-center">
+
+        <div class="team-image">
+            <img src="{{ asset('public/front/images/trung-diem-nguyen.jpg') }}"
+                 class="img-fluid"
+                 alt="Trung Diem, Nguyen - CBDO">
+        </div>
+
+        <div class="team-info">
+            <h3>Trung Diem, Nguyen</h3>
+            <span>Co-founder &amp; Chief Business Development Officer (CBDO)</span>
+        </div>
+
+    </div>
+    </div>
+    
+    <div class="item">
+    <!-- CFO -->
+    <div class="team-card text-center">
+
+        <div class="team-image">
+            <img src="{{ asset('public/front/images/xuan-dai-nguyen.jpg') }}"
+                 class="img-fluid"
+                 alt="Xuan Dai, Nguyen - CFO">
+        </div>
+
+        <div class="team-info">
+            <h3>Xuan Dai, Nguyen</h3>
+            <span>Co-founder &amp; Chief Financial Officer (CFO)</span>
+        </div>
+
+    </div>
+    </div>
+
+</div>
+</div>
+
+
+
+
 
         </div>
 

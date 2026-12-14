@@ -112,7 +112,7 @@
             SIMPLE <span>•</span> FLEXIBLE <span>•</span> POWERFUL
           </div>
 
-          <h1>Choose Your <span>Plan</span></h1>
+          <h2>Choose Your <span>Plan</span></h2>
 
           <p>Plans are billed in CAD. No tax is calculated or added at checkout.</p>
         </div>
@@ -202,7 +202,7 @@
                 <div class="top-title clearfix">
                     <div class="title-inner">
                         <div class="sec-title">
-                            <h1>Helping To Improve</h1>
+                            <h2>Helping To Improve</h2>
                         </div>
                     </div>
                     <div class="text-inner">
@@ -235,80 +235,257 @@
     <!-- video-section end -->
 
 
-    <!-- composition-section -->
     <section class="composition-section bg-color-1">
+
         <div class="border-shap">
-            <div class="border-1" style="background-image: url({{ asset('public/front/images/border-1.png') }});"></div>
-            <div class="border-2" style="background-image: url({{ asset('public/front/images/border-2.png') }});"></div>
+
+            <div class="border-1" style="background-image: url(images/border-1.png);"></div>
+
+            <div class="border-2" style="background-image: url(images/border-2.png);"></div>
+
         </div>
+
         <div class="auto-container">
-            <div class="sec-title text-center">
-                <h1>Why Choose Our Platform?</h1>
+
+            <div class="sec-title text-center mb-5">
+
+                <h2>Why Choose Our Platform?</h2>
+
             </div>
-            <div class="upper-content">
+
+            <div class="upper-content mb-0">
+
                 <div class="row clearfix">
+
                     <div class="col-lg-4 col-md-12 col-sm-12 left-column">
+
                         <div class="inner-box">
-                            <div class="single-item wow slideInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
+
+                            <div class="single-item wow slideInLeft text-end" data-wow-delay="0ms" data-wow-duration="1500ms">
+
                                 <figure class="icon-box">
 
+
+
                                     <img src="{{ asset('public/front/images/water_drop_1.png') }}" alt="">
+
                                 </figure>
+
                                 <h3>Avoid regulatory fines</h3>
 
+
+
                                 <div class="text">Our platform ensures you’re always inspection-ready with automated
+
                                     reports and accurate chemical...</div>
+
                             </div>
-                            <div class="single-item wow slideInLeft" data-wow-delay="300ms" data-wow-duration="1500ms">
+
+                            <div class="single-item wow slideInLeft text-end" data-wow-delay="300ms" data-wow-duration="1500ms">
+
                                 <figure class="icon-box">
 
+
+
                                     <img src="{{ asset('public/front/images/water_drop_1.png') }}" alt="">
+
                                 </figure>
-                                <h3>Reduce chemical <br>waste & impact</h3>
+
+                                <h3>Reduce chemical <br>waste &amp; impact</h3>
+
+
 
                                 <div class="text">Our pre-calibrated kits are tailored to your water quality and
+
                                     industry needs...</div>
+
                             </div>
+
                         </div>
+
                     </div>
+
                     <div class="col-lg-4 col-md-12 col-sm-12 image-column">
+
                         <div class="image-box">
+
                             <div class="pattern-bg" style="background-image: url({{ asset('public/front/images/icons/pattern-2.png') }});"></div>
-                            <figure class="image wow slideInUp" data-wow-delay="0ms" data-wow-duration="1500ms"><img
-                                    src="{{ asset('public/front/images/water_glass_1.png') }}" alt="" style="width: 215px; margin-bottom: 20px;">
+
+                            <figure class="image wow slideInUp" data-wow-delay="0ms" data-wow-duration="1500ms"><img src="{{ asset('public/front/images/water_glass_1.png') }}" alt="" style="width: 215px; margin-bottom: 20px;">
+
                             </figure>
+
                         </div>
+
                     </div>
+
                     <div class="col-lg-4 col-md-12 col-sm-12 right-column">
+
                         <div class="inner-box">
+
                             <div class="single-item wow slideInRight" data-wow-delay="0ms" data-wow-duration="1500ms">
+
                                 <figure class="icon-box">
 
+
+
                                     <img src="{{ asset('public/front/images/water_drop_1.png') }}" alt="">
+
                                 </figure>
+
                                 <h3>Save time with automated reporting</h3>
 
+
+
                                 <div class="text">Our system automatically collects data from your sensors, generates
+
                                     compliance reports...</div>
+
                             </div>
+
                             <div class="single-item wow slideInRight" data-wow-delay="300ms" data-wow-duration="1500ms">
+
                                 <figure class="icon-box">
 
+
+
                                     <img src="{{ asset('public/front/images/water_drop_1.png') }}" alt="">
+
                                 </figure>
+
                                 <h3>Affordable subscription model</h3>
 
+
+
                                 <div class="text">Our model replaces that with a low-cost, predictable monthly
+
                                     subscription...</div>
+
                             </div>
+
                         </div>
+
                     </div>
+
                 </div>
+
+            </div>
+
+
+
+        </div>
+
+    </section>
+
+
+
+
+
+
+
+    <!-- team-section -->
+
+    <section class="team-section pt-5">
+
+        <div class="auto-container">
+
+
+
+            <div class="top-title centred">
+
+                <div class="sec-title " style="text-align: left;">
+
+                    <h3>Meet Our Leadership Team</h3>
+
+                </div>
+
+                <p class="text" style="text-align: left;">
+
+                    Our leadership team brings together expertise in water chemistry,
+
+                    environmental compliance, and digital innovation.
+
+                </p>
+
+            </div>
+
+
+
+            <div class="team-grid">
+
+
+
+                <!-- Team Member -->
+
+                <div class="team-card">
+
+                    <div class="team-image">
+
+                        <img src="{{ asset('public/front/images/team_1.jpg') }}" alt="">
+
+                    </div>
+
+                    <div class="team-info">
+
+                        <h3>Minh Trang, Cao</h3>
+
+                        <span>CO-FOUNDER &<br>CHIEF MARKETING OFFICER (CMO)</span>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Team Member -->
+
+                <div class="team-card">
+
+                    <div class="team-image">
+
+                        <img src="{{ asset('public/front/images/team_2.jpg') }}" alt="">
+
+                    </div>
+
+                    <div class="team-info">
+
+                        <h3>Trung Diem, Nguyen</h3>
+
+                        <span>CO-FOUNDER & CHIEF BUSINESS<br>DEVELOPMENT OFFICER (CBDO)</span>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Team Member -->
+
+                <div class="team-card">
+
+                    <div class="team-image">
+
+                        <img src="{{ asset('public/front/images/team_3.jpg') }}" alt="">
+
+                    </div>
+
+                    <div class="team-info">
+
+                        <h3>Xuan Dai, Nguyen</h3>
+
+                        <span>CO-FOUNDER &<br>CHIEF FINANCIAL OFFICER (CFO)</span>
+
+                    </div>
+
+                </div>
+
+
+
             </div>
 
         </div>
+
     </section>
-    <!-- composition-section end -->
 
 
     <!-- info-section -->
@@ -401,7 +578,7 @@
             <div class="top-title clearfix">
                 <div class="title-inner">
                     <div class="sec-title">
-                        <h1>Our Testimonials</h1>
+                        <h2>Our Testimonials</h2>
                     </div>
                 </div>
                 <div class="text-inner">
