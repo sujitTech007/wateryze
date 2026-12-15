@@ -52,6 +52,8 @@ class SubscriptionPaymentTest extends TestCase
         $this->assertSame(49900, $attempt->amount_cents);
         $this->assertSame('CAD', $attempt->currency);
         $this->assertSame('cs_test_checkout', $attempt->stripe_checkout_session_id);
+        $this->assertSame($attempt->id, session('pending_checkout_attempt_id'));
+        $this->assertSame('cs_test_checkout', session('pending_checkout_session_id'));
         $this->assertDatabaseCount('subscriptions', 0);
         $this->assertDatabaseCount('invoices', 0);
         $this->assertFalse($user->fresh()->hasWaterMonitoringAccess());
@@ -71,6 +73,7 @@ class SubscriptionPaymentTest extends TestCase
             'user.subscription.cancelled',
             ['attempt_id' => $attempt->id],
         ));
+        Http::assertSent(fn ($request) => $request['success_url'] === route('user.subscription.success'));
     }
 
     public function test_cancelled_checkout_sends_one_failure_email_only_for_the_owning_user(): void
@@ -246,7 +249,7 @@ class SubscriptionPaymentTest extends TestCase
     {
         $user = User::factory()->create();
         $plan = SubscriptionPlan::query()->where('name', 'Premium')->firstOrFail();
-        $this->createAttempt($user, $plan, 'cs_test_paid');
+        $attempt = $this->createAttempt($user, $plan, 'cs_test_paid');
         Http::fake([
             'https://api.stripe.com/v1/checkout/sessions/cs_test_paid' => Http::response(
                 $this->checkoutPayload($user, $plan, 'cs_test_paid', 'paid'),
@@ -254,9 +257,15 @@ class SubscriptionPaymentTest extends TestCase
         ]);
 
         $this->actingAs($user)
-            ->get(route('user.subscription.success', ['session_id' => 'cs_test_paid']))
+            ->withSession([
+                'pending_checkout_attempt_id' => $attempt->id,
+                'pending_checkout_session_id' => 'cs_test_paid',
+            ])
+            ->get(route('user.subscription.success'))
             ->assertRedirect(route('user.water-monitoring'))
-            ->assertSessionHas('status');
+            ->assertSessionHas('status')
+            ->assertSessionMissing('pending_checkout_attempt_id')
+            ->assertSessionMissing('pending_checkout_session_id');
 
         $this->assertDatabaseCount('subscriptions', 1);
         $this->assertDatabaseCount('invoices', 1);
@@ -318,7 +327,7 @@ class SubscriptionPaymentTest extends TestCase
     {
         $user = User::factory()->create();
         $plan = SubscriptionPlan::query()->where('name', 'Premium')->firstOrFail();
-        $this->createAttempt($user, $plan, 'cs_test_unpaid');
+        $attempt = $this->createAttempt($user, $plan, 'cs_test_unpaid');
         Http::fake([
             'https://api.stripe.com/v1/checkout/sessions/cs_test_unpaid' => Http::response(
                 $this->checkoutPayload($user, $plan, 'cs_test_unpaid', 'unpaid'),
@@ -326,7 +335,11 @@ class SubscriptionPaymentTest extends TestCase
         ]);
 
         $this->actingAs($user)
-            ->get(route('user.subscription.success', ['session_id' => 'cs_test_unpaid']))
+            ->withSession([
+                'pending_checkout_attempt_id' => $attempt->id,
+                'pending_checkout_session_id' => 'cs_test_unpaid',
+            ])
+            ->get(route('user.subscription.success'))
             ->assertRedirect(route('user.subscription'))
             ->assertSessionHasErrors('payment');
 

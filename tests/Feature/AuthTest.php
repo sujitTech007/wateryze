@@ -159,6 +159,8 @@ class AuthTest extends TestCase
             ->assertSee(route('password.forgot'), false)
             ->assertSee('name="email"', false)
             ->assertSee('name="password"', false)
+            ->assertSee('data-password-toggle="password"', false)
+            ->assertSee('fas fa-eye', false)
             ->assertSee('name="remember"', false);
 
         $this->get(route('signup'))
@@ -541,6 +543,11 @@ class AuthTest extends TestCase
     public function test_authentication_middleware_protects_guest_and_logout_routes(): void
     {
         $this->post(route('logout'))
+            ->assertRedirect(route('login'));
+
+        $this->get(route('user.dashboard'))
+            ->assertRedirect(route('login'));
+        $this->get(route('user.water-monitoring'))
             ->assertRedirect(route('login'));
 
         $this->actingAs(User::factory()->create());

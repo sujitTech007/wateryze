@@ -23,10 +23,15 @@
 
                 <div class="mb-3">
                     <label for="password" class="form-label">Password</label>
-                    <div class="input-group">
+                    <div class="position-relative">
                         <input id="password" name="password" type="password"
-                            class="form-control @error('password') is-invalid @enderror" autocomplete="current-password" required>
-                       <span style="position:absolute; right:25px; top: 15px; cursor:pointer;">👁</span>
+                            class="form-control pe-5 @error('password') is-invalid @enderror"
+                            autocomplete="current-password" required>
+                        <button type="button"
+                            class="btn p-0 border-0 bg-transparent position-absolute top-50 end-0 translate-middle-y me-3 text-secondary"
+                            data-password-toggle="password" aria-label="Show password" aria-pressed="false">
+                            <i class="fas fa-eye" aria-hidden="true"></i>
+                        </button>
                     </div>
                     @error('password')
                         <div class="invalid-feedback d-block">{{ $message }}</div>

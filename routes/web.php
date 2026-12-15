@@ -12,6 +12,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\FrontController;
 use App\Http\Controllers\SubscriptionPurchaseController;
 use App\Http\Controllers\UserDashboardController;
+use App\Http\Middleware\EnsureUserAuthenticated;
 use App\Http\Middleware\EnsureWaterMonitoringSubscription;
 use Illuminate\Support\Facades\Route;
 
@@ -55,7 +56,7 @@ Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->n
 
 Route::prefix('user')
     ->name('user.')
-    ->middleware('auth')
+    ->middleware(EnsureUserAuthenticated::class)
     ->controller(UserDashboardController::class)
     ->group(function () {
         Route::get('/subscription', [SubscriptionPurchaseController::class, 'index'])->name('subscription');

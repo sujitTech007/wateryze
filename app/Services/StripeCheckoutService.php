@@ -26,7 +26,7 @@ class StripeCheckoutService
 
         $parameters = [
             'mode' => 'subscription',
-            'success_url' => route('user.subscription.success').'?session_id={CHECKOUT_SESSION_ID}',
+            'success_url' => route('user.subscription.success'),
             'cancel_url' => route('user.subscription.cancelled', ['attempt_id' => $attempt->id]),
             'expires_at' => (string) $attempt->expires_at->timestamp,
             'customer_email' => $attempt->user->email,

@@ -24,6 +24,10 @@ use Symfony\Component\HttpFoundation\Response;
 
 class SubscriptionPurchaseController extends Controller
 {
+    private const PENDING_CHECKOUT_ATTEMPT_SESSION_KEY = 'pending_checkout_attempt_id';
+
+    private const PENDING_CHECKOUT_SESSION_SESSION_KEY = 'pending_checkout_session_id';
+
     public function index(
         Request $request,
         StripeCheckoutService $stripe,
@@ -218,7 +222,10 @@ class SubscriptionPurchaseController extends Controller
             ]);
         });
 
-        $request->session()->put('pending_checkout_attempt_id', $attempt->id);
+        $request->session()->put([
+            self::PENDING_CHECKOUT_ATTEMPT_SESSION_KEY => $attempt->id,
+            self::PENDING_CHECKOUT_SESSION_SESSION_KEY => $session['id'],
+        ]);
 
         return redirect()->away($session['url']);
     }
@@ -228,15 +235,27 @@ class SubscriptionPurchaseController extends Controller
         StripeCheckoutService $stripe,
         SubscriptionPaymentProcessor $processor,
     ): RedirectResponse {
-        $validated = $request->validate([
-            'session_id' => ['required', 'string', 'max:255', 'regex:/^cs_[A-Za-z0-9_]+$/'],
-        ]);
-        $attempt = $request->user()->paymentAttempts()
-            ->where('stripe_checkout_session_id', $validated['session_id'])
-            ->firstOrFail();
+        $sessionId = $request->session()->get(self::PENDING_CHECKOUT_SESSION_SESSION_KEY);
+        $attemptId = $request->session()->get(self::PENDING_CHECKOUT_ATTEMPT_SESSION_KEY);
+        $attempt = is_string($sessionId) && preg_match('/^cs_[A-Za-z0-9_]+$/', $sessionId)
+            ? $request->user()->paymentAttempts()
+                ->where('stripe_checkout_session_id', $sessionId)
+                ->first()
+            : null;
+
+        if ($attempt === null && is_numeric($attemptId)) {
+            $attempt = $request->user()->paymentAttempts()->find((int) $attemptId);
+            $sessionId = $attempt?->stripe_checkout_session_id;
+        }
+
+        if ($attempt === null || ! is_string($sessionId) || ! preg_match('/^cs_[A-Za-z0-9_]+$/', $sessionId)) {
+            return redirect()->route('user.subscription')->withErrors([
+                'payment' => 'We could not find your checkout session. Please return to billing and try again.',
+            ]);
+        }
 
         try {
-            $checkout = $stripe->retrieveCheckoutSession($validated['session_id']);
+            $checkout = $stripe->retrieveCheckoutSession($sessionId);
             $subscription = $processor->fulfillCheckout($checkout);
         } catch (StripePaymentException|ConnectionException $exception) {
             Log::warning('Stripe Checkout could not be verified on return.', [
@@ -363,7 +382,7 @@ class SubscriptionPurchaseController extends Controller
         SubscriptionPaymentProcessor $processor,
         string $expiredStatus,
     ): string {
-        $attemptId = $request->session()->get('pending_checkout_attempt_id');
+        $attemptId = $request->session()->get(self::PENDING_CHECKOUT_ATTEMPT_SESSION_KEY);
 
         if ($attemptId === null) {
             $attemptId = $request->user()->paymentAttempts()
@@ -383,7 +402,10 @@ class SubscriptionPurchaseController extends Controller
             ->first();
 
         if ($attempt === null) {
-            $request->session()->forget('pending_checkout_attempt_id');
+            $request->session()->forget([
+                self::PENDING_CHECKOUT_ATTEMPT_SESSION_KEY,
+                self::PENDING_CHECKOUT_SESSION_SESSION_KEY,
+            ]);
 
             return 'no_pending';
         }
@@ -448,8 +470,11 @@ class SubscriptionPurchaseController extends Controller
 
     private function forgetPendingCheckout(Request $request, PaymentAttempt $attempt): void
     {
-        if ((int) $request->session()->get('pending_checkout_attempt_id') === $attempt->id) {
-            $request->session()->forget('pending_checkout_attempt_id');
+        if ((int) $request->session()->get(self::PENDING_CHECKOUT_ATTEMPT_SESSION_KEY) === $attempt->id) {
+            $request->session()->forget([
+                self::PENDING_CHECKOUT_ATTEMPT_SESSION_KEY,
+                self::PENDING_CHECKOUT_SESSION_SESSION_KEY,
+            ]);
         }
     }
 }

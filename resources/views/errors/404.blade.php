@@ -24,7 +24,7 @@
 
                 <div class="col-12 col-md-8 col-lg-6">
 
-                   <img src="{{ asset('public/assets/images/404-error.png') }}"
+                   <img src="{{ asset('public/assets/images/404-error.jpg') }}"
                          alt="Wateryze water treatment illustration"
                          class="img-fluid" style="height: 360px;">
 
