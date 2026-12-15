@@ -8787,9 +8787,9 @@ content: "✔";
 
       height: 50px;
 
-    padding: 0 16px;
+    padding: 0 15px;
 
-    border-radius: 30px;
+    border-radius: 10px;
 
     border: 1px solid #e3e3e3;
 
@@ -11667,10 +11667,13 @@ content: "✔";
 
  }
 
+ .contact-section .inner-box .form-inner .form-group label.error{
+  font-size: 12px;
+  color: red;
+}
 
 
  .contact-section .inner-box .form-inner .form-group input[type='text'],
-
  .contact-section .inner-box .form-inner .form-group input[type='email'],
  .contact-section .inner-box .form-inner .form-group select,
  .contact-section .inner-box .form-inner .form-group textarea {
@@ -11683,13 +11686,13 @@ content: "✔";
 
    background: rgba(248, 248, 248, 1);
 
-   font-size: 16px;
+   font-size: 14px;
 
    color: #000;
 
-   border-radius: 30px;
+   border-radius: 10px;
 
-   padding: 10px 25px;
+   padding: 10px;
 
    border: 1px solid rgba(248, 248, 248, 1);
 
@@ -15333,19 +15336,7 @@ color: #1e88e5 !important;
 }
 
 /* Hover Effect */
-.auth_form_section form .form-control:hover {
-    border-color: #aeb8c5;
-}
-
-/* Focus Effect */
-.auth_form_section form .form-control:focus {
-    color: #333333;
-    background-color: #ffffff;
-    border-color: #0d6efd;
-    outline: none;
-    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.12);
-}
-
+.contact-section
 /* Textarea Styling */
 .auth_form_section form textarea.form-control {
     min-height: 120px;
@@ -15390,3 +15381,4 @@ color: #1e88e5 !important;
 .auth_form_section form .form-label{
 color: #454545;
 }
+

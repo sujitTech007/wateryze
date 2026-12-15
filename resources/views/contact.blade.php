@@ -66,9 +66,9 @@
                                         @error('business_type')<div class="invalid-feedback">{{ $message }}</div>@enderror
                                     </div>
                                     <div class="col-lg-6 col-md-6 col-sm-12 form-group">
-                                        <label for="contact-phone">Phone (10 digits)</label>
+                                        <label for="contact-phone">Phone</label>
                                         <input id="contact-phone" type="text" name="phone" value="{{ old('phone') }}" required minlength="10" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" autocomplete="tel-national" title="Enter exactly 10 digits without spaces or symbols." data-digits-only class="@error('phone') is-invalid @enderror" placeholder="Enter your phone number">
-                                        @error('phone')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                                        @error('phone')<div class="invalid-feedback fs-12">{{ $message }}</div>@enderror
                                     </div>
                                     <div class="col-lg-12 col-md-12 col-sm-12 form-group">
                                         <label for="contact-message">Message</label>
@@ -76,10 +76,12 @@
                                         @error('message')<div class="invalid-feedback">{{ $message }}</div>@enderror
                                     </div>
                                     <div class="col-lg-12 col-md-12 col-sm-12 form-group">
-                                        <label for="contact-captcha">Security check: what is {{ $captchaQuestion }}?</label>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <label for="contact-captcha" class="fs-14 m-0">Security check: what is {{ $captchaQuestion }}?</label>
                                         <input id="contact-captcha" type="number" name="captcha_answer" required min="2" max="18"
                                             inputmode="numeric" autocomplete="off"
-                                            class="@error('captcha_answer') is-invalid @enderror border border-2 border-secondary rounded px-2 py-1" placeholder="Enter your answer">
+                                            class="@error('captcha_answer') is-invalid @enderror border border-2 border-secondary rounded px-2 py-1 fs-14" style="min-width:150px" placeholder="Enter your answer">
+                                        </div>
                                         @error('captcha_answer')<div class="invalid-feedback">{{ $message }}</div>@enderror
                                     </div>
                                     <div class="col-lg-6 col-md-6 col-sm-12 form-group message-btn">
