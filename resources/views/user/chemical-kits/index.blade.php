@@ -33,6 +33,15 @@
                                 <a class="btn btn-sm btn-outline-secondary" href="{{ route('user.chemical-kits.edit', $usage) }}" aria-label="Edit chemical usage" title="Edit">
                                     <i class="fas fa-pen" aria-hidden="true"></i>
                                 </a>
+                                <form class="d-inline" action="{{ route('user.chemical-kits.destroy', $usage) }}" method="POST"
+                                    data-confirm="Move this chemical usage record to trash? You can restore it later."
+                                    data-confirm-title="Move chemical usage to trash?">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button class="btn btn-sm btn-outline-danger" type="submit" aria-label="Move chemical usage to trash" title="Move chemical usage to trash">
+                                        <i class="fas fa-trash-can" aria-hidden="true"></i>
+                                    </button>
+                                </form>
                             </td>
                         </tr>
                     @empty

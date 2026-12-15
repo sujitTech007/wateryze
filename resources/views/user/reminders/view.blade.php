@@ -42,14 +42,6 @@
         @endif
     </section>
 
-    <form class="mt-4" action="{{ route('user.schedule.destroy', $reminder) }}" method="POST"
-        data-confirm="Delete this reminder?" data-confirm-title="Are you sure you want to delete this reminder?">
-        @csrf
-        @method('DELETE')
-        <button class="btn btn-outline-danger" type="submit" aria-label="Delete reminder" title="Delete reminder">
-            <i class="fas fa-trash-can" aria-hidden="true"></i>
-        </button>
-    </form>
 </main>
 
 @include('user.include.footer')

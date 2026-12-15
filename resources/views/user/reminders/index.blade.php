@@ -47,6 +47,15 @@
                                 <a class="btn btn-sm btn-outline-secondary" href="{{ route('user.schedule.edit', $reminder) }}" aria-label="Edit reminder" title="Edit">
                                     <i class="fas fa-pen" aria-hidden="true"></i>
                                 </a>
+                                <form class="d-inline" action="{{ route('user.schedule.destroy', $reminder) }}" method="POST"
+                                    data-confirm="Move this reminder to trash? You can restore it later."
+                                    data-confirm-title="Move reminder to trash?">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button class="btn btn-sm btn-outline-danger" type="submit" aria-label="Move reminder to trash" title="Move reminder to trash">
+                                        <i class="fas fa-trash-can" aria-hidden="true"></i>
+                                    </button>
+                                </form>
                             </td>
                         </tr>
                     @empty

@@ -27,13 +27,6 @@
         </div>
     </section>
 
-    <form class="mt-4" action="{{ route('user.chemical-kits.destroy', $usage) }}" method="POST" data-confirm="Delete this chemical usage record?" data-confirm-title="Are you sure you want to delete this chemical usage?">
-        @csrf
-        @method('DELETE')
-        <button class="btn btn-outline-danger" type="submit" aria-label="Delete chemical usage" title="Delete chemical usage">
-            <i class="fas fa-trash-can" aria-hidden="true"></i>
-        </button>
-    </form>
 </main>
 
 @include('user.include.footer')

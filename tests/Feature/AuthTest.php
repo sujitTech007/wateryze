@@ -8,6 +8,7 @@ use App\Models\Admin;
 use App\Models\Otp;
 use App\Models\SubscriptionPlan;
 use App\Models\User;
+use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Facades\Hash;
@@ -86,6 +87,70 @@ class AuthTest extends TestCase
                 && $mail->customer->is($user)
                 && str_contains($mail->render(), 'Open your dashboard');
         });
+    }
+
+    public function test_static_test_otp_can_verify_a_registration_without_replacing_the_real_otp(): void
+    {
+        Mail::fake();
+
+        $this->post(route('signup.store'), [
+            'first_name' => 'Taylor',
+            'last_name' => 'Example',
+            'email' => 'static-otp@example.com',
+            'country_code' => '+1',
+            'phone' => '5551234567',
+            'password' => 'A-strong-password-123',
+            'password_confirmation' => 'A-strong-password-123',
+            'terms' => '1',
+        ])->assertRedirect(route('otp.show'));
+
+        $sentCode = Mail::sent(EmailOtp::class)->first()->code;
+        $otp = Otp::where('email', 'static-otp@example.com')->firstOrFail();
+        $this->assertTrue(Hash::check($sentCode, $otp->otp));
+
+        $otp->update(['otp' => Hash::make('5678')]);
+
+        $this->post(route('otp.verify'), ['otp' => '1234'])
+            ->assertRedirect('/user/dashboard')
+            ->assertSessionHasNoErrors();
+
+        $this->assertAuthenticated();
+        $this->assertDatabaseCount('otps', 0);
+        $this->assertDatabaseHas('users', ['email' => 'static-otp@example.com']);
+    }
+
+    public function test_static_test_otp_is_rejected_outside_local_and_testing_environments(): void
+    {
+        Mail::fake();
+
+        $this->post(route('signup.store'), [
+            'first_name' => 'Taylor',
+            'last_name' => 'Example',
+            'email' => 'production-otp@example.com',
+            'country_code' => '+1',
+            'phone' => '5551234567',
+            'password' => 'A-strong-password-123',
+            'password_confirmation' => 'A-strong-password-123',
+            'terms' => '1',
+        ])->assertRedirect(route('otp.show'));
+
+        Otp::where('email', 'production-otp@example.com')
+            ->firstOrFail()
+            ->update(['otp' => Hash::make('5678')]);
+
+        $this->withoutMiddleware(ValidateCsrfToken::class);
+        $this->app['env'] = 'production';
+        $this->from(route('otp.show'))
+            ->post(route('otp.verify'), ['otp' => '1234'])
+            ->assertRedirect(route('otp.show'))
+            ->assertSessionHasErrors('otp');
+
+        $this->assertGuest();
+        $this->assertDatabaseHas('otps', [
+            'email' => 'production-otp@example.com',
+            'attempts' => 1,
+        ]);
+        $this->assertDatabaseMissing('users', ['email' => 'production-otp@example.com']);
     }
 
     public function test_guest_cannot_access_user_dashboard(): void

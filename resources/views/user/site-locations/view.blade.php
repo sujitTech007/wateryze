@@ -77,15 +77,6 @@
         </section>
     </div>
 
-    <form class="mt-4" action="{{ route('user.site-locations.destroy', $site) }}" method="POST"
-        data-confirm="Delete this site, its readings, and chemical entries? Reminders linked to it will remain without a site."
-        data-confirm-title="Are you sure you want to delete this site?">
-        @csrf
-        @method('DELETE')
-        <button class="btn btn-outline-danger" type="submit" aria-label="Delete site" title="Delete site">
-            <i class="fas fa-trash-can" aria-hidden="true"></i>
-        </button>
-    </form>
 </main>
 
 @include('user.include.footer')

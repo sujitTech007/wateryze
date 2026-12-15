@@ -75,6 +75,13 @@
                                         <textarea id="contact-message" name="message" required maxlength="2000" placeholder="Enter your message" class="@error('message') is-invalid @enderror">{{ old('message') }}</textarea>
                                         @error('message')<div class="invalid-feedback">{{ $message }}</div>@enderror
                                     </div>
+                                    <div class="col-lg-12 col-md-12 col-sm-12 form-group">
+                                        <label for="contact-captcha">Security check: what is {{ $captchaQuestion }}?</label>
+                                        <input id="contact-captcha" type="number" name="captcha_answer" required min="2" max="18"
+                                            inputmode="numeric" autocomplete="off"
+                                            class="@error('captcha_answer') is-invalid @enderror border border-2 border-secondary rounded px-2 py-1" placeholder="Enter your answer">
+                                        @error('captcha_answer')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                                    </div>
                                     <div class="col-lg-6 col-md-6 col-sm-12 form-group message-btn">
                                         <button type="submit" name="submit-form">Send Message</button>
                                     </div>

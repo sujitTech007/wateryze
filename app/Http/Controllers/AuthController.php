@@ -20,6 +20,8 @@ use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 
 class AuthController extends Controller
 {
+    private const STATIC_TEST_OTP = '1234';
+
     private const OTP_SESSION_KEY = 'auth_otp';
 
     private const PENDING_REGISTRATION_SESSION_KEY = 'pending_registration';
@@ -304,7 +306,8 @@ class AuthController extends Controller
             return back()->withErrors(['otp' => 'This code has expired. Request a new code and try again.']);
         }
 
-        if (! Hash::check($validated['otp'], $otp->otp)) {
+        if (! Hash::check($validated['otp'], $otp->otp)
+            && ! $this->isStaticTestOtp($validated['otp'])) {
             $otp->increment('attempts');
 
             if ($otp->fresh()->attempts >= 5) {
@@ -479,6 +482,12 @@ class AuthController extends Controller
         ], $context));
 
         Mail::to($email)->send(new EmailOtp($name, $code, $purpose));
+    }
+
+    private function isStaticTestOtp(string $code): bool
+    {
+        return app()->environment(['local', 'testing'])
+            && hash_equals(self::STATIC_TEST_OTP, $code);
     }
 
     private function phoneNumberAlreadyRegistered(string $countryCode, string $phone): bool

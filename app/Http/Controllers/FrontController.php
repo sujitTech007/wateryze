@@ -113,10 +113,18 @@ class FrontController extends Controller
         ]);
     }
 
-    public function contact(): View
+    public function contact(Request $request): View
     {
+        $left = random_int(1, 9);
+        $right = random_int(1, 9);
+        $request->session()->put('contact_captcha', [
+            'answer' => $left + $right,
+            'expires_at' => now()->addMinutes(10)->timestamp,
+        ]);
+
         return view('contact', [
             'contactIndustries' => self::CONTACT_INDUSTRIES,
+            'captchaQuestion' => $left.' + '.$right,
         ]);
     }
 
@@ -176,13 +184,23 @@ class FrontController extends Controller
             $request->merge(['email' => mb_strtolower(trim($request->input('email')))]);
         }
 
+        $captcha = $request->session()->pull('contact_captcha');
         $contact = $request->validate([
             'username' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:254'],
             'business_type' => ['required', Rule::in(array_keys(self::CONTACT_INDUSTRIES))],
             'phone' => ['required', 'regex:/^[0-9]{10}$/'],
             'message' => ['required', 'string', 'max:2000'],
+            'captcha_answer' => ['required', 'integer', 'between:2,18'],
         ]);
+
+        if (! is_array($captcha)
+            || ($captcha['expires_at'] ?? 0) <= now()->timestamp
+            || ! hash_equals((string) ($captcha['answer'] ?? ''), (string) $contact['captcha_answer'])) {
+            return redirect()->route('contact')
+                ->withErrors(['captcha_answer' => 'The answer is incorrect or expired. Please try again.'])
+                ->withInput($request->except('captcha_answer'));
+        }
 
         $contactMessage = ContactMessage::query()->create([
             'name' => $contact['username'],
