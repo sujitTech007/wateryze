@@ -30,7 +30,7 @@
                                 class="form-control pe-5 @error('password') is-invalid @enderror"
                                 autocomplete="current-password" required>
                             <button type="button"
-                                class="btn p-0 border-0 bg-transparent position-absolute top-50 end-0 translate-middle-y me-3 text-secondary"
+                                class="btn p-0 border-0 bg-transparent position-absolute top-50 end-0 translate-middle-y me-3 text-secondary w-auto"
                                 data-password-toggle="password" aria-label="Show password" aria-pressed="false">
                                 <i class="fas fa-eye" aria-hidden="true"></i>
                             </button>

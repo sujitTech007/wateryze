@@ -267,13 +267,7 @@
 
                 </a>
 
-                <!-- Mobile Toggle Button -->
-                <div class="mobile-nav-toggler">
-                    <i class="fas fa-bars"></i>
-                </div>
-
-                <!-- Background Overlay -->
-                <div class="mobile-menu-overlay"></div>
+                
 
                 <!-- Navigation Sidebar -->
                 <div class="main-menu">
@@ -332,6 +326,13 @@
                     @endauth
 
                 </div>
+                <!-- Mobile Toggle Button -->
+                <div class="mobile-nav-toggler">
+                    <i class="fas fa-bars"></i>
+                </div>
+
+                <!-- Background Overlay -->
+                <div class="mobile-menu-overlay"></div>
 
 
 

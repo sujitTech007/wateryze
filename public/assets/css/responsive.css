@@ -396,9 +396,6 @@ html, body {
     padding: 70px 0px 55px 0px;
   }
 
-  #video_block_one .video-inner .video-box{
-    padding: 160px 0px !important;
-  }
 
   .video-style-two{
     padding-bottom: 70px;
@@ -969,5 +966,9 @@ section.page-title.centred .page-title-bg img {
   .container-fluid {
     padding: 0;
   }
+}
+
+@media (max-width:767px){
+  .team-image{height: 420px;}
 }
 
