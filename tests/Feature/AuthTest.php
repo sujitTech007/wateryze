@@ -338,6 +338,72 @@ class AuthTest extends TestCase
         $this->assertDatabaseCount('otps', 0);
     }
 
+    public function test_registration_rejects_a_phone_number_already_used_with_the_same_country_code(): void
+    {
+        Mail::fake();
+        User::factory()->create([
+            'country_code' => '+1',
+            'phone' => '(555) 123-4567',
+        ]);
+
+        $this->from(route('signup'))
+            ->post(route('signup.store'), [
+                'first_name' => 'Taylor',
+                'last_name' => 'Example',
+                'email' => 'new-user@example.com',
+                'country_code' => '+1',
+                'phone' => '5551234567',
+                'password' => 'A-strong-password-123',
+                'password_confirmation' => 'A-strong-password-123',
+                'terms' => '1',
+            ])
+            ->assertRedirect(route('signup'))
+            ->assertSessionHasErrors('phone')
+            ->assertSessionHas('errors', fn ($errors) => $errors->first('phone') === 'This mobile number has already been used.');
+
+        $this->get(route('signup'))
+            ->assertSee('This mobile number has already been used.')
+            ->assertSee('name="phone"', false);
+
+        Mail::assertNothingOutgoing();
+        $this->assertDatabaseCount('users', 1);
+        $this->assertDatabaseCount('otps', 0);
+    }
+
+    public function test_registration_rechecks_phone_uniqueness_when_signup_otp_is_verified(): void
+    {
+        Mail::fake();
+        $this->post(route('signup.store'), [
+            'first_name' => 'Taylor',
+            'last_name' => 'Example',
+            'email' => 'pending-user@example.com',
+            'country_code' => '+1',
+            'phone' => '5551234567',
+            'password' => 'A-strong-password-123',
+            'password_confirmation' => 'A-strong-password-123',
+            'terms' => '1',
+        ])->assertRedirect(route('otp.show'));
+
+        $code = null;
+        Mail::assertSent(EmailOtp::class, function (EmailOtp $mail) use (&$code): bool {
+            $code = $mail->code;
+
+            return $mail->purpose === 'signup';
+        });
+
+        User::factory()->create([
+            'country_code' => '+1',
+            'phone' => '(555) 123-4567',
+        ]);
+
+        $this->post(route('otp.verify'), ['otp' => $code])
+            ->assertRedirect(route('signup'))
+            ->assertSessionHasErrors('phone')
+            ->assertSessionHas('errors', fn ($errors) => $errors->first('phone') === 'This mobile number has already been used.');
+
+        $this->assertDatabaseCount('users', 1);
+    }
+
     public function test_registration_rejects_passwords_missing_required_character_types(): void
     {
         Mail::fake();

@@ -10,7 +10,6 @@ use App\Services\SensorApiException;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -403,22 +402,6 @@ class UserDashboardController extends Controller
         ]);
 
         return redirect()->route('user.site-locations')->with('status', 'Site created.');
-    }
-
-    public function checkSiteNameAvailability(Request $request): JsonResponse
-    {
-        $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'site_id' => ['nullable', 'integer'],
-        ]);
-        $sites = $request->user()->sites()->where('name', $validated['name']);
-
-        if (isset($validated['site_id'])) {
-            $request->user()->sites()->findOrFail($validated['site_id']);
-            $sites->where('id', '!=', $validated['site_id']);
-        }
-
-        return response()->json(['available' => ! $sites->exists()]);
     }
 
     public function updateSite(Request $request, int $site): RedirectResponse

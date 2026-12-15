@@ -201,7 +201,11 @@ class AuthController extends Controller
             ],
             'country_code' => ['required', 'string', 'regex:/^\+[1-9][0-9]{0,2}$/'],
             'phone_country' => ['nullable', 'string', 'regex:/^[a-z]{2}$/'],
-            'phone' => ['required', 'string', 'regex:/^[0-9]{10}$/'],
+            'phone' => [
+                'required',
+                'string',
+                'regex:/^[0-9]{10}$/',
+            ],
             'password' => ['required', 'confirmed', Password::defaults()],
             'terms' => ['accepted'],
             'plan_id' => [
@@ -213,6 +217,12 @@ class AuthController extends Controller
             'email.regex' => 'Enter a valid email address with a domain, for example name@example.com.',
             'phone.regex' => 'Enter exactly 10 digits for your phone number.',
         ]);
+
+        if ($this->phoneNumberAlreadyRegistered($validated['country_code'], $validated['phone'])) {
+            return back()
+                ->withErrors(['phone' => 'This mobile number has already been used.'])
+                ->withInput($request->except(['password', 'password_confirmation']));
+        }
 
         $request->session()->put(self::PENDING_REGISTRATION_SESSION_KEY, [
             'name' => $validated['first_name'].' '.$validated['last_name'],
@@ -334,6 +344,11 @@ class AuthController extends Controller
                     ->withErrors(['email' => 'This email address is already registered. Please sign in instead.']);
             }
 
+            if ($this->phoneNumberAlreadyRegistered($registration['country_code'], $registration['phone'])) {
+                return redirect()->route('signup')
+                    ->withErrors(['phone' => 'This mobile number has already been used.']);
+            }
+
             $planId = $registration['plan_id'];
             unset($registration['plan_id']);
 
@@ -430,7 +445,7 @@ class AuthController extends Controller
         $request->session()->regenerateToken();
         $request->session()->flash('status', 'You have been signed out.');
 
-        return redirect()->route('home');
+        return redirect()->route('login');
     }
 
     private function sendOtp(
@@ -464,6 +479,19 @@ class AuthController extends Controller
         ], $context));
 
         Mail::to($email)->send(new EmailOtp($name, $code, $purpose));
+    }
+
+    private function phoneNumberAlreadyRegistered(string $countryCode, string $phone): bool
+    {
+        $normalizedPhone = "REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(phone, ' ', ''), '-', ''), '(', ''), ')', ''), '.', '')";
+
+        return User::query()
+            ->where(function ($query) use ($countryCode): void {
+                $query->where('country_code', $countryCode)
+                    ->orWhereNull('country_code');
+            })
+            ->whereRaw($normalizedPhone.' = ?', [$phone])
+            ->exists();
     }
 
     private function clearOtpChallenge(Request $request): void
