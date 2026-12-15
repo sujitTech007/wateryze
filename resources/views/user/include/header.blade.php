@@ -4,17 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wateryze</title>
-
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.15.1/build/css/intlTelInput.css">
+    <title>Wateryze Dashboard</title>
+    <link href="{{ asset('public/assets/css/bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('public/assets/css/all.min.css?v=1.0') }}" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('public/assets/css/intlTelInput.css') }}">
     <style>.iti { width: 100%; }</style>
-    <link rel="icon" href="../images/favicon.png" type="image/x-icon">
-
+     <link rel="icon" href="{{ asset('public/assets/images/favicon.png') }}" type="image/x-icon">
     <!-- Google Fonts - Poppins -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
@@ -129,18 +124,18 @@
                     </button>
                 </div>
                 <div class="navbar-right">
-                    <a class="nav-link notification-btn" href="{{ route('user.notifications') }}" aria-label="Notifications">
+                    <!-- <a class="nav-link notification-btn" href="{{ route('user.notifications') }}" aria-label="Notifications">
                         <i class="fas fa-bell" aria-hidden="true"></i>
                         @php($unreadNotifications = auth()->user()->dashboardNotifications()->whereNull('read_at')->whereNull('dismissed_at')->count())
                         @if ($unreadNotifications > 0)
                             <span class="notification-badge">{{ $unreadNotifications > 99 ? '99+' : $unreadNotifications }}</span>
                         @endif
                     </a>
-                   
+                    -->
 
 <div class="nav-item dropdown profile-wrapper">
     <button
-        class="nav-link profile-btn"
+        class="nav-link profile-btn fs-14 bg-transparent"
         id="profileBtn"
         type="button"
         data-bs-toggle="dropdown"

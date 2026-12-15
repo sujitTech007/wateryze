@@ -5,7 +5,7 @@
         <div class="col-md-6">
              <div class="auth_form_section">
                 <div>
-                    <h1 class="fw-bold mb-1 fs-3">Forgot password?</h1>
+                    <h1 class="fw-bold mb-1 fs-4">Forgot password?</h1>
                     <p class="text-muted mb-4">Enter your account email and we will send you a verification code.</p>
 
                     <form action="{{ route('password.forgot.send') }}" method="POST">

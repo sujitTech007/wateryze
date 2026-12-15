@@ -5,7 +5,7 @@
         <div class="col-md-6 p-5">
             <div class="auth_form_section">
             <div>
-                <h1 class="fw-bold mb-1 fs-3">
+                <h1 class="fw-bold mb-1 fs-4">
                 {{ $purpose === 'signup' ? 'Verify your email' : ($purpose === 'password_reset' ? 'Verify password reset' : 'Verify your sign-in') }}
             </h1>
             <p class="text-muted mb-4">

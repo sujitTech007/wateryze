@@ -863,6 +863,7 @@ body.sidebar-open::before {
     font-weight: 500;
 
     color: var(--text-dark);
+    text-transform: capitalize;
 
 }
 
@@ -2948,4 +2949,8 @@ details > summary::marker {
     height: 35px;
     border-radius: 50%;
     object-fit: cover;
+}
+
+.fs-14{
+    font-size: 14px;
 }
