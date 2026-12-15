@@ -10,7 +10,7 @@
                 <!-- LEFT CONTENT -->
                 <div class="col-lg-6 col-md-12">
                     <div class="hero-content">
-                        <span class="top-text">~~ Understand the importance of life</span>
+                        <span class="top-text">Preserving Water, Protecting Life.</span>
 
                         <h1>
                             Smart Water Treatment <br>

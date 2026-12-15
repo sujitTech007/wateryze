@@ -15110,7 +15110,7 @@ background: #d8edff;
 
 form .form-label{
 
-font-size: 13px;
+font-size: 14px;
 
 color: #000;
 
@@ -15279,4 +15279,114 @@ color: #1e88e5 !important;
         box-shadow: none;
     }
 
+.fs-12{
+  font-size: 12px;
+}
 
+
+.fs-14{
+  font-size: 14px;
+}
+
+
+.auth-section{
+  margin-top: 70px;
+  position: relative;
+  border-top: 1px solid #f3f9ff;
+  background: #f3f9ff;
+}
+
+.auth_form_section {
+    max-width: 400px;
+    margin: 0 auto;
+    height: calc(100vh - 190px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+
+
+
+/* Form Input Styling */
+.auth_form_section form .form-control {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+    font-size: 15px;
+    font-weight: 400;
+    color: #333333;
+    background-color: #ffffff;
+    border: 1px solid #dce1e7;
+    border-radius: 8px;
+    outline: none;
+    box-shadow: none;
+    transition: all 0.3s ease;
+}
+
+/* Placeholder Styling */
+.auth_form_section form .form-control::placeholder {
+    color: #9ca3af;
+    font-size: 14px;
+    font-weight: 400;
+    opacity: 1;
+}
+
+/* Hover Effect */
+.auth_form_section form .form-control:hover {
+    border-color: #aeb8c5;
+}
+
+/* Focus Effect */
+.auth_form_section form .form-control:focus {
+    color: #333333;
+    background-color: #ffffff;
+    border-color: #0d6efd;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.12);
+}
+
+/* Textarea Styling */
+.auth_form_section form textarea.form-control {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Select Styling */
+.auth_form_section form select.form-control {
+    cursor: pointer;
+}
+
+/* Disabled Input */
+.auth_form_section form .form-control:disabled {
+    background-color: #f3f4f6;
+    border-color: #e5e7eb;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* Validation Error */
+.auth_form_section form .form-control.is-invalid {
+    border-color: #dc3545;
+    box-shadow: none;
+}
+
+.auth_form_section form .form-control.is-invalid:focus {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.12);
+}
+
+/* Validation Success */
+.auth_form_section form .form-control.is-valid {
+    border-color: #198754;
+    box-shadow: none;
+}
+
+.auth_form_section form .form-control.is-valid:focus {
+    border-color: #198754;
+    box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.12);
+}
+
+.auth_form_section form .form-label{
+color: #454545;
+}

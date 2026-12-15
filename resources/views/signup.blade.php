@@ -1,9 +1,11 @@
 @include('include.header')
 
 <div class="container min-vh-100 d-flex align-items-center justify-content-center mt-5">
-    <div class="row shadow-lg rounded-4 overflow-hidden mt-5 mb-5" style="max-width:100%; background:#fff;">
-        <div class="col-md-6 p-5">
-            <h3 class="fw-bold mb-1">Sign up</h3>
+    <div class="row shadow-lg rounded-4 overflow-hidden w-100 bg-white">
+        <div class="col-md-6">
+            <div class="auth_form_section h-100 p-5 mw-100">
+                <div>
+            <h1 class="fw-bold mb-1 fs-3">Sign up</h1>
             <p class="text-muted mb-4">Sign up to access your personal account.</p>
 
             <form action="{{ route('signup.store') }}" method="POST">
@@ -114,7 +116,7 @@
                 <div class="form-check mb-4 mt-2">
                     <input id="terms" name="terms" class="form-check-input @error('terms') is-invalid @enderror"
                         type="checkbox" value="1" @checked(old('terms')) required>
-                    <label for="terms" class="form-check-label" style="font-size: 14px;">
+                    <label for="terms" class="form-check-label fs-14">
                         I agree to the <a href="{{ route('terms') }}">Terms</a> and have read the
                         <a href="{{ route('privacy') }}">Privacy Policy</a>.
                     </label>
@@ -123,19 +125,22 @@
                     @enderror
                 </div>
 
-                <button type="submit" class="w-100 py-2 mb-1" style="background:#2f6db5; border:none; color:#fff; border-radius:8px; font-weight:600;">
+                <button type="submit" class="btn btn-signup w-100 fw-bold py-3">
                     Create account
                 </button>
             </form>
 
-            <p class="text-center small">
+            <p class="text-center small fs-14">
                 Already have an account? <a href="{{ route('login') }}">Login</a>
             </p>
         </div>
-
-        <div class="col-md-6 d-none d-md-flex align-items-center justify-content-center p-4">
-            <img src="{{ asset('public/assets/images/signup.png') }}" alt="" class="img-fluid rounded-4" style="height:100%; object-fit:cover;">
         </div>
+        </div>
+
+        <div class="col-md-6 position-relative d-none d-md-flex align-items-center justify-content-center">
+            <img src="{{ asset('public/assets/images/signup.png') }}" alt="auth thumb" class="img-fluid w-100 h-100 object-fit-cover position-absolute">
+        </div>
+        
     </div>
 </div>
 

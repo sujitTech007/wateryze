@@ -1,11 +1,13 @@
 @include('include.header')
 
 <div class="container min-vh-100 d-flex align-items-center justify-content-center mt-5">
-    <div class="row shadow-lg rounded-4 overflow-hidden mt-5 mb-5" style="max-width:100%; background:#fff;">
+    <div class="row shadow-lg rounded-4 overflow-hidden w-100 bg-white">
         <div class="col-md-6 p-5">
-            <h3 class="fw-bold mb-1">
+            <div class="auth_form_section">
+            <div>
+                <h1 class="fw-bold mb-1 fs-3">
                 {{ $purpose === 'signup' ? 'Verify your email' : ($purpose === 'password_reset' ? 'Verify password reset' : 'Verify your sign-in') }}
-            </h3>
+            </h1>
             <p class="text-muted mb-4">
                 Enter the 4-digit code we sent to <strong>{{ $email }}</strong>.
                 The code expires in 10 minutes.
@@ -23,17 +25,22 @@
                         <div id="otp-error" class="invalid-feedback">{{ $message }}</div>
                     @enderror
                 </div>
-                <button type="submit" class="w-100 py-2 mb-3"
-                    style="background:#2f6db5;border:none;color:#fff;border-radius:8px;font-weight:600;">
+                <button type="submit" class="btn btn-signup w-100 fw-bold">
                     Verify and continue
                 </button>
             </form>
 
             <form action="{{ route('otp.resend') }}" method="POST">
                 @csrf
-                <p class="text-muted small">You can request a new code once per minute, up to 3 times.</p>
-                <button type="submit" class="btn btn-link p-0">Resend verification code</button>
+                <p class="text-muted small fs-14">You can request a new code once per minute, up to 3 times.</p>
+                <button type="submit" class="btn btn-link p-0 ">Resend verification code</button>
             </form>
+            </div>
+            </div>
+            
+        </div>
+        <div class="col-md-6 position-relative d-none d-md-flex align-items-center justify-content-center">
+            <img src="{{ asset('public/assets/images/auth-thumb.webp') }}" alt="auth thumb" class="img-fluid w-100 h-100 object-fit-cover position-absolute">
         </div>
     </div>
 </div>
