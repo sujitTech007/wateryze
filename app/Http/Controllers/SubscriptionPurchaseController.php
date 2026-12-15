@@ -376,6 +376,41 @@ class SubscriptionPurchaseController extends Controller
         return back()->with('status', 'Cancellation is scheduled at the end of the current billing period.');
     }
 
+    public function resume(
+        Request $request,
+        StripeCheckoutService $stripe,
+    ): RedirectResponse {
+        $subscription = $request->user()->subscriptions()
+            ->where('status', 'active')
+            ->where('auto_renew', false)
+            ->whereNotNull('stripe_subscription_id')
+            ->latest()
+            ->firstOrFail();
+
+        try {
+            $stripeSubscription = $stripe->resumeSubscriptionRenewal($subscription->stripe_subscription_id);
+            if (
+                ($stripeSubscription['id'] ?? null) !== $subscription->stripe_subscription_id
+                || ($stripeSubscription['cancel_at_period_end'] ?? true) !== false
+            ) {
+                throw new StripePaymentException('Stripe did not confirm the renewal request.');
+            }
+        } catch (StripePaymentException|ConnectionException $exception) {
+            Log::warning('Stripe subscription renewal could not be resumed.', [
+                'subscription_id' => $subscription->id,
+                'reason' => $exception->getMessage(),
+            ]);
+
+            return back()->withErrors([
+                'subscription' => 'Automatic renewal could not be resumed. Please try again or contact support.',
+            ]);
+        }
+
+        $subscription->update(['auto_renew' => true]);
+
+        return back()->with('status', 'Automatic renewal has been resumed.');
+    }
+
     private function closeReturnedCheckout(
         Request $request,
         StripeCheckoutService $stripe,

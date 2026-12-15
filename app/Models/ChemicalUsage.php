@@ -4,9 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class ChemicalUsage extends Model
 {
+    use SoftDeletes;
+
     protected $fillable = [
         'site_id', 'chemical_name', 'usage_date', 'quantity', 'unit', 'purpose', 'notes',
     ];
@@ -21,6 +24,6 @@ class ChemicalUsage extends Model
 
     public function site(): BelongsTo
     {
-        return $this->belongsTo(Site::class);
+        return $this->belongsTo(Site::class)->withTrashed();
     }
 }

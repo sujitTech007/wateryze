@@ -91,6 +91,12 @@
                         <span>Sites & Locations</span>
                     </a>
                 </li>
+              <li class="nav-item">
+                  <a href="{{ route('user.trash') }}" @class(['nav-link' => true, 'active' => request()->routeIs('user.trash*')])>
+                      <i class="fas fa-trash-can" aria-hidden="true"></i>
+                      <span>Trash</span>
+                  </a>
+              </li>
                 <li class="nav-item">
                     <a href="{{ route('user.notifications') }}" @class(['nav-link' => true, 'active' => request()->routeIs('user.notifications')])>
                         <i class="fas fa-bell"></i>

@@ -40,10 +40,17 @@
                             <td>{{ $subscription->water_monitoring_enabled ? 'Included' : 'Not included' }}</td>
                             <td>
                                 @if ($subscription->status === 'active' && $subscription->stripe_subscription_id)
-                                    <form method="POST" action="{{ route('user.subscription.cancel') }}" data-confirm="Schedule cancellation at the end of the current billing period?" data-confirm-title="Are you sure you want to cancel renewal?" data-confirm-button="Yes, schedule cancellation">
-                                        @csrf
-                                        <button class="btn btn-sm btn-outline-danger" type="submit">Cancel renewal</button>
-                                    </form>
+                                    @if ($subscription->auto_renew)
+                                        <form method="POST" action="{{ route('user.subscription.cancel') }}" data-confirm="Schedule cancellation at the end of the current billing period?" data-confirm-title="Are you sure you want to cancel renewal?" data-confirm-button="Yes, schedule cancellation">
+                                            @csrf
+                                            <button class="btn btn-sm btn-outline-danger" type="submit">Cancel renewal</button>
+                                        </form>
+                                    @else
+                                        <form method="POST" action="{{ route('user.subscription.resume') }}" data-confirm="Resume automatic renewal for this subscription?" data-confirm-title="Renew subscription?" data-confirm-button="Yes, resume renewal">
+                                            @csrf
+                                            <button class="btn btn-sm btn-outline-primary" type="submit">Renew subscription</button>
+                                        </form>
+                                    @endif
                                 @else
                                     —
                                 @endif

@@ -341,12 +341,14 @@ class UserDashboardTest extends TestCase
             ->assertSee('North Treatment Plant')
             ->assertSee(route('user.site-locations.view', $site), false)
             ->assertSee(route('user.site-locations.edit', $site), false)
+            ->assertSee(route('user.site-locations.destroy', $site), false)
             ->assertSee('aria-label="View site"', false)
-            ->assertSee('aria-label="Edit site"', false);
+            ->assertSee('aria-label="Edit site"', false)
+            ->assertSee('aria-label="Move site to trash"', false);
         $this->get(route('user.site-locations.view', $site))
             ->assertOk()
             ->assertSee('Location and facility details')
-            ->assertSee('data-confirm-title="Are you sure you want to delete this site?"', false)
+            ->assertDontSee('data-confirm-title="Move site to trash?"', false)
             ->assertSee('Ottawa');
         $this->get(route('user.site-locations.edit', $site))
             ->assertOk()
@@ -378,12 +380,15 @@ class UserDashboardTest extends TestCase
             ->assertSee('Calibrate sensor')
             ->assertSee(route('user.schedule.view', $reminder), false)
             ->assertSee(route('user.schedule.edit', $reminder), false)
+            ->assertSee(route('user.schedule.destroy', $reminder), false)
             ->assertSee('aria-label="View reminder"', false)
-            ->assertSee('aria-label="Edit reminder"', false);
+            ->assertSee('aria-label="Edit reminder"', false)
+            ->assertSee('aria-label="Move reminder to trash"', false);
         $this->get(route('user.schedule.view', $reminder))
             ->assertOk()
             ->assertSee('Check the pH sensor.')
-            ->assertSee('Mark complete');
+            ->assertSee('Mark complete')
+            ->assertDontSee('data-confirm-title="Move reminder to trash?"', false);
         $this->get(route('user.schedule.edit', $reminder))
             ->assertOk()
             ->assertSee(route('user.schedule.update', $reminder), false);
@@ -467,11 +472,14 @@ class UserDashboardTest extends TestCase
             ->assertOk()
             ->assertSee('Coagulant')
             ->assertSee(route('user.chemical-kits.view', $usage), false)
-            ->assertSee(route('user.chemical-kits.edit', $usage), false);
+            ->assertSee(route('user.chemical-kits.edit', $usage), false)
+            ->assertSee(route('user.chemical-kits.destroy', $usage), false)
+            ->assertSee('aria-label="Move chemical usage to trash"', false);
         $this->get(route('user.chemical-kits.view', $usage))
             ->assertOk()
             ->assertSee('Morning treatment batch.')
-            ->assertSee('2.500 L');
+            ->assertSee('2.500 L')
+            ->assertDontSee('data-confirm-title="Move chemical usage to trash?"', false);
         $this->get(route('user.chemical-kits.edit', $usage))
             ->assertOk()
             ->assertSee(route('user.chemical-kits.update', $usage), false);
@@ -515,7 +523,7 @@ class UserDashboardTest extends TestCase
 
         $this->delete(route('user.chemical-kits.destroy', $usage))
             ->assertRedirect(route('user.chemical-kits.index'));
-        $this->assertDatabaseMissing('chemical_usages', ['id' => $usage->id]);
+        $this->assertSoftDeleted('chemical_usages', ['id' => $usage->id]);
 
         $reminderData = [
             'site_id' => $site->id,
@@ -550,7 +558,80 @@ class UserDashboardTest extends TestCase
         $this->assertNotNull($notification->fresh()->dismissed_at);
 
         $this->delete(route('user.schedule.destroy', $reminder))->assertRedirect(route('user.schedule'));
+        $this->assertSoftDeleted('reminders', ['id' => $reminder->id]);
+    }
+
+    public function test_dashboard_items_can_be_trashed_restored_and_permanently_deleted_by_their_owner(): void
+    {
+        $user = User::factory()->create();
+        $otherUser = User::factory()->create();
+        $this->actingAs($user);
+
+        $site = $user->sites()->create($this->siteData());
+        $usage = $user->chemicalUsages()->create([
+            'site_id' => $site->id,
+            'chemical_name' => 'Coagulant',
+            'usage_date' => today(),
+            'quantity' => 2,
+            'unit' => 'L',
+            'purpose' => 'Treatment',
+        ]);
+        $reminder = $user->reminders()->create([
+            'site_id' => $site->id,
+            'title' => 'Inspect filter',
+            'due_at' => now()->addDay(),
+            'status' => 'scheduled',
+        ]);
+
+        $this->delete(route('user.site-locations.destroy', $site))
+            ->assertRedirect(route('user.site-locations'));
+        $this->delete(route('user.chemical-kits.destroy', $usage))
+            ->assertRedirect(route('user.chemical-kits.index'));
+        $this->delete(route('user.schedule.destroy', $reminder))
+            ->assertRedirect(route('user.schedule'));
+
+        $this->assertSoftDeleted('sites', ['id' => $site->id]);
+        $this->assertSoftDeleted('chemical_usages', ['id' => $usage->id]);
+        $this->assertSoftDeleted('reminders', ['id' => $reminder->id]);
+        $this->get(route('user.trash'))
+            ->assertOk()
+            ->assertSee('Trash')
+            ->assertSee($site->name)
+            ->assertSee('Coagulant')
+            ->assertSee('Inspect filter')
+            ->assertSee('Permanently delete');
+
+        $this->actingAs($otherUser)
+            ->post(route('user.trash.restore', ['type' => 'sites', 'id' => $site->id]))
+            ->assertNotFound();
+
+        $this->actingAs($user)
+            ->post(route('user.trash.restore', ['type' => 'sites', 'id' => $site->id]))
+            ->assertRedirect(route('user.trash'));
+        $this->post(route('user.trash.restore', ['type' => 'chemical-usages', 'id' => $usage->id]))
+            ->assertRedirect(route('user.trash'));
+        $this->post(route('user.trash.restore', ['type' => 'reminders', 'id' => $reminder->id]))
+            ->assertRedirect(route('user.trash'));
+
+        $this->assertDatabaseHas('sites', ['id' => $site->id, 'deleted_at' => null]);
+        $this->assertDatabaseHas('chemical_usages', ['id' => $usage->id, 'deleted_at' => null]);
+        $this->assertDatabaseHas('reminders', ['id' => $reminder->id, 'deleted_at' => null]);
+        $this->post(route('user.trash.restore', ['type' => 'sites', 'id' => $site->id]))
+            ->assertNotFound();
+
+        $this->delete(route('user.site-locations.destroy', $site));
+        $this->delete(route('user.chemical-kits.destroy', $usage));
+        $this->delete(route('user.schedule.destroy', $reminder));
+        $this->delete(route('user.trash.force-delete', ['type' => 'chemical-usages', 'id' => $usage->id]))
+            ->assertRedirect(route('user.trash'));
+        $this->delete(route('user.trash.force-delete', ['type' => 'reminders', 'id' => $reminder->id]))
+            ->assertRedirect(route('user.trash'));
+        $this->delete(route('user.trash.force-delete', ['type' => 'sites', 'id' => $site->id]))
+            ->assertRedirect(route('user.trash'));
+
+        $this->assertDatabaseMissing('chemical_usages', ['id' => $usage->id]);
         $this->assertDatabaseMissing('reminders', ['id' => $reminder->id]);
+        $this->assertDatabaseMissing('sites', ['id' => $site->id]);
     }
 
     public function test_dashboard_profile_threshold_and_password_settings_are_saved_and_validated(): void

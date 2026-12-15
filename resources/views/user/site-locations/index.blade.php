@@ -40,6 +40,15 @@
                                 <a class="btn btn-sm btn-outline-secondary" href="{{ route('user.site-locations.edit', $site) }}" aria-label="Edit site" title="Edit">
                                     <i class="fas fa-pen" aria-hidden="true"></i>
                                 </a>
+                                <form class="d-inline" action="{{ route('user.site-locations.destroy', $site) }}" method="POST"
+                                    data-confirm="Move this site to trash? You can restore it later. Its saved records will be kept."
+                                    data-confirm-title="Move site to trash?">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button class="btn btn-sm btn-outline-danger" type="submit" aria-label="Move site to trash" title="Move site to trash">
+                                        <i class="fas fa-trash-can" aria-hidden="true"></i>
+                                    </button>
+                                </form>
                             </td>
                         </tr>
                     @empty

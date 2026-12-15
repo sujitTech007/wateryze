@@ -449,6 +449,55 @@ class SubscriptionPaymentTest extends TestCase
             && $request['cancel_at_period_end'] === 'true');
     }
 
+    public function test_user_can_resume_automatic_subscription_renewal(): void
+    {
+        $user = User::factory()->create();
+        $subscription = $this->createPaidSubscription($user);
+        $subscription->update(['auto_renew' => false]);
+        Http::fake([
+            'https://api.stripe.com/v1/subscriptions/'.$subscription->stripe_subscription_id => Http::response([
+                'id' => $subscription->stripe_subscription_id,
+                'cancel_at_period_end' => false,
+            ]),
+        ]);
+
+        $this->actingAs($user)
+            ->get(route('user.subscription'))
+            ->assertOk()
+            ->assertSee('Renew subscription')
+            ->assertSee(route('user.subscription.resume'), false);
+
+        $this->from(route('user.subscription'))
+            ->post(route('user.subscription.resume'))
+            ->assertRedirect(route('user.subscription'))
+            ->assertSessionHas('status', 'Automatic renewal has been resumed.');
+
+        $this->assertTrue($subscription->fresh()->auto_renew);
+        Http::assertSent(fn ($request) => $request->url() === 'https://api.stripe.com/v1/subscriptions/'.$subscription->stripe_subscription_id
+            && $request['cancel_at_period_end'] === 'false');
+    }
+
+    public function test_automatic_renewal_is_not_resumed_without_stripe_confirmation(): void
+    {
+        $user = User::factory()->create();
+        $subscription = $this->createPaidSubscription($user);
+        $subscription->update(['auto_renew' => false]);
+        Http::fake([
+            'https://api.stripe.com/v1/subscriptions/'.$subscription->stripe_subscription_id => Http::response([
+                'id' => $subscription->stripe_subscription_id,
+                'cancel_at_period_end' => true,
+            ]),
+        ]);
+
+        $this->actingAs($user)
+            ->from(route('user.subscription'))
+            ->post(route('user.subscription.resume'))
+            ->assertRedirect(route('user.subscription'))
+            ->assertSessionHasErrors('subscription');
+
+        $this->assertFalse($subscription->fresh()->auto_renew);
+    }
+
     private function createAttempt(User $user, SubscriptionPlan $plan, string $sessionId): PaymentAttempt
     {
         return $user->paymentAttempts()->create([

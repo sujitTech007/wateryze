@@ -110,6 +110,9 @@ class FrontPagesTest extends TestCase
             'message' => 'I would like to learn more about your services.',
         ];
 
+        $this->get(route('contact'))->assertOk();
+        $contact['captcha_answer'] = session('contact_captcha.answer');
+
         $this->post(route('contact.submit'), $contact)
             ->assertRedirect(route('contact'))
             ->assertSessionHas('success', 'Thank you for contacting Wateryze. We have sent a confirmation email to taylor@example.com.');
@@ -154,6 +157,8 @@ class FrontPagesTest extends TestCase
             ->assertSee('pattern="[0-9]{10}"', false)
             ->assertSee('data-digits-only', false)
             ->assertSee('contact-form.js', false)
+            ->assertSee('Security check: what is', false)
+            ->assertSee('name="captcha_answer"', false)
             ->assertSee('type="text" name="phone"', false)
             ->assertSee('maxlength="10"', false)
             ->assertSee('maxlength="254"', false)
@@ -164,6 +169,7 @@ class FrontPagesTest extends TestCase
     {
         Mail::fake();
 
+        $this->get(route('contact'))->assertOk();
         $this->from(route('contact'))
             ->post(route('contact.submit'), [
                 'username' => 'Taylor Example',
@@ -171,6 +177,7 @@ class FrontPagesTest extends TestCase
                 'business_type' => 'unknown-industry',
                 'phone' => '5551234567',
                 'message' => '',
+                'captcha_answer' => session('contact_captcha.answer'),
             ])
             ->assertRedirect(route('contact'))
             ->assertSessionHasErrors(['email', 'business_type', 'message']);
@@ -184,6 +191,7 @@ class FrontPagesTest extends TestCase
         Mail::fake();
 
         foreach (['555123456', '55512345678', '55512A4567', '+1555123456'] as $phone) {
+            $this->get(route('contact'))->assertOk();
             $this->from(route('contact'))
                 ->post(route('contact.submit'), [
                     'username' => 'Taylor Example',
@@ -191,10 +199,33 @@ class FrontPagesTest extends TestCase
                     'business_type' => 'brewery',
                     'phone' => $phone,
                     'message' => 'I would like to learn more about your services.',
+                    'captcha_answer' => session('contact_captcha.answer'),
                 ])
                 ->assertRedirect(route('contact'))
                 ->assertSessionHasErrors('phone');
         }
+
+        Mail::assertNothingOutgoing();
+        $this->assertDatabaseCount('contact_messages', 0);
+    }
+
+    public function test_contact_form_rejects_an_incorrect_captcha_answer(): void
+    {
+        Mail::fake();
+        $this->get(route('contact'))->assertOk();
+        $correctAnswer = (int) session('contact_captcha.answer');
+
+        $this->from(route('contact'))
+            ->post(route('contact.submit'), [
+                'username' => 'Taylor Example',
+                'email' => 'taylor@example.com',
+                'business_type' => 'brewery',
+                'phone' => '5551234567',
+                'message' => 'I would like to learn more about your services.',
+                'captcha_answer' => $correctAnswer === 2 ? 3 : 2,
+            ])
+            ->assertRedirect(route('contact'))
+            ->assertSessionHasErrors('captcha_answer');
 
         Mail::assertNothingOutgoing();
         $this->assertDatabaseCount('contact_messages', 0);
@@ -223,6 +254,7 @@ class FrontPagesTest extends TestCase
 
     public function test_contact_message_is_saved_even_when_confirmation_email_fails(): void
     {
+        $this->get(route('contact'))->assertOk();
         Mail::shouldReceive('to')
             ->once()
             ->with('taylor@example.com')
@@ -240,6 +272,7 @@ class FrontPagesTest extends TestCase
             'business_type' => 'brewery',
             'phone' => '5551234567',
             'message' => 'Please contact me about wastewater compliance.',
+            'captcha_answer' => session('contact_captcha.answer'),
         ])->assertRedirect(route('contact'))
             ->assertSessionHas('warning');
 

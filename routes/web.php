@@ -73,6 +73,16 @@ Route::prefix('user')
         Route::get('/subscription/checkout/success', [SubscriptionPurchaseController::class, 'success'])->name('subscription.success');
         Route::get('/subscription/checkout/cancelled', [SubscriptionPurchaseController::class, 'cancelled'])->name('subscription.cancelled');
         Route::post('/subscription/cancel', [SubscriptionPurchaseController::class, 'cancel'])->middleware('throttle:5,1')->name('subscription.cancel');
+        Route::post('/subscription/resume', [SubscriptionPurchaseController::class, 'resume'])->middleware('throttle:5,1')->name('subscription.resume');
+        Route::get('/trash', 'trash')->name('trash');
+        Route::post('/trash/{type}/{id}/restore', 'restoreTrashedRecord')
+            ->whereIn('type', ['sites', 'chemical-usages', 'reminders'])
+            ->whereNumber('id')
+            ->name('trash.restore');
+        Route::delete('/trash/{type}/{id}', 'permanentlyDeleteTrashedRecord')
+            ->whereIn('type', ['sites', 'chemical-usages', 'reminders'])
+            ->whereNumber('id')
+            ->name('trash.force-delete');
         Route::get('/dashboard', 'dashboard')->name('dashboard');
         Route::get('/water-monitoring', 'waterMonitoring')->middleware(EnsureWaterMonitoringSubscription::class)->name('water-monitoring');
         Route::get('/water-monitoring/apis/create', 'createSensorApiConnection')->middleware(EnsureWaterMonitoringSubscription::class)->name('water-monitoring.apis.create');

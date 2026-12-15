@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ChemicalUsage;
+use App\Models\Reminder;
 use App\Models\Site;
 use App\Models\User;
 use App\Models\WaterReading;
@@ -10,7 +12,6 @@ use App\Services\SensorApiException;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -329,7 +330,7 @@ class UserDashboardController extends Controller
     {
         $request->user()->chemicalUsages()->findOrFail($usage)->delete();
 
-        return redirect()->route('user.chemical-kits.index')->with('status', 'Chemical usage deleted.');
+        return redirect()->route('user.chemical-kits.index')->with('status', 'Chemical usage moved to trash.');
     }
 
     public function siteLocations(Request $request): View
@@ -405,22 +406,6 @@ class UserDashboardController extends Controller
         return redirect()->route('user.site-locations')->with('status', 'Site created.');
     }
 
-    public function checkSiteNameAvailability(Request $request): JsonResponse
-    {
-        $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'site_id' => ['nullable', 'integer'],
-        ]);
-        $sites = $request->user()->sites()->where('name', $validated['name']);
-
-        if (isset($validated['site_id'])) {
-            $request->user()->sites()->findOrFail($validated['site_id']);
-            $sites->where('id', '!=', $validated['site_id']);
-        }
-
-        return response()->json(['available' => ! $sites->exists()]);
-    }
-
     public function updateSite(Request $request, int $site): RedirectResponse
     {
         $site = $request->user()->sites()->findOrFail($site);
@@ -433,7 +418,34 @@ class UserDashboardController extends Controller
     {
         $request->user()->sites()->findOrFail($site)->delete();
 
-        return redirect()->route('user.site-locations')->with('status', 'Site and its linked readings and chemical records deleted.');
+        return redirect()->route('user.site-locations')->with('status', 'Site moved to trash. Its saved records are kept.');
+    }
+
+    public function trash(Request $request): View
+    {
+        $user = $request->user();
+
+        return view('user.trash.index', [
+            'deletedSites' => $user->sites()->onlyTrashed()->latest('deleted_at')->paginate(10, ['*'], 'sites_page'),
+            'deletedUsages' => $user->chemicalUsages()->onlyTrashed()->with('site')->latest('deleted_at')->paginate(10, ['*'], 'usages_page'),
+            'deletedReminders' => $user->reminders()->onlyTrashed()->with('site')->latest('deleted_at')->paginate(10, ['*'], 'reminders_page'),
+        ]);
+    }
+
+    public function restoreTrashedRecord(Request $request, string $type, int $id): RedirectResponse
+    {
+        $record = $this->findTrashedDashboardRecord($request->user(), $type, $id);
+        $record->restore();
+
+        return redirect()->route('user.trash')->with('status', 'Item restored.');
+    }
+
+    public function permanentlyDeleteTrashedRecord(Request $request, string $type, int $id): RedirectResponse
+    {
+        $record = $this->findTrashedDashboardRecord($request->user(), $type, $id);
+        $record->forceDelete();
+
+        return redirect()->route('user.trash')->with('status', 'Item permanently deleted.');
     }
 
     public function compliance(Request $request): View
@@ -586,7 +598,7 @@ class UserDashboardController extends Controller
     {
         $request->user()->reminders()->findOrFail($reminder)->delete();
 
-        return redirect()->route('user.schedule')->with('status', 'Reminder deleted.');
+        return redirect()->route('user.schedule')->with('status', 'Reminder moved to trash.');
     }
 
     public function reports(Request $request): View
@@ -858,6 +870,20 @@ class UserDashboardController extends Controller
         ], [
             'name.unique' => 'A site with this name already exists',
         ]);
+    }
+
+    private function findTrashedDashboardRecord(User $user, string $type, int $id): Site|ChemicalUsage|Reminder
+    {
+        $record = match ($type) {
+            'sites' => $user->sites()->withTrashed()->findOrFail($id),
+            'chemical-usages' => $user->chemicalUsages()->withTrashed()->findOrFail($id),
+            'reminders' => $user->reminders()->withTrashed()->findOrFail($id),
+            default => abort(404),
+        };
+
+        abort_unless($record->trashed(), 404);
+
+        return $record;
     }
 
     private function validateReminder(Request $request): array

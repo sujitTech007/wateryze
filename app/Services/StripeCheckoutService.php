@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\PaymentAttempt;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Str;
 
 class StripeCheckoutService
 {
@@ -98,7 +99,21 @@ class StripeCheckoutService
             'POST',
             '/subscriptions/'.rawurlencode($stripeSubscriptionId),
             ['cancel_at_period_end' => 'true'],
-            'wateryze-cancel-'.$stripeSubscriptionId,
+            'wateryze-cancel-'.$stripeSubscriptionId.'-'.Str::uuid(),
+        );
+    }
+
+    public function resumeSubscriptionRenewal(string $stripeSubscriptionId): array
+    {
+        if (! preg_match('/^sub_[A-Za-z0-9_]+$/', $stripeSubscriptionId)) {
+            throw new StripePaymentException('The Stripe subscription reference is invalid.');
+        }
+
+        return $this->request(
+            'POST',
+            '/subscriptions/'.rawurlencode($stripeSubscriptionId),
+            ['cancel_at_period_end' => 'false'],
+            'wateryze-resume-'.$stripeSubscriptionId.'-'.Str::uuid(),
         );
     }
 
