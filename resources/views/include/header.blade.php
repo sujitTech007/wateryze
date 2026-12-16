@@ -226,8 +226,8 @@
 
     <link href="{{ asset('public/assets/css/responsive.css?v=1.0') }}" rel="stylesheet">
 
-    <!-- Signup Phone Input CSS -->
-    @if (request()->routeIs('signup'))
+    <!-- Country phone input styles -->
+    @if (request()->routeIs('signup', 'contact'))
         <link rel="stylesheet" href="{{ asset('public/assets/css/intlTelInput.css') }}">
 
         <style>

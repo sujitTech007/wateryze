@@ -189,7 +189,9 @@ class FrontController extends Controller
             'username' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:254'],
             'business_type' => ['required', Rule::in(array_keys(self::CONTACT_INDUSTRIES))],
-            'phone' => ['required', 'regex:/^[0-9]{10}$/'],
+            'country_code' => ['required', 'string', 'regex:/^\+[1-9][0-9]{0,2}$/'],
+            'phone_country' => ['nullable', 'string', 'regex:/^[a-z]{2}$/'],
+            'phone' => ['required', 'string', 'regex:/^[0-9]{4,15}$/'],
             'message' => ['required', 'string', 'max:2000'],
             'captcha_answer' => ['required', 'integer', 'between:2,18'],
         ]);
@@ -207,6 +209,7 @@ class FrontController extends Controller
             'email' => $contact['email'],
             'business_type' => self::CONTACT_INDUSTRIES[$contact['business_type']],
             'phone' => $contact['phone'],
+            'country_code' => $contact['country_code'],
             'message' => $contact['message'],
         ]);
 
@@ -215,7 +218,7 @@ class FrontController extends Controller
                 name: $contact['username'],
                 email: $contact['email'],
                 businessType: $contactMessage->business_type,
-                phone: $contact['phone'],
+                phone: $contact['country_code'].' '.$contact['phone'],
                 contactMessage: $contact['message'],
             ));
             $contactMessage->forceFill(['confirmation_sent_at' => now()])->save();

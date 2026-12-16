@@ -11,6 +11,7 @@ class ContactMessage extends Model
         'email',
         'business_type',
         'phone',
+        'country_code',
         'message',
         'confirmation_sent_at',
     ];

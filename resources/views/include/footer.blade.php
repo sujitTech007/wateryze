@@ -172,6 +172,7 @@ $(document).ready(function () {
     <script src="{{ asset('public/assets/js/newsletter-subscription.js?v=1.0') }}" defer></script>
     @if (request()->routeIs('contact'))
         <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@25.15.1/build/js/intlTelInput.min.js"></script>
         <script src="{{ asset('public/assets/js/contact-form.js?v=1.0') }}" defer></script>
     @endif
     @auth

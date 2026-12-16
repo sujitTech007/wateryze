@@ -35,7 +35,7 @@
                             <td>
                                 <strong>{{ $contactMessage->name }}</strong>
                                 <a class="d-block" href="mailto:{{ $contactMessage->email }}">{{ $contactMessage->email }}</a>
-                                <a class="d-block" href="tel:{{ $contactMessage->phone }}">{{ $contactMessage->phone }}</a>
+                                <a class="d-block" href="tel:{{ $contactMessage->country_code }}{{ $contactMessage->phone }}">{{ $contactMessage->country_code }} {{ $contactMessage->phone }}</a>
                             </td>
                             <td>{{ $contactMessage->business_type }}</td>
                             <td>

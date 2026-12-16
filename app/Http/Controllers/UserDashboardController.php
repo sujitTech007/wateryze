@@ -13,6 +13,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Carbon;
@@ -355,6 +356,27 @@ class UserDashboardController extends Controller
                 ->limit(50)
                 ->get(),
         ]);
+    }
+
+    public function checkSiteNameAvailability(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'site_id' => ['nullable', 'integer'],
+        ]);
+
+        $sites = $request->user()->sites();
+
+        if (isset($validated['site_id'])) {
+            $sites->findOrFail($validated['site_id']);
+        }
+
+        $exists = $sites
+            ->where('name', $validated['name'])
+            ->when(isset($validated['site_id']), fn (Builder $query) => $query->whereKeyNot($validated['site_id']))
+            ->exists();
+
+        return response()->json(['available' => ! $exists]);
     }
 
     public function viewSite(Request $request, int $site): View

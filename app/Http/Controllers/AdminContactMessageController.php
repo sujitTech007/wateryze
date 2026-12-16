@@ -18,6 +18,7 @@ class AdminContactMessageController extends Controller
                 $query->where('name', 'like', '%'.$search.'%')
                     ->orWhere('email', 'like', '%'.$search.'%')
                     ->orWhere('business_type', 'like', '%'.$search.'%')
+                    ->orWhere('country_code', 'like', '%'.$search.'%')
                     ->orWhere('phone', 'like', '%'.$search.'%')
                     ->orWhere('message', 'like', '%'.$search.'%');
             });

@@ -106,6 +106,8 @@ class FrontPagesTest extends TestCase
             'username' => 'Taylor Example',
             'email' => 'taylor@example.com',
             'business_type' => 'brewery',
+            'country_code' => '+44',
+            'phone_country' => 'gb',
             'phone' => '5551234567',
             'message' => 'I would like to learn more about your services.',
         ];
@@ -121,6 +123,7 @@ class FrontPagesTest extends TestCase
             'name' => 'Taylor Example',
             'email' => 'taylor@example.com',
             'business_type' => 'Breweries',
+            'country_code' => '+44',
             'phone' => '5551234567',
             'message' => $contact['message'],
         ]);
@@ -137,6 +140,7 @@ class FrontPagesTest extends TestCase
             return $mail->hasTo($contact['email'])
                 && str_contains($rendered, $contact['username'])
                 && str_contains($rendered, 'Breweries')
+                && str_contains($rendered, '+44 5551234567')
                 && str_contains($rendered, $contact['phone'])
                 && str_contains($rendered, $contact['message']);
         });
@@ -154,13 +158,16 @@ class FrontPagesTest extends TestCase
             ->assertSee('Wineries')
             ->assertSee('Breweries')
             ->assertSee('FMCG manufacturers')
-            ->assertSee('pattern="[0-9]{10}"', false)
-            ->assertSee('data-digits-only', false)
+            ->assertSee('pattern="[0-9]{4,15}"', false)
+            ->assertSee('data-contact-phone', false)
+            ->assertSee('name="country_code"', false)
+            ->assertSee('name="phone_country"', false)
+            ->assertSee('intlTelInput.min.js', false)
             ->assertSee('contact-form.js', false)
             ->assertSee('Security check: what is', false)
             ->assertSee('name="captcha_answer"', false)
-            ->assertSee('type="text" name="phone"', false)
-            ->assertSee('maxlength="10"', false)
+            ->assertSee('type="tel" name="phone"', false)
+            ->assertSee('maxlength="15"', false)
             ->assertSee('maxlength="254"', false)
             ->assertSee('maxlength="2000"', false);
     }
@@ -175,28 +182,30 @@ class FrontPagesTest extends TestCase
                 'username' => 'Taylor Example',
                 'email' => 'not-an-email',
                 'business_type' => 'unknown-industry',
+                'country_code' => 'invalid',
                 'phone' => '5551234567',
                 'message' => '',
                 'captcha_answer' => session('contact_captcha.answer'),
             ])
             ->assertRedirect(route('contact'))
-            ->assertSessionHasErrors(['email', 'business_type', 'message']);
+            ->assertSessionHasErrors(['email', 'business_type', 'country_code', 'message']);
 
         Mail::assertNothingOutgoing();
         $this->assertDatabaseCount('contact_messages', 0);
     }
 
-    public function test_contact_form_rejects_non_ten_digit_phone_numbers(): void
+    public function test_contact_form_rejects_invalid_phone_numbers(): void
     {
         Mail::fake();
 
-        foreach (['555123456', '55512345678', '55512A4567', '+1555123456'] as $phone) {
+        foreach (['123', '55512A4567', '+1555123456', '1234567890123456'] as $phone) {
             $this->get(route('contact'))->assertOk();
             $this->from(route('contact'))
                 ->post(route('contact.submit'), [
                     'username' => 'Taylor Example',
                     'email' => 'taylor@example.com',
                     'business_type' => 'brewery',
+                    'country_code' => '+1',
                     'phone' => $phone,
                     'message' => 'I would like to learn more about your services.',
                     'captcha_answer' => session('contact_captcha.answer'),
@@ -220,6 +229,7 @@ class FrontPagesTest extends TestCase
                 'username' => 'Taylor Example',
                 'email' => 'taylor@example.com',
                 'business_type' => 'brewery',
+                'country_code' => '+1',
                 'phone' => '5551234567',
                 'message' => 'I would like to learn more about your services.',
                 'captcha_answer' => $correctAnswer === 2 ? 3 : 2,
@@ -239,6 +249,7 @@ class FrontPagesTest extends TestCase
             'email' => 'taylor@example.com',
             'business_type' => 'Breweries',
             'phone' => '5551234567',
+            'country_code' => '+44',
             'message' => 'Please contact me about wastewater compliance.',
             'confirmation_sent_at' => now(),
         ]);
@@ -249,7 +260,13 @@ class FrontPagesTest extends TestCase
             ->assertSee('Contact Messages')
             ->assertSee('taylor@example.com')
             ->assertSee('Breweries')
+            ->assertSee('+44 5551234567')
+            ->assertSee('tel:+445551234567', false)
             ->assertSee('Please contact me about wastewater compliance.');
+
+        $this->get(route('admin.contact-messages.index', ['search' => '+44']))
+            ->assertOk()
+            ->assertSee('+44 5551234567');
     }
 
     public function test_contact_message_is_saved_even_when_confirmation_email_fails(): void
@@ -270,6 +287,7 @@ class FrontPagesTest extends TestCase
             'username' => 'Taylor Example',
             'email' => 'taylor@example.com',
             'business_type' => 'brewery',
+            'country_code' => '+1',
             'phone' => '5551234567',
             'message' => 'Please contact me about wastewater compliance.',
             'captcha_answer' => session('contact_captcha.answer'),

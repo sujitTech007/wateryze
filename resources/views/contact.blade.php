@@ -66,9 +66,12 @@
                                         @error('business_type')<div class="invalid-feedback">{{ $message }}</div>@enderror
                                     </div>
                                     <div class="col-lg-6 col-md-6 col-sm-12 form-group">
-                                        <label for="contact-phone">Phone</label>
-                                        <input id="contact-phone" type="text" name="phone" value="{{ old('phone') }}" required minlength="10" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" autocomplete="tel-national" title="Enter exactly 10 digits without spaces or symbols." data-digits-only class="@error('phone') is-invalid @enderror" placeholder="Enter your phone number">
+                                        <label for="contact-phone">Phone number</label>
+                                        <input id="contact-phone" type="tel" name="phone" value="{{ old('phone') }}" required minlength="4" maxlength="15" pattern="[0-9]{4,15}" inputmode="numeric" autocomplete="tel-national" title="Enter 4 to 15 digits without spaces or symbols." data-contact-phone class="@error('phone') is-invalid @enderror @error('country_code') is-invalid @enderror" placeholder="Enter your phone number">
+                                        <input id="contact-country-code" type="hidden" name="country_code" value="{{ old('country_code', '+1') }}">
+                                        <input id="contact-phone-country" type="hidden" name="phone_country" value="{{ old('phone_country', 'ca') }}">
                                         @error('phone')<div class="invalid-feedback fs-12">{{ $message }}</div>@enderror
+                                        @error('country_code')<div class="invalid-feedback fs-12">{{ $message }}</div>@enderror
                                     </div>
                                     <div class="col-lg-12 col-md-12 col-sm-12 form-group">
                                         <label for="contact-message">Message</label>
