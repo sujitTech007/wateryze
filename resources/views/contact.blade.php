@@ -79,7 +79,7 @@
                                         @error('message')<div class="invalid-feedback">{{ $message }}</div>@enderror
                                     </div>
                                     <div class="col-lg-12 col-md-12 col-sm-12 form-group">
-                                        <div class="d-flex align-items-center gap-2">
+                                        <div class="d-flex align-items-center gap-2 flex-wrap">
                                             <label for="contact-captcha" class="fs-14 m-0">Security check: what is {{ $captchaQuestion }}?</label>
                                         <input id="contact-captcha" type="number" name="captcha_answer" required min="2" max="18"
                                             inputmode="numeric" autocomplete="off"

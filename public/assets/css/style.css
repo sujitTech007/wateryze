@@ -6366,9 +6366,17 @@ content: "✔";
 
    .header-buttons {
 
-     display: none;
+     gap: 5px;
 
    }
+
+   .header-buttons .btn {
+            font-size: 11px !important;
+        padding: 8px 14px !important;
+        min-width: max-content;
+        min-height: auto;
+        margin: 0 auto;
+}
 
 
 
@@ -15380,5 +15388,18 @@ color: #1e88e5 !important;
 
 .auth_form_section form .form-label{
 color: #454545;
+}
+
+
+.auth_form_section .form-check-input[type=checkbox]{
+  width: 20px !important;
+  height: 20px !important;
+}
+
+
+@media (max-width:767px){
+  .auth_form_section{
+    height: auto;
+  }
 }
 

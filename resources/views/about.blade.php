@@ -105,17 +105,17 @@
 
                     <div class="video-inner">
 
-                        <div class="video-box wow fadeInLeft" data-wow-delay="00ms" data-wow-duration="1500ms"
+                        <div class="video-box wow fadeInLeft p-0" data-wow-delay="00ms" data-wow-duration="1500ms">
 
-                            style="background-image: url({{ asset('public/assets/images/video-img-01.png') }});">
-
-                            <div class="video-btn">
-
-                                <a href="https://www.youtube.com/watch?v=nfP5N9Yc72A&amp;t=28s" class="lightbox-image"
-
-                                    data-caption=""><i class="fa fa-play-circle"></i></a>
-
-                            </div>
+                            <img src="{{ asset('public/assets/images/video-img-01.png') }}" alt="video-thumb" class="w-100">
+                            <?php
+                                /*
+                                <div class="video-btn">
+                                    <a href="https://www.youtube.com/watch?v=nfP5N9Yc72A&amp;t=28s" class="lightbox-image"
+                                        data-caption=""><i class="fa fa-play-circle"></i></a>
+                                </div>
+                                */
+                                ?>
 
                         </div>
 

@@ -190,8 +190,9 @@
             <div class="upper-content">
                 <div id="video_block_one">
                     <div class="video-inner">
-                        <div class="video-box wow fadeInLeft" data-wow-delay="00ms" data-wow-duration="1500ms"
-                            style="background-image: url(public/assets/images/video-img-01.png);">
+                        <div class="video-box wow fadeInLeft p-0" data-wow-delay="00ms" data-wow-duration="1500ms">
+
+                            <img src="{{ asset('public/assets/images/video-img-01.png') }}" alt="video-thumb" class="w-100">
                             <?php
                                 /*
                                 <div class="video-btn">
